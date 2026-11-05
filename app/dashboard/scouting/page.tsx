@@ -195,13 +195,9 @@ export default function ScoutingPage() {
 
       <div className="mx-auto max-w-7xl px-3 py-5 sm:px-5 lg:px-6 lg:py-8">
 
-        {/* ===================================================== */}
         {/* HEADER */}
-        {/* ===================================================== */}
-
         <div className="mb-6">
           <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-
             <div>
               <div className="mb-3 flex items-center gap-2">
                 <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-500/10">
@@ -232,9 +228,7 @@ export default function ScoutingPage() {
               }`}
             >
               <SlidersHorizontal className="h-4 w-4" />
-
               {showFilters ? 'Hide Filters' : 'Filter Talent'}
-
               <ChevronDown
                 className={`h-3.5 w-3.5 transition-transform ${
                   showFilters ? 'rotate-180' : ''
@@ -244,10 +238,7 @@ export default function ScoutingPage() {
           </div>
         </div>
 
-        {/* ===================================================== */}
         {/* FILTER PANEL */}
-        {/* ===================================================== */}
-
         {showFilters && (
           <div className="mb-6 overflow-hidden rounded-3xl border border-white/[0.07] bg-[#0b100d] shadow-xl">
             <div className="border-b border-white/[0.06] bg-white/[0.015] p-5 sm:p-6">
@@ -260,7 +251,6 @@ export default function ScoutingPage() {
                   <h2 className="text-sm font-black text-white">
                     Talent Filters
                   </h2>
-
                   <p className="mt-0.5 text-[10px] text-slate-600">
                     Narrow the player database to your requirements.
                   </p>
@@ -270,12 +260,10 @@ export default function ScoutingPage() {
 
             <div className="p-5 sm:p-6">
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-
                 <div>
                   <label className="mb-2 block text-[9px] font-bold uppercase tracking-[0.15em] text-slate-600">
                     Position
                   </label>
-
                   <select
                     value={filters.position}
                     onChange={(e) =>
@@ -298,7 +286,6 @@ export default function ScoutingPage() {
                   <label className="mb-2 block text-[9px] font-bold uppercase tracking-[0.15em] text-slate-600">
                     Minimum Age
                   </label>
-
                   <input
                     type="number"
                     placeholder="e.g. 16"
@@ -317,7 +304,6 @@ export default function ScoutingPage() {
                   <label className="mb-2 block text-[9px] font-bold uppercase tracking-[0.15em] text-slate-600">
                     Maximum Age
                   </label>
-
                   <input
                     type="number"
                     placeholder="e.g. 25"
@@ -336,7 +322,6 @@ export default function ScoutingPage() {
                   <label className="mb-2 block text-[9px] font-bold uppercase tracking-[0.15em] text-slate-600">
                     Nationality
                   </label>
-
                   <input
                     type="text"
                     placeholder="e.g. South Africa"
@@ -353,12 +338,10 @@ export default function ScoutingPage() {
               </div>
 
               <div className="mt-5 flex flex-col gap-3 border-t border-white/[0.06] pt-5 sm:flex-row sm:items-center sm:justify-between">
-
                 <div className="flex items-center gap-3">
                   <span className="text-[10px] font-bold uppercase tracking-[0.12em] text-slate-600">
                     Sort by
                   </span>
-
                   <select
                     value={filters.sortBy}
                     onChange={(e) =>
@@ -394,17 +377,13 @@ export default function ScoutingPage() {
           </div>
         )}
 
-        {/* ===================================================== */}
         {/* HOT PROSPECTS */}
-        {/* ===================================================== */}
-
         {hotProspects.length > 0 && (
           <section className="mb-7">
             <div className="mb-4 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
               <div className="flex items-center gap-3">
                 <div className="relative flex h-10 w-10 items-center justify-center rounded-xl bg-amber-400/10">
                   <Flame className="h-5 w-5 text-amber-400" />
-
                   <span className="absolute -right-1 -top-1 h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,.8)]" />
                 </div>
 
@@ -413,12 +392,10 @@ export default function ScoutingPage() {
                     <h2 className="text-lg font-black text-white">
                       Hot Prospects
                     </h2>
-
                     <span className="rounded-full border border-amber-400/10 bg-amber-400/5 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-amber-400">
                       Trending
                     </span>
                   </div>
-
                   <p className="mt-0.5 text-[10px] text-slate-600">
                     Recently approved talent worth investigating.
                   </p>
@@ -427,7 +404,7 @@ export default function ScoutingPage() {
             </div>
 
             <div className="grid gap-4 md:grid-cols-3">
-              {hotProspects.map((player, index) => (
+              {hotProspects.map((player) => (
                 <div
                   key={player.id}
                   className="group relative overflow-hidden rounded-2xl border border-white/[0.07] bg-[#0b100d] p-5 transition duration-300 hover:-translate-y-0.5 hover:border-emerald-500/20 hover:shadow-xl hover:shadow-emerald-950/20"
@@ -453,7 +430,6 @@ export default function ScoutingPage() {
                           <h3 className="truncate text-sm font-black text-white">
                             {player.name}
                           </h3>
-
                           <p className="mt-1 text-[10px] text-slate-600">
                             {player.position}
                           </p>
@@ -476,7 +452,6 @@ export default function ScoutingPage() {
                             Goals
                           </span>
                         </div>
-
                         <p className="mt-2 text-lg font-black text-white">
                           {player.player_stats?.[0]?.goals || 0}
                         </p>
@@ -489,7 +464,6 @@ export default function ScoutingPage() {
                             Assists
                           </span>
                         </div>
-
                         <p className="mt-2 text-lg font-black text-white">
                           {player.player_stats?.[0]?.assists || 0}
                         </p>
@@ -526,17 +500,13 @@ export default function ScoutingPage() {
           </section>
         )}
 
-        {/* ===================================================== */}
         {/* DATABASE TOOLBAR */}
-        {/* ===================================================== */}
-
         <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-3">
             <div className="rounded-xl border border-white/[0.07] bg-[#0b100d] px-3 py-2">
               <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-slate-600">
                 Available Talent
               </span>
-
               <span className="ml-2 text-sm font-black text-white">
                 {players.length}
               </span>
@@ -555,24 +525,16 @@ export default function ScoutingPage() {
             }`}
           >
             <BarChart3 className="h-4 w-4" />
-
-            {compareMode
-              ? 'Exit Compare Mode'
-              : 'Compare Players'}
-
-            {compareMode &&
-              selectedForCompare.length > 0 && (
-                <span className="rounded-full bg-sky-400 px-2 py-0.5 text-[9px] font-black text-[#061009]">
-                  {selectedForCompare.length}/3
-                </span>
-              )}
+            {compareMode ? 'Exit Compare Mode' : 'Compare Players'}
+            {compareMode && selectedForCompare.length > 0 && (
+              <span className="rounded-full bg-sky-400 px-2 py-0.5 text-[9px] font-black text-[#061009]">
+                {selectedForCompare.length}/3
+              </span>
+            )}
           </button>
         </div>
 
-        {/* ===================================================== */}
         {/* PLAYERS */}
-        {/* ===================================================== */}
-
         {players.length === 0 ? (
           <div className="rounded-3xl border border-white/[0.07] bg-[#0b100d] p-12 text-center shadow-xl">
             <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-white/[0.03]">
@@ -603,15 +565,10 @@ export default function ScoutingPage() {
                       : 'border-white/[0.07] hover:border-emerald-500/20 hover:shadow-emerald-950/20'
                   }`}
                 >
-                  {/* Card glow */}
                   <div className="pointer-events-none absolute right-0 top-0 h-40 w-40 rounded-full bg-emerald-500/[0.025] blur-3xl transition group-hover:bg-emerald-500/[0.06]" />
-
-                  {/* Top accent */}
                   <div className="absolute left-0 right-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-500/40 to-transparent opacity-0 transition group-hover:opacity-100" />
 
                   <div className="relative p-5">
-
-                    {/* Player identity */}
                     <div className="flex items-start justify-between gap-3">
                       <div className="flex min-w-0 items-center gap-3">
                         {player.profile_picture ? (
@@ -665,7 +622,6 @@ export default function ScoutingPage() {
                       )}
                     </div>
 
-                    {/* Player metadata */}
                     <div className="mt-4 flex flex-wrap gap-2">
                       <span className="flex items-center gap-1.5 rounded-lg border border-white/[0.05] bg-white/[0.02] px-2.5 py-1.5 text-[10px] font-semibold text-slate-500">
                         <Calendar className="h-3 w-3" />
@@ -680,7 +636,6 @@ export default function ScoutingPage() {
                       </span>
                     </div>
 
-                    {/* Stats */}
                     {player.player_stats &&
                       player.player_stats.length > 0 && (
                         <div className="mt-4 overflow-hidden rounded-2xl border border-white/[0.05] bg-[#080d0a]">
@@ -689,7 +644,6 @@ export default function ScoutingPage() {
                               <p className="text-[9px] font-bold uppercase tracking-wider text-slate-700">
                                 Matches
                               </p>
-
                               <p className="mt-1.5 text-lg font-black text-white">
                                 {stats?.matches_played || 0}
                               </p>
@@ -699,7 +653,6 @@ export default function ScoutingPage() {
                               <p className="text-[9px] font-bold uppercase tracking-wider text-slate-700">
                                 Goals
                               </p>
-
                               <p className="mt-1.5 text-lg font-black text-emerald-400">
                                 {stats?.goals || 0}
                               </p>
@@ -709,7 +662,6 @@ export default function ScoutingPage() {
                               <p className="text-[9px] font-bold uppercase tracking-wider text-slate-700">
                                 Assists
                               </p>
-
                               <p className="mt-1.5 text-lg font-black text-sky-400">
                                 {stats?.assists || 0}
                               </p>
@@ -718,18 +670,15 @@ export default function ScoutingPage() {
                         </div>
                       )}
 
-                    {/* Report status */}
                     {reported && (
                       <div className="mt-4 flex items-center gap-2 rounded-xl border border-emerald-500/10 bg-emerald-500/[0.045] px-3 py-2">
                         <CheckCircle className="h-3.5 w-3.5 text-emerald-400" />
-
                         <span className="text-[10px] font-bold text-emerald-400">
                           You have already submitted a report
                         </span>
                       </div>
                     )}
 
-                    {/* Actions */}
                     <div className="mt-4 flex gap-2">
                       {reported ? (
                         <span className="flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-emerald-500/10 bg-emerald-500/5 py-2.5 text-[10px] font-bold text-emerald-400">
@@ -761,10 +710,7 @@ export default function ScoutingPage() {
           </div>
         )}
 
-        {/* ===================================================== */}
         {/* FLOATING COMPARE */}
-        {/* ===================================================== */}
-
         {compareMode && selectedForCompare.length >= 2 && (
           <div className="fixed bottom-5 left-3 right-3 z-40 sm:left-auto sm:right-6">
             <Link
@@ -772,9 +718,7 @@ export default function ScoutingPage() {
               className="flex items-center justify-center gap-2 rounded-2xl border border-sky-400/20 bg-[#0b100d]/95 px-6 py-4 text-xs font-black text-white shadow-2xl shadow-black/40 backdrop-blur-xl transition hover:border-sky-400/40 hover:bg-[#101812]"
             >
               <BarChart3 className="h-5 w-5 text-sky-400" />
-
               Compare {selectedForCompare.length} Players
-
               <span className="ml-1 rounded-full bg-sky-400 px-2 py-0.5 text-[9px] font-black text-[#061009]">
                 {selectedForCompare.length}/3
               </span>

@@ -472,12 +472,13 @@ export default function DashboardLayout({
                 </p>
               </div>
 
+              {/* Fixed: Changed href from /dashboard/scout to /dashboard/scouting */}
               <Link
-                href="/dashboard/scout"
+                href="/dashboard/scouting"
                 className={`${navItem} text-white/65 hover:text-white hover:bg-[#00E676]/[0.06]`}
               >
                 <Target className="w-[18px] h-[18px] mr-3 text-[#00E676]/60 group-hover:text-[#00E676] transition" />
-                <span>Scouting</span>
+                <span>Talent Discovery</span>
               </Link>
 
               <Link

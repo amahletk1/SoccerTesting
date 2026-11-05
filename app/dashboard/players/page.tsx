@@ -331,7 +331,7 @@ export default function BrowsePlayersPage() {
               <Link
                 key={player.id}
                 href={`/dashboard/players/${player.id}`}
-                className="group block rounded-2xl border border-white/[0.07] bg-[#0b110e] overflow-hidden hover:border-emerald-500/25 hover:-translate-y-1 transition-all duration-300"
+                className="group relative block rounded-2xl border border-white/[0.07] bg-[#0b110e] overflow-hidden hover:border-emerald-500/25 hover:-translate-y-1 transition-all duration-300"
               >
 
                 {/* Player Card Banner */}
@@ -358,25 +358,23 @@ export default function BrowsePlayersPage() {
                   <div className="absolute top-4 right-4 w-8 h-8 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center">
                     <ShieldCheck className="w-4 h-4 text-emerald-400" />
                   </div>
+                </div>
 
-                  {/* Player image */}
-                  <div className="absolute -bottom-12 left-5">
-
-                    {player.profile_picture ? (
-                      <img
-                        src={player.profile_picture}
-                        alt={player.name}
-                        className="w-24 h-24 rounded-full object-cover border-4 border-[#0b110e] ring-1 ring-emerald-400/20 shadow-2xl"
-                      />
-                    ) : (
-                      <div className="w-24 h-24 rounded-full bg-gradient-to-br from-emerald-600 to-emerald-950 border-4 border-[#0b110e] ring-1 ring-emerald-400/20 shadow-2xl flex items-center justify-center">
-                        <span className="text-2xl font-black text-emerald-100">
-                          {getInitials(player.name)}
-                        </span>
-                      </div>
-                    )}
-
-                  </div>
+                {/* Player Image (Moved Outside of the overflow-hidden banner) */}
+                <div className="absolute top-20 left-5 z-10">
+                  {player.profile_picture ? (
+                    <img
+                      src={player.profile_picture}
+                      alt={player.name}
+                      className="w-24 h-24 rounded-full object-cover border-4 border-[#0b110e] ring-1 ring-emerald-400/20 shadow-2xl bg-[#0b110e]"
+                    />
+                  ) : (
+                    <div className="w-24 h-24 rounded-full bg-gradient-to-br from-emerald-600 to-emerald-950 border-4 border-[#0b110e] ring-1 ring-emerald-400/20 shadow-2xl flex items-center justify-center">
+                      <span className="text-2xl font-black text-emerald-100">
+                        {getInitials(player.name)}
+                      </span>
+                    </div>
+                  )}
                 </div>
 
                 {/* Player Information */}

@@ -110,15 +110,6 @@ export default function ProfilePage() {
   const [achievements, setAchievements] = useState<string[]>([])
   const [newAchievement, setNewAchievement] = useState('')
 
-  const [performanceRatings, setPerformanceRatings] = useState({
-    pace: 85,
-    shooting: 82,
-    passing: 78,
-    dribbling: 88,
-    defending: 45,
-    physical: 80
-  })
-
   const [newSeasonStat, setNewSeasonStat] = useState({
     season: '',
     competition: '',
@@ -205,10 +196,6 @@ export default function ProfilePage() {
 
     if (player.achievements && Array.isArray(player.achievements)) {
       setAchievements(player.achievements)
-    }
-
-    if (player.performance_ratings) {
-      setPerformanceRatings(player.performance_ratings)
     }
 
     const { data: seasonData } = await supabase
@@ -760,10 +747,7 @@ export default function ProfilePage() {
             <div className="absolute inset-0 rounded-full border-2 border-emerald-500/20" />
             <div className="absolute inset-0 rounded-full border-2 border-transparent border-t-emerald-400 animate-spin" />
           </div>
-
-          <p className="mt-4 text-sm text-slate-500">
-            Loading your profile...
-          </p>
+          <p className="mt-4 text-sm text-slate-500">Loading your profile...</p>
         </div>
       </div>
     )
@@ -796,27 +780,21 @@ export default function ProfilePage() {
 
   return (
     <div className="min-h-screen bg-[#070b09] text-white">
-      {/* Ambient background */}
       <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
         <div className="absolute left-0 top-0 h-[420px] w-[420px] rounded-full bg-emerald-500/[0.05] blur-[120px]" />
         <div className="absolute right-0 top-[30%] h-[420px] w-[420px] rounded-full bg-amber-400/[0.035] blur-[140px]" />
       </div>
 
       <div className="mx-auto max-w-7xl px-3 py-4 sm:px-5 lg:px-6 lg:py-6">
-
-        {/* ================= HERO ================= */}
+        {/* HERO */}
         <div className="overflow-hidden rounded-3xl border border-white/[0.08] bg-[#0b100d] shadow-2xl">
-
           <div className="relative h-40 overflow-hidden sm:h-52 lg:h-60">
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(16,185,129,.30),transparent_30%),radial-gradient(circle_at_85%_20%,rgba(245,158,11,.16),transparent_25%),linear-gradient(115deg,#07100b,#101812,#060908)]" />
-
             <div className="absolute inset-0 opacity-20">
               <div className="absolute -right-20 top-10 h-48 w-48 rounded-full border border-emerald-400/30" />
               <div className="absolute right-8 top-0 h-64 w-64 rounded-full border border-emerald-400/10" />
             </div>
-
             <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#0b100d] to-transparent" />
-
             <div className="absolute right-4 top-4">
               {editing ? (
                 <button
@@ -843,7 +821,6 @@ export default function ProfilePage() {
 
           <div className="relative px-5 pb-6 sm:px-8">
             <div className="-mt-16 flex flex-col gap-5 sm:-mt-20 sm:flex-row sm:items-end">
-
               <div className="relative shrink-0">
                 {profile?.profile_picture ? (
                   <img
@@ -856,14 +833,12 @@ export default function ProfilePage() {
                     <User className="h-12 w-12 text-emerald-400" />
                   </div>
                 )}
-
                 <label
                   htmlFor="profile-picture"
                   className="absolute -bottom-2 -right-2 flex h-9 w-9 cursor-pointer items-center justify-center rounded-xl border-4 border-[#0b100d] bg-emerald-500 text-[#061009] shadow-lg transition hover:bg-emerald-400"
                 >
                   <Camera className="h-4 w-4" />
                 </label>
-
                 <input
                   id="profile-picture"
                   type="file"
@@ -892,25 +867,21 @@ export default function ProfilePage() {
                     <h1 className="text-2xl font-black tracking-tight text-white sm:text-3xl">
                       {profile?.name}
                     </h1>
-
                     <span className="inline-flex items-center gap-1 rounded-full border border-emerald-400/20 bg-emerald-400/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-emerald-400">
                       <CheckCircle className="h-3 w-3" />
                       Player
                     </span>
                   </div>
                 )}
-
                 <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-slate-500">
                   <span className="inline-flex items-center gap-1.5">
                     <MapPin className="h-3.5 w-3.5 text-emerald-500" />
                     {profile?.nationality || 'Location not set'}
                   </span>
-
                   <span className="inline-flex items-center gap-1.5">
                     <Calendar className="h-3.5 w-3.5 text-amber-400" />
                     Age {profile?.age || '?'}
                   </span>
-
                   {profile?.position && (
                     <span className="rounded-full border border-white/[0.08] bg-white/[0.03] px-2.5 py-1 font-semibold text-slate-300">
                       {profile.position}
@@ -922,7 +893,7 @@ export default function ProfilePage() {
           </div>
         </div>
 
-        {/* ================= TABS ================= */}
+        {/* TABS */}
         <div className="mt-4 overflow-hidden rounded-2xl border border-white/[0.07] bg-[#0b100d]">
           <nav className="flex overflow-x-auto">
             {[
@@ -941,7 +912,6 @@ export default function ProfilePage() {
                 }`}
               >
                 {label}
-
                 {activeTab === value && (
                   <span className="absolute inset-x-4 bottom-0 h-0.5 rounded-full bg-emerald-400 shadow-[0_0_12px_rgba(52,211,153,.7)]" />
                 )}
@@ -950,179 +920,68 @@ export default function ProfilePage() {
           </nav>
         </div>
 
-        {/* ================= CONTENT ================= */}
+        {/* CONTENT */}
         <div className="py-5 sm:py-6">
-
-          {/* ================= PROFILE ================= */}
+          {/* PROFILE TAB */}
           {activeTab === 'profile' && (
             <div className="space-y-5">
-
               {editing ? (
                 <>
-                  {/* BASIC INFORMATION */}
+                  {/* BASIC INFO */}
                   <div className={cardClass}>
                     <div className={sectionHeaderClass}>
                       <div>
-                        <h3 className="text-base font-bold text-white">
-                          Basic Information
-                        </h3>
-                        <p className="mt-1 text-xs text-slate-600">
-                          Core player profile details
-                        </p>
+                        <h3 className="text-base font-bold text-white">Basic Information</h3>
+                        <p className="mt-1 text-xs text-slate-600">Core player profile details</p>
                       </div>
                       {saveButton('basic', saveBasicInfo)}
                     </div>
-
                     <div className="grid grid-cols-1 gap-5 p-5 md:grid-cols-2">
                       <div>
                         <label className={labelClass}>Full Name</label>
-                        <input
-                          type="text"
-                          value={formData.name}
-                          onChange={(e) =>
-                            setFormData({
-                              ...formData,
-                              name: e.target.value
-                            })
-                          }
-                          className={inputClass}
-                        />
+                        <input type="text" value={formData.name} onChange={(e) => setFormData({ ...formData, name: e.target.value })} className={inputClass} />
                       </div>
-
                       <div>
                         <label className={labelClass}>Date of Birth</label>
-                        <input
-                          type="date"
-                          value={formData.date_of_birth}
-                          onChange={(e) =>
-                            setFormData({
-                              ...formData,
-                              date_of_birth: e.target.value
-                            })
-                          }
-                          className={inputClass}
-                        />
+                        <input type="date" value={formData.date_of_birth} onChange={(e) => setFormData({ ...formData, date_of_birth: e.target.value })} className={inputClass} />
                       </div>
-
                       <div>
                         <label className={labelClass}>Position</label>
-                        <select
-                          value={formData.position}
-                          onChange={(e) =>
-                            setFormData({
-                              ...formData,
-                              position: e.target.value
-                            })
-                          }
-                          className={inputClass}
-                        >
+                        <select value={formData.position} onChange={(e) => setFormData({ ...formData, position: e.target.value })} className={inputClass}>
                           <option value="">Select Position</option>
-                          {positions.map(pos => (
-                            <option key={pos} value={pos}>
-                              {pos}
-                            </option>
-                          ))}
+                          {positions.map(pos => (<option key={pos} value={pos}>{pos}</option>))}
                         </select>
                       </div>
-
                       <div>
                         <label className={labelClass}>Preferred Foot</label>
-                        <select
-                          value={formData.preferred_foot}
-                          onChange={(e) =>
-                            setFormData({
-                              ...formData,
-                              preferred_foot: e.target.value
-                            })
-                          }
-                          className={inputClass}
-                        >
+                        <select value={formData.preferred_foot} onChange={(e) => setFormData({ ...formData, preferred_foot: e.target.value })} className={inputClass}>
                           <option value="Left">Left</option>
                           <option value="Right">Right</option>
                           <option value="Both">Both</option>
                         </select>
                       </div>
-
                       <div>
                         <label className={labelClass}>Nationality</label>
-                        <select
-                          value={formData.nationality}
-                          onChange={(e) =>
-                            setFormData({
-                              ...formData,
-                              nationality: e.target.value
-                            })
-                          }
-                          className={inputClass}
-                        >
+                        <select value={formData.nationality} onChange={(e) => setFormData({ ...formData, nationality: e.target.value })} className={inputClass}>
                           <option value="">Select Nationality</option>
-                          {countries.map(country => (
-                            <option key={country} value={country}>
-                              {country}
-                            </option>
-                          ))}
+                          {countries.map(country => (<option key={country} value={country}>{country}</option>))}
                         </select>
                       </div>
-
                       <div>
                         <label className={labelClass}>Jersey Number</label>
-                        <input
-                          type="number"
-                          value={formData.jersey_number}
-                          onChange={(e) =>
-                            setFormData({
-                              ...formData,
-                              jersey_number: e.target.value
-                            })
-                          }
-                          className={inputClass}
-                        />
+                        <input type="number" value={formData.jersey_number} onChange={(e) => setFormData({ ...formData, jersey_number: e.target.value })} className={inputClass} />
                       </div>
-
                       <div>
-                        <label className={labelClass}>
-                          Height (meters)
-                        </label>
-                        <input
-                          type="number"
-                          step="0.01"
-                          value={
-                            formData.height_cm
-                              ? (
-                                  parseFloat(formData.height_cm) / 100
-                                ).toFixed(2)
-                              : ''
-                          }
-                          onChange={(e) => {
-                            const meters = parseFloat(e.target.value)
-                            const cm = meters * 100
-
-                            setFormData({
-                              ...formData,
-                              height_cm: cm.toString()
-                            })
-                          }}
-                          className={inputClass}
-                          placeholder="1.85"
-                        />
+                        <label className={labelClass}>Height (meters)</label>
+                        <input type="number" step="0.01" value={formData.height_cm ? (parseFloat(formData.height_cm) / 100).toFixed(2) : ''} onChange={(e) => {
+                          const meters = parseFloat(e.target.value)
+                          const cm = meters * 100
+                          setFormData({ ...formData, height_cm: cm.toString() })
+                        }} className={inputClass} placeholder="1.85" />
                       </div>
-
                       <div>
-                        <label className={labelClass}>
-                          Weight (kg)
-                        </label>
-                        <input
-                          type="number"
-                          value={formData.weight_kg}
-                          onChange={(e) =>
-                            setFormData({
-                              ...formData,
-                              weight_kg: e.target.value
-                            })
-                          }
-                          className={inputClass}
-                          placeholder="75"
-                        />
+                        <label className={labelClass}>Weight (kg)</label>
+                        <input type="number" value={formData.weight_kg} onChange={(e) => setFormData({ ...formData, weight_kg: e.target.value })} className={inputClass} placeholder="75" />
                       </div>
                     </div>
                   </div>
@@ -1130,305 +989,99 @@ export default function ProfilePage() {
                   {/* APPLICATION DETAILS */}
                   <div className={cardClass}>
                     <div className="border-b border-white/[0.06] px-5 py-5">
-                      <h3 className="text-base font-bold text-white">
-                        Player Application Details
-                      </h3>
-                      <p className="mt-1 text-xs text-slate-600">
-                        Scouting and professional background
-                      </p>
+                      <h3 className="text-base font-bold text-white">Player Application Details</h3>
+                      <p className="mt-1 text-xs text-slate-600">Scouting and professional background</p>
                     </div>
-
                     <div className="grid grid-cols-1 gap-5 p-5 md:grid-cols-2">
                       <div>
-                        <label className={labelClass}>
-                          Highest Level Played
-                        </label>
-                        <input
-                          type="text"
-                          value={formData.highest_level_played}
-                          onChange={(e) =>
-                            setFormData({
-                              ...formData,
-                              highest_level_played: e.target.value
-                            })
-                          }
-                          className={inputClass}
-                          placeholder="e.g., Professional, Semi-Pro, Amateur"
-                        />
+                        <label className={labelClass}>Highest Level Played</label>
+                        <input type="text" value={formData.highest_level_played} onChange={(e) => setFormData({ ...formData, highest_level_played: e.target.value })} className={inputClass} placeholder="e.g., Professional, Semi-Pro, Amateur" />
                       </div>
-
                       <div>
-                        <label className={labelClass}>
-                          National Team Representation
-                        </label>
-                        <input
-                          type="text"
-                          value={
-                            formData.national_team_representation
-                          }
-                          onChange={(e) =>
-                            setFormData({
-                              ...formData,
-                              national_team_representation:
-                                e.target.value
-                            })
-                          }
-                          className={inputClass}
-                          placeholder="e.g., South Africa U23, 5 caps"
-                        />
+                        <label className={labelClass}>National Team Representation</label>
+                        <input type="text" value={formData.national_team_representation} onChange={(e) => setFormData({ ...formData, national_team_representation: e.target.value })} className={inputClass} placeholder="e.g., South Africa U23, 5 caps" />
                       </div>
-
                       <div>
-                        <label className={labelClass}>
-                          Transfermarkt Profile URL
-                        </label>
-                        <input
-                          type="url"
-                          value={formData.transfermarkt_url}
-                          onChange={(e) =>
-                            setFormData({
-                              ...formData,
-                              transfermarkt_url: e.target.value
-                            })
-                          }
-                          className={inputClass}
-                          placeholder="https://www.transfermarkt.com/..."
-                        />
+                        <label className={labelClass}>Transfermarkt Profile URL</label>
+                        <input type="url" value={formData.transfermarkt_url} onChange={(e) => setFormData({ ...formData, transfermarkt_url: e.target.value })} className={inputClass} placeholder="https://www.transfermarkt.com/..." />
                       </div>
-
                       <div>
-                        <label className={labelClass}>
-                          Agent History
-                        </label>
-                        <input
-                          type="text"
-                          value={formData.agent_history}
-                          onChange={(e) =>
-                            setFormData({
-                              ...formData,
-                              agent_history: e.target.value
-                            })
-                          }
-                          className={inputClass}
-                          placeholder="Previous agency representation"
-                        />
+                        <label className={labelClass}>Agent History</label>
+                        <input type="text" value={formData.agent_history} onChange={(e) => setFormData({ ...formData, agent_history: e.target.value })} className={inputClass} placeholder="Previous agency representation" />
                       </div>
-
                       <div>
-                        <label className={labelClass}>
-                          History of Trials Abroad
-                        </label>
-                        <input
-                          type="text"
-                          value={formData.trials_history}
-                          onChange={(e) =>
-                            setFormData({
-                              ...formData,
-                              trials_history: e.target.value
-                            })
-                          }
-                          className={inputClass}
-                          placeholder="e.g., Club X, Country, Year"
-                        />
+                        <label className={labelClass}>History of Trials Abroad</label>
+                        <input type="text" value={formData.trials_history} onChange={(e) => setFormData({ ...formData, trials_history: e.target.value })} className={inputClass} placeholder="e.g., Club X, Country, Year" />
                       </div>
-
                       <div>
-                        <label className={labelClass}>
-                          Video Highlight URL
-                        </label>
-                        <input
-                          type="url"
-                          value={formData.video_highlight_url}
-                          onChange={(e) =>
-                            setFormData({
-                              ...formData,
-                              video_highlight_url: e.target.value
-                            })
-                          }
-                          className={inputClass}
-                          placeholder="YouTube, Vimeo, or other video link"
-                        />
+                        <label className={labelClass}>Video Highlight URL</label>
+                        <input type="url" value={formData.video_highlight_url} onChange={(e) => setFormData({ ...formData, video_highlight_url: e.target.value })} className={inputClass} placeholder="YouTube, Vimeo, or other video link" />
                       </div>
-
                       <div className="md:col-span-2">
-                        <label className={labelClass}>
-                          Upload CV
-                        </label>
-
+                        <label className={labelClass}>Upload CV</label>
                         <div className="flex flex-wrap items-center gap-3">
-                          <input
-                            type="file"
-                            accept=".pdf,.docx"
-                            onChange={handleCVUpload}
-                            disabled={uploadingCV}
-                            className="hidden"
-                            id="cv-upload"
-                          />
-
-                          <label
-                            htmlFor="cv-upload"
-                            className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-dashed border-emerald-500/30 bg-emerald-500/[0.05] px-4 py-3 text-xs font-semibold text-emerald-400 transition hover:border-emerald-500/50 hover:bg-emerald-500/10"
-                          >
+                          <input type="file" accept=".pdf,.docx" onChange={handleCVUpload} disabled={uploadingCV} className="hidden" id="cv-upload" />
+                          <label htmlFor="cv-upload" className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-dashed border-emerald-500/30 bg-emerald-500/[0.05] px-4 py-3 text-xs font-semibold text-emerald-400 transition hover:border-emerald-500/50 hover:bg-emerald-500/10">
                             <FileText className="h-4 w-4" />
-                            {uploadingCV
-                              ? 'Uploading...'
-                              : 'Choose CV'}
+                            {uploadingCV ? 'Uploading...' : 'Choose CV'}
                           </label>
-
                           {formData.cv_url && (
-                            <a
-                              href={formData.cv_url}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="text-xs font-semibold text-emerald-400 hover:text-emerald-300"
-                            >
+                            <a href={formData.cv_url} target="_blank" rel="noopener noreferrer" className="text-xs font-semibold text-emerald-400 hover:text-emerald-300">
                               View Uploaded CV →
                             </a>
                           )}
                         </div>
-
-                        <p className="mt-2 text-[11px] text-slate-600">
-                          PDF or DOCX · Maximum 10MB
-                        </p>
+                        <p className="mt-2 text-[11px] text-slate-600">PDF or DOCX · Maximum 10MB</p>
                       </div>
                     </div>
                   </div>
 
-                  {/* CLUB */}
+                  {/* CLUB INFO */}
                   <div className={cardClass}>
                     <div className={sectionHeaderClass}>
                       <div>
-                        <h3 className="text-base font-bold text-white">
-                          Club Information
-                        </h3>
-                        <p className="mt-1 text-xs text-slate-600">
-                          Current club and contract details
-                        </p>
+                        <h3 className="text-base font-bold text-white">Club Information</h3>
+                        <p className="mt-1 text-xs text-slate-600">Current club and contract details</p>
                       </div>
                       {saveButton('club', saveClubInfo)}
                     </div>
-
                     <div className="grid grid-cols-1 gap-5 p-5 md:grid-cols-2">
                       <div>
-                        <label className={labelClass}>
-                          Current Club
-                        </label>
-                        <input
-                          type="text"
-                          value={formData.current_club}
-                          onChange={(e) =>
-                            setFormData({
-                              ...formData,
-                              current_club: e.target.value
-                            })
-                          }
-                          className={inputClass}
-                          placeholder="e.g., Kaizer Chiefs"
-                        />
+                        <label className={labelClass}>Current Club</label>
+                        <input type="text" value={formData.current_club} onChange={(e) => setFormData({ ...formData, current_club: e.target.value })} className={inputClass} placeholder="e.g., Kaizer Chiefs" />
                       </div>
-
                       <div>
-                        <label className={labelClass}>
-                          Club Since
-                        </label>
-                        <input
-                          type="date"
-                          value={formData.current_club_since}
-                          onChange={(e) =>
-                            setFormData({
-                              ...formData,
-                              current_club_since: e.target.value
-                            })
-                          }
-                          className={inputClass}
-                        />
+                        <label className={labelClass}>Club Since</label>
+                        <input type="date" value={formData.current_club_since} onChange={(e) => setFormData({ ...formData, current_club_since: e.target.value })} className={inputClass} />
                       </div>
-
                       <div>
-                        <label className={labelClass}>
-                          Contract Until
-                        </label>
-                        <input
-                          type="date"
-                          value={formData.contract_until}
-                          onChange={(e) =>
-                            setFormData({
-                              ...formData,
-                              contract_until: e.target.value
-                            })
-                          }
-                          className={inputClass}
-                        />
+                        <label className={labelClass}>Contract Until</label>
+                        <input type="date" value={formData.contract_until} onChange={(e) => setFormData({ ...formData, contract_until: e.target.value })} className={inputClass} />
                       </div>
-
                       <div>
-                        <label className={labelClass}>
-                          Market Value (€)
-                        </label>
-                        <input
-                          type="number"
-                          value={formData.market_value}
-                          onChange={(e) =>
-                            setFormData({
-                              ...formData,
-                              market_value: e.target.value
-                            })
-                          }
-                          className={inputClass}
-                          placeholder="e.g., 500000"
-                        />
+                        <label className={labelClass}>Market Value (€)</label>
+                        <input type="number" value={formData.market_value} onChange={(e) => setFormData({ ...formData, market_value: e.target.value })} className={inputClass} placeholder="e.g., 500000" />
                       </div>
                     </div>
                   </div>
 
-                  {/* AGENT */}
+                  {/* AGENT INFO */}
                   <div className={cardClass}>
                     <div className={sectionHeaderClass}>
                       <div>
-                        <h3 className="text-base font-bold text-white">
-                          Agent Information
-                        </h3>
-                        <p className="mt-1 text-xs text-slate-600">
-                          Representation details
-                        </p>
+                        <h3 className="text-base font-bold text-white">Agent Information</h3>
+                        <p className="mt-1 text-xs text-slate-600">Representation details</p>
                       </div>
                       {saveButton('agent', saveAgentInfo)}
                     </div>
-
                     <div className="grid grid-cols-1 gap-5 p-5 md:grid-cols-2">
                       <div>
-                        <label className={labelClass}>
-                          Agent Name
-                        </label>
-                        <input
-                          type="text"
-                          value={formData.agent_name}
-                          onChange={(e) =>
-                            setFormData({
-                              ...formData,
-                              agent_name: e.target.value
-                            })
-                          }
-                          className={inputClass}
-                        />
+                        <label className={labelClass}>Agent Name</label>
+                        <input type="text" value={formData.agent_name} onChange={(e) => setFormData({ ...formData, agent_name: e.target.value })} className={inputClass} />
                       </div>
-
                       <div>
-                        <label className={labelClass}>
-                          Agent Contact
-                        </label>
-                        <input
-                          type="text"
-                          value={formData.agent_contact}
-                          onChange={(e) =>
-                            setFormData({
-                              ...formData,
-                              agent_contact: e.target.value
-                            })
-                          }
-                          className={inputClass}
-                          placeholder="Email or Phone"
-                        />
+                        <label className={labelClass}>Agent Contact</label>
+                        <input type="text" value={formData.agent_contact} onChange={(e) => setFormData({ ...formData, agent_contact: e.target.value })} className={inputClass} placeholder="Email or Phone" />
                       </div>
                     </div>
                   </div>
@@ -1437,29 +1090,13 @@ export default function ProfilePage() {
                   <div className={cardClass}>
                     <div className={sectionHeaderClass}>
                       <div>
-                        <h3 className="text-base font-bold text-white">
-                          Biography
-                        </h3>
-                        <p className="mt-1 text-xs text-slate-600">
-                          Tell scouts about your journey
-                        </p>
+                        <h3 className="text-base font-bold text-white">Biography</h3>
+                        <p className="mt-1 text-xs text-slate-600">Tell scouts about your journey</p>
                       </div>
                       {saveButton('bio', saveBio)}
                     </div>
-
                     <div className="p-5">
-                      <textarea
-                        value={formData.bio}
-                        onChange={(e) =>
-                          setFormData({
-                            ...formData,
-                            bio: e.target.value
-                          })
-                        }
-                        rows={5}
-                        className={`${inputClass} resize-none`}
-                        placeholder="Tell your story..."
-                      />
+                      <textarea value={formData.bio} onChange={(e) => setFormData({ ...formData, bio: e.target.value })} rows={5} className={`${inputClass} resize-none`} placeholder="Tell your story..." />
                     </div>
                   </div>
 
@@ -1471,60 +1108,27 @@ export default function ProfilePage() {
                           <Award className="h-5 w-5 text-amber-400" />
                           Achievements
                         </h3>
-                        <p className="mt-1 text-xs text-slate-600">
-                          Showcase your biggest accomplishments
-                        </p>
+                        <p className="mt-1 text-xs text-slate-600">Showcase your biggest accomplishments</p>
                       </div>
-                      {saveButton(
-                        'achievements',
-                        saveAchievements
-                      )}
+                      {saveButton('achievements', saveAchievements)}
                     </div>
-
                     <div className="p-5">
                       <div className="space-y-2">
-                        {achievements.map(
-                          (achievement, idx) => (
-                            <div
-                              key={idx}
-                              className="flex items-center gap-3 rounded-xl border border-white/[0.06] bg-[#080d0a] p-3"
-                            >
-                              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-amber-400/10">
-                                <Award className="h-4 w-4 text-amber-400" />
-                              </div>
-
-                              <span className="flex-1 text-sm text-slate-300">
-                                {achievement}
-                              </span>
-
-                              <button
-                                onClick={() =>
-                                  removeAchievement(idx)
-                                }
-                                className="rounded-lg p-2 text-slate-600 transition hover:bg-red-500/10 hover:text-red-400"
-                              >
-                                <Trash className="h-4 w-4" />
-                              </button>
+                        {achievements.map((achievement, idx) => (
+                          <div key={idx} className="flex items-center gap-3 rounded-xl border border-white/[0.06] bg-[#080d0a] p-3">
+                            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-amber-400/10">
+                              <Award className="h-4 w-4 text-amber-400" />
                             </div>
-                          )
-                        )}
+                            <span className="flex-1 text-sm text-slate-300">{achievement}</span>
+                            <button onClick={() => removeAchievement(idx)} className="rounded-lg p-2 text-slate-600 transition hover:bg-red-500/10 hover:text-red-400">
+                              <Trash className="h-4 w-4" />
+                            </button>
+                          </div>
+                        ))}
                       </div>
-
                       <div className="mt-4 flex gap-2">
-                        <input
-                          type="text"
-                          value={newAchievement}
-                          onChange={(e) =>
-                            setNewAchievement(e.target.value)
-                          }
-                          placeholder="Add achievement..."
-                          className={inputClass}
-                        />
-
-                        <button
-                          onClick={addAchievement}
-                          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-500 text-[#061009] transition hover:bg-emerald-400"
-                        >
+                        <input type="text" value={newAchievement} onChange={(e) => setNewAchievement(e.target.value)} placeholder="Add achievement..." className={inputClass} />
+                        <button onClick={addAchievement} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-500 text-[#061009] transition hover:bg-emerald-400">
                           <Plus className="h-5 w-5" />
                         </button>
                       </div>
@@ -1536,196 +1140,71 @@ export default function ProfilePage() {
                   {/* PLAYER INFORMATION */}
                   <div className={cardClass}>
                     <div className="border-b border-white/[0.06] px-5 py-5">
-                      <h3 className="text-base font-bold text-white">
-                        Player Information
-                      </h3>
+                      <h3 className="text-base font-bold text-white">Player Information</h3>
                     </div>
-
                     <div className="grid grid-cols-2 gap-px bg-white/[0.05] md:grid-cols-4">
                       {[
                         ['Position', profile?.position],
                         ['Preferred Foot', profile?.preferred_foot],
-                        [
-                          'Height',
-                          profile?.height_cm
-                            ? `${(
-                                profile.height_cm / 100
-                              ).toFixed(2)}m`
-                            : '-'
-                        ],
-                        [
-                          'Weight',
-                          profile?.weight_kg
-                            ? `${profile.weight_kg}kg`
-                            : '-'
-                        ],
-                        [
-                          'Jersey Number',
-                          profile?.jersey_number
-                        ],
-                        [
-                          'Highest Level',
-                          profile?.highest_level_played
-                        ],
-                        [
-                          'National Team',
-                          profile?.national_team_representation
-                        ],
-                        [
-                          'Agent History',
-                          profile?.agent_history
-                        ]
+                        ['Height', profile?.height_cm ? `${(profile.height_cm / 100).toFixed(2)}m` : '-'],
+                        ['Weight', profile?.weight_kg ? `${profile.weight_kg}kg` : '-'],
+                        ['Jersey Number', profile?.jersey_number],
+                        ['Highest Level', profile?.highest_level_played],
+                        ['National Team', profile?.national_team_representation],
+                        ['Agent History', profile?.agent_history]
                       ].map(([label, value]) => (
-                        <div
-                          key={label}
-                          className="bg-[#0b100d] p-4"
-                        >
-                          <p className="text-[10px] font-bold uppercase tracking-wider text-slate-600">
-                            {label}
-                          </p>
-                          <p className="mt-1 text-sm font-semibold text-slate-200">
-                            {value || '-'}
-                          </p>
+                        <div key={label} className="bg-[#0b100d] p-4">
+                          <p className="text-[10px] font-bold uppercase tracking-wider text-slate-600">{label}</p>
+                          <p className="mt-1 text-sm font-semibold text-slate-200">{value || '-'}</p>
                         </div>
                       ))}
                     </div>
-
                     {profile?.transfermarkt_url && (
                       <div className="border-t border-white/[0.06] p-5">
-                        <p className={labelClass}>
-                          Transfermarkt Profile
-                        </p>
-
-                        <a
-                          href={profile.transfermarkt_url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="break-all text-sm font-medium text-emerald-400 hover:text-emerald-300"
-                        >
+                        <p className={labelClass}>Transfermarkt Profile</p>
+                        <a href={profile.transfermarkt_url} target="_blank" rel="noopener noreferrer" className="break-all text-sm font-medium text-emerald-400 hover:text-emerald-300">
                           {profile.transfermarkt_url}
                         </a>
                       </div>
                     )}
                   </div>
 
-                  {/* PERFORMANCE */}
-                  <div className={cardClass}>
-                    <div className="border-b border-white/[0.06] px-5 py-5">
-                      <h3 className="text-base font-bold text-white">
-                        Performance Ratings
-                      </h3>
-                      <p className="mt-1 text-xs text-slate-600">
-                        Current player assessment
-                      </p>
-                    </div>
-
-                    <div className="grid grid-cols-1 gap-5 p-5 sm:grid-cols-2 lg:grid-cols-3">
-                      {Object.entries(
-                        performanceRatings
-                      ).map(([key, value]) => (
-                        <div key={key}>
-                          <div className="mb-2 flex items-center justify-between">
-                            <span className="text-xs font-semibold capitalize text-slate-400">
-                              {key}
-                            </span>
-
-                            <span className="text-sm font-black text-emerald-400">
-                              {value}
-                            </span>
-                          </div>
-
-                          <div className="h-2 overflow-hidden rounded-full bg-white/[0.06]">
-                            <div
-                              className="h-full rounded-full bg-gradient-to-r from-emerald-600 to-emerald-300"
-                              style={{
-                                width: `${value}%`
-                              }}
-                            />
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
+                  {/* NOTE: MANUAL PERFORMANCE RATINGS REMOVED FROM HERE */}
 
                   {/* CLUB */}
                   <div className={cardClass}>
                     <div className="border-b border-white/[0.06] px-5 py-5">
-                      <h3 className="text-base font-bold text-white">
-                        Club Information
-                      </h3>
+                      <h3 className="text-base font-bold text-white">Club Information</h3>
                     </div>
-
                     <div className="grid grid-cols-2 gap-px bg-white/[0.05] md:grid-cols-4">
                       {[
                         ['Current Club', profile?.current_club],
-                        [
-                          'Club Since',
-                          profile?.current_club_since
-                            ? new Date(
-                                profile.current_club_since
-                              ).getFullYear()
-                            : '-'
-                        ],
-                        [
-                          'Contract Until',
-                          profile?.contract_until
-                            ? new Date(
-                                profile.contract_until
-                              ).getFullYear()
-                            : '-'
-                        ],
-                        [
-                          'Market Value',
-                          profile?.market_value
-                            ? `€${(
-                                profile.market_value / 1000000
-                              ).toFixed(1)}M`
-                            : '-'
-                        ]
+                        ['Club Since', profile?.current_club_since ? new Date(profile.current_club_since).getFullYear() : '-'],
+                        ['Contract Until', profile?.contract_until ? new Date(profile.contract_until).getFullYear() : '-'],
+                        ['Market Value', profile?.market_value ? `€${(profile.market_value / 1000000).toFixed(1)}M` : '-']
                       ].map(([label, value]) => (
-                        <div
-                          key={label}
-                          className="bg-[#0b100d] p-4"
-                        >
-                          <p className="text-[10px] font-bold uppercase tracking-wider text-slate-600">
-                            {label}
-                          </p>
-
-                          <p className="mt-1 text-sm font-semibold text-slate-200">
-                            {value || '-'}
-                          </p>
+                        <div key={label} className="bg-[#0b100d] p-4">
+                          <p className="text-[10px] font-bold uppercase tracking-wider text-slate-600">{label}</p>
+                          <p className="mt-1 text-sm font-semibold text-slate-200">{value || '-'}</p>
                         </div>
                       ))}
                     </div>
                   </div>
 
                   {/* AGENT */}
-                  {(profile?.agent_name ||
-                    profile?.agent_contact) && (
+                  {(profile?.agent_name || profile?.agent_contact) && (
                     <div className={cardClass}>
                       <div className="border-b border-white/[0.06] px-5 py-5">
-                        <h3 className="text-base font-bold text-white">
-                          Agent Information
-                        </h3>
+                        <h3 className="text-base font-bold text-white">Agent Information</h3>
                       </div>
-
                       <div className="grid grid-cols-1 gap-5 p-5 md:grid-cols-2">
                         <div>
-                          <p className={labelClass}>
-                            Agent Name
-                          </p>
-                          <p className="text-sm font-semibold text-slate-200">
-                            {profile?.agent_name || '-'}
-                          </p>
+                          <p className={labelClass}>Agent Name</p>
+                          <p className="text-sm font-semibold text-slate-200">{profile?.agent_name || '-'}</p>
                         </div>
-
                         <div>
-                          <p className={labelClass}>
-                            Contact
-                          </p>
-                          <p className="text-sm font-semibold text-slate-200">
-                            {profile?.agent_contact || '-'}
-                          </p>
+                          <p className={labelClass}>Contact</p>
+                          <p className="text-sm font-semibold text-slate-200">{profile?.agent_contact || '-'}</p>
                         </div>
                       </div>
                     </div>
@@ -1740,19 +1219,13 @@ export default function ProfilePage() {
                           Achievements
                         </h3>
                       </div>
-
                       <div className="flex flex-wrap gap-2 p-5">
-                        {achievements.map(
-                          (achievement, idx) => (
-                            <span
-                              key={idx}
-                              className="inline-flex items-center gap-2 rounded-full border border-amber-400/15 bg-amber-400/[0.06] px-3 py-2 text-xs font-semibold text-amber-300"
-                            >
-                              <Award className="h-3.5 w-3.5" />
-                              {achievement}
-                            </span>
-                          )
-                        )}
+                        {achievements.map((achievement, idx) => (
+                          <span key={idx} className="inline-flex items-center gap-2 rounded-full border border-amber-400/15 bg-amber-400/[0.06] px-3 py-2 text-xs font-semibold text-amber-300">
+                            <Award className="h-3.5 w-3.5" />
+                            {achievement}
+                          </span>
+                        ))}
                       </div>
                     </div>
                   )}
@@ -1761,15 +1234,10 @@ export default function ProfilePage() {
                   {profile?.bio && (
                     <div className={cardClass}>
                       <div className="border-b border-white/[0.06] px-5 py-5">
-                        <h3 className="text-base font-bold text-white">
-                          Biography
-                        </h3>
+                        <h3 className="text-base font-bold text-white">Biography</h3>
                       </div>
-
                       <div className="p-5">
-                        <p className="text-sm leading-7 text-slate-400">
-                          {profile.bio}
-                        </p>
+                        <p className="text-sm leading-7 text-slate-400">{profile.bio}</p>
                       </div>
                     </div>
                   )}
@@ -1782,23 +1250,12 @@ export default function ProfilePage() {
                           <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-500/10">
                             <FileText className="h-5 w-5 text-emerald-400" />
                           </div>
-
                           <div>
-                            <h3 className="text-sm font-bold text-white">
-                              Player CV
-                            </h3>
-                            <p className="mt-1 text-xs text-slate-600">
-                              Professional player document
-                            </p>
+                            <h3 className="text-sm font-bold text-white">Player CV</h3>
+                            <p className="mt-1 text-xs text-slate-600">Professional player document</p>
                           </div>
                         </div>
-
-                        <a
-                          href={profile.cv_url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center justify-center gap-2 rounded-xl border border-emerald-500/20 bg-emerald-500/[0.06] px-4 py-2.5 text-xs font-bold text-emerald-400 transition hover:bg-emerald-500/10"
-                        >
+                        <a href={profile.cv_url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 rounded-xl border border-emerald-500/20 bg-emerald-500/[0.06] px-4 py-2.5 text-xs font-bold text-emerald-400 transition hover:bg-emerald-500/10">
                           <FileText className="h-4 w-4" />
                           View CV
                         </a>
@@ -1814,23 +1271,12 @@ export default function ProfilePage() {
                           <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-amber-400/10">
                             <Video className="h-5 w-5 text-amber-400" />
                           </div>
-
                           <div>
-                            <h3 className="text-sm font-bold text-white">
-                              Video Highlights
-                            </h3>
-                            <p className="mt-1 text-xs text-slate-600">
-                              Player highlight reel
-                            </p>
+                            <h3 className="text-sm font-bold text-white">Video Highlights</h3>
+                            <p className="mt-1 text-xs text-slate-600">Player highlight reel</p>
                           </div>
                         </div>
-
-                        <a
-                          href={profile.video_highlight_url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center justify-center gap-2 rounded-xl border border-amber-400/20 bg-amber-400/[0.06] px-4 py-2.5 text-xs font-bold text-amber-300 transition hover:bg-amber-400/10"
-                        >
+                        <a href={profile.video_highlight_url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 rounded-xl border border-amber-400/20 bg-amber-400/[0.06] px-4 py-2.5 text-xs font-bold text-amber-300 transition hover:bg-amber-400/10">
                           <Video className="h-4 w-4" />
                           Watch Highlights
                         </a>
@@ -1842,18 +1288,14 @@ export default function ProfilePage() {
             </div>
           )}
 
-          {/* ================= SEASON STATS ================= */}
+          {/* SEASON STATS TAB */}
           {activeTab === 'stats' && (
             <div className="space-y-5">
-
               {editing && (
                 <div className={cardClass}>
                   <div className="border-b border-white/[0.06] px-5 py-5">
-                    <h3 className="text-base font-bold text-white">
-                      Add Season Statistics
-                    </h3>
+                    <h3 className="text-base font-bold text-white">Add Season Statistics</h3>
                   </div>
-
                   <div className="grid grid-cols-1 gap-5 p-5 md:grid-cols-2 lg:grid-cols-3">
                     {[
                       ['season', 'Season', 'text', '2023/2024'],
@@ -1861,25 +1303,10 @@ export default function ProfilePage() {
                       ['club', 'Club', 'text', 'Club name']
                     ].map(([field, label, type, placeholder]) => (
                       <div key={field}>
-                        <label className={labelClass}>
-                          {label} *
-                        </label>
-
-                        <input
-                          type={type}
-                          value={(newSeasonStat as any)[field]}
-                          onChange={(e) =>
-                            setNewSeasonStat({
-                              ...newSeasonStat,
-                              [field]: e.target.value
-                            })
-                          }
-                          className={inputClass}
-                          placeholder={placeholder}
-                        />
+                        <label className={labelClass}>{label} *</label>
+                        <input type={type} value={(newSeasonStat as any)[field]} onChange={(e) => setNewSeasonStat({ ...newSeasonStat, [field]: e.target.value })} className={inputClass} placeholder={placeholder} />
                       </div>
                     ))}
-
                     {[
                       ['appearances', 'Appearances'],
                       ['goals', 'Goals'],
@@ -1891,32 +1318,13 @@ export default function ProfilePage() {
                       ['shot_accuracy', 'Shot Accuracy (%)']
                     ].map(([field, label]) => (
                       <div key={field}>
-                        <label className={labelClass}>
-                          {label}
-                        </label>
-
-                        <input
-                          type="number"
-                          value={(newSeasonStat as any)[field]}
-                          onChange={(e) =>
-                            setNewSeasonStat({
-                              ...newSeasonStat,
-                              [field]: parseInt(
-                                e.target.value
-                              )
-                            })
-                          }
-                          className={inputClass}
-                        />
+                        <label className={labelClass}>{label}</label>
+                        <input type="number" value={(newSeasonStat as any)[field]} onChange={(e) => setNewSeasonStat({ ...newSeasonStat, [field]: parseInt(e.target.value) })} className={inputClass} />
                       </div>
                     ))}
                   </div>
-
                   <div className="px-5 pb-5">
-                    <button
-                      onClick={addSeasonStat}
-                      className="inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-5 py-3 text-xs font-bold text-[#061009] transition hover:bg-emerald-400"
-                    >
+                    <button onClick={addSeasonStat} className="inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-5 py-3 text-xs font-bold text-[#061009] transition hover:bg-emerald-400">
                       <Plus className="h-4 w-4" />
                       Add Season Stats
                     </button>
@@ -1929,44 +1337,25 @@ export default function ProfilePage() {
                   <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-emerald-500/10">
                     <TrendingUp className="h-7 w-7 text-emerald-400" />
                   </div>
-
-                  <p className="mt-4 text-sm font-semibold text-slate-400">
-                    No season statistics added yet
-                  </p>
+                  <p className="mt-4 text-sm font-semibold text-slate-400">No season statistics added yet</p>
                 </div>
               ) : (
                 <div className="space-y-4">
                   {seasonStats.map(stat => (
-                    <div
-                      key={stat.id}
-                      className={cardClass}
-                    >
+                    <div key={stat.id} className={cardClass}>
                       <div className="flex flex-col gap-4 border-b border-white/[0.06] p-5 sm:flex-row sm:items-start sm:justify-between">
                         <div>
                           <div className="flex items-center gap-3">
-                            <span className="rounded-lg bg-emerald-500/10 px-3 py-1.5 text-sm font-black text-emerald-400">
-                              {stat.season}
-                            </span>
+                            <span className="rounded-lg bg-emerald-500/10 px-3 py-1.5 text-sm font-black text-emerald-400">{stat.season}</span>
                           </div>
-
-                          <p className="mt-3 text-sm text-slate-400">
-                            {stat.competition}
-                            {stat.club && ` • ${stat.club}`}
-                          </p>
+                          <p className="mt-3 text-sm text-slate-400">{stat.competition}{stat.club && ` • ${stat.club}`}</p>
                         </div>
-
                         {editing && (
-                          <button
-                            onClick={() =>
-                              deleteSeasonStat(stat.id)
-                            }
-                            className="self-start rounded-xl p-2 text-slate-600 transition hover:bg-red-500/10 hover:text-red-400"
-                          >
+                          <button onClick={() => deleteSeasonStat(stat.id)} className="self-start rounded-xl p-2 text-slate-600 transition hover:bg-red-500/10 hover:text-red-400">
                             <Trash className="h-4 w-4" />
                           </button>
                         )}
                       </div>
-
                       <div className="grid grid-cols-2 gap-px bg-white/[0.05] sm:grid-cols-3 lg:grid-cols-6">
                         {[
                           ['Appearances', stat.appearances, 'text-white'],
@@ -1976,17 +1365,9 @@ export default function ProfilePage() {
                           ['Pass Accuracy', `${stat.pass_accuracy}%`, 'text-amber-400'],
                           ['Shot Accuracy', `${stat.shot_accuracy}%`, 'text-purple-400']
                         ].map(([label, value, color]) => (
-                          <div
-                            key={label}
-                            className="bg-[#0b100d] p-5 text-center"
-                          >
-                            <p className={`text-2xl font-black ${color}`}>
-                              {value}
-                            </p>
-
-                            <p className="mt-1 text-[10px] font-bold uppercase tracking-wider text-slate-600">
-                              {label}
-                            </p>
+                          <div key={label} className="bg-[#0b100d] p-5 text-center">
+                            <p className={`text-2xl font-black ${color}`}>{value}</p>
+                            <p className="mt-1 text-[10px] font-bold uppercase tracking-wider text-slate-600">{label}</p>
                           </div>
                         ))}
                       </div>
@@ -1997,18 +1378,14 @@ export default function ProfilePage() {
             </div>
           )}
 
-          {/* ================= CAREER ================= */}
+          {/* CAREER TAB */}
           {activeTab === 'career' && (
             <div className="space-y-5">
-
               {editing && (
                 <div className={cardClass}>
                   <div className="border-b border-white/[0.06] px-5 py-5">
-                    <h3 className="text-base font-bold text-white">
-                      Add Career History
-                    </h3>
+                    <h3 className="text-base font-bold text-white">Add Career History</h3>
                   </div>
-
                   <div className="grid grid-cols-1 gap-5 p-5 md:grid-cols-2">
                     {[
                       ['club_name', 'Club Name', 'e.g., Kaizer Chiefs'],
@@ -2016,158 +1393,48 @@ export default function ProfilePage() {
                       ['country', 'Country', 'e.g., South Africa']
                     ].map(([field, label, placeholder]) => (
                       <div key={field}>
-                        <label className={labelClass}>
-                          {label}
-                          {field === 'club_name' && ' *'}
-                        </label>
-
-                        <input
-                          type="text"
-                          value={(newCareerEntry as any)[field]}
-                          onChange={(e) =>
-                            setNewCareerEntry({
-                              ...newCareerEntry,
-                              [field]: e.target.value
-                            })
-                          }
-                          className={inputClass}
-                          placeholder={placeholder}
-                        />
+                        <label className={labelClass}>{label}{field === 'club_name' && ' *'}</label>
+                        <input type="text" value={(newCareerEntry as any)[field]} onChange={(e) => setNewCareerEntry({ ...newCareerEntry, [field]: e.target.value })} className={inputClass} placeholder={placeholder} />
                       </div>
                     ))}
-
                     <div>
-                      <label className={labelClass}>
-                        Start Date
-                      </label>
-
-                      <input
-                        type="date"
-                        value={newCareerEntry.start_date}
-                        onChange={(e) =>
-                          setNewCareerEntry({
-                            ...newCareerEntry,
-                            start_date: e.target.value
-                          })
-                        }
-                        className={inputClass}
-                      />
+                      <label className={labelClass}>Start Date</label>
+                      <input type="date" value={newCareerEntry.start_date} onChange={(e) => setNewCareerEntry({ ...newCareerEntry, start_date: e.target.value })} className={inputClass} />
                     </div>
-
                     <div>
-                      <label className={labelClass}>
-                        End Date
-                      </label>
-
-                      <input
-                        type="date"
-                        value={newCareerEntry.end_date}
-                        onChange={(e) =>
-                          setNewCareerEntry({
-                            ...newCareerEntry,
-                            end_date: e.target.value
-                          })
-                        }
-                        disabled={newCareerEntry.is_current}
-                        className={`${inputClass} disabled:cursor-not-allowed disabled:opacity-40`}
-                      />
+                      <label className={labelClass}>End Date</label>
+                      <input type="date" value={newCareerEntry.end_date} onChange={(e) => setNewCareerEntry({ ...newCareerEntry, end_date: e.target.value })} disabled={newCareerEntry.is_current} className={`${inputClass} disabled:cursor-not-allowed disabled:opacity-40`} />
                     </div>
-
                     <div>
-                      <label className={labelClass}>
-                        Transfer Type
-                      </label>
-
-                      <select
-                        value={newCareerEntry.transfer_type}
-                        onChange={(e) =>
-                          setNewCareerEntry({
-                            ...newCareerEntry,
-                            transfer_type: e.target.value
-                          })
-                        }
-                        className={inputClass}
-                      >
-                        <option value="permanent">
-                          Permanent Transfer
-                        </option>
+                      <label className={labelClass}>Transfer Type</label>
+                      <select value={newCareerEntry.transfer_type} onChange={(e) => setNewCareerEntry({ ...newCareerEntry, transfer_type: e.target.value })} className={inputClass}>
+                        <option value="permanent">Permanent Transfer</option>
                         <option value="loan">Loan</option>
                         <option value="free">Free Transfer</option>
                         <option value="youth">Youth Academy</option>
                       </select>
                     </div>
-
                     <div>
-                      <label className={labelClass}>
-                        Transfer Fee (€)
-                      </label>
-
-                      <input
-                        type="number"
-                        value={newCareerEntry.transfer_fee}
-                        onChange={(e) =>
-                          setNewCareerEntry({
-                            ...newCareerEntry,
-                            transfer_fee: e.target.value
-                          })
-                        }
-                        className={inputClass}
-                        placeholder="e.g., 5000000"
-                      />
+                      <label className={labelClass}>Transfer Fee (€)</label>
+                      <input type="number" value={newCareerEntry.transfer_fee} onChange={(e) => setNewCareerEntry({ ...newCareerEntry, transfer_fee: e.target.value })} className={inputClass} placeholder="e.g., 5000000" />
                     </div>
-
                     {[
                       ['appearances', 'Appearances'],
                       ['goals', 'Goals'],
                       ['assists', 'Assists']
                     ].map(([field, label]) => (
                       <div key={field}>
-                        <label className={labelClass}>
-                          {label}
-                        </label>
-
-                        <input
-                          type="number"
-                          value={(newCareerEntry as any)[field]}
-                          onChange={(e) =>
-                            setNewCareerEntry({
-                              ...newCareerEntry,
-                              [field]: parseInt(
-                                e.target.value
-                              )
-                            })
-                          }
-                          className={inputClass}
-                        />
+                        <label className={labelClass}>{label}</label>
+                        <input type="number" value={(newCareerEntry as any)[field]} onChange={(e) => setNewCareerEntry({ ...newCareerEntry, [field]: parseInt(e.target.value) })} className={inputClass} />
                       </div>
                     ))}
-
                     <label className="flex cursor-pointer items-center gap-3 rounded-xl border border-white/[0.07] bg-[#080d0a] p-4">
-                      <input
-                        type="checkbox"
-                        id="is_current"
-                        checked={newCareerEntry.is_current}
-                        onChange={(e) =>
-                          setNewCareerEntry({
-                            ...newCareerEntry,
-                            is_current: e.target.checked,
-                            end_date: ''
-                          })
-                        }
-                        className="h-4 w-4 accent-emerald-500"
-                      />
-
-                      <span className="text-sm font-semibold text-slate-300">
-                        Current Club
-                      </span>
+                      <input type="checkbox" id="is_current" checked={newCareerEntry.is_current} onChange={(e) => setNewCareerEntry({ ...newCareerEntry, is_current: e.target.checked, end_date: '' })} className="h-4 w-4 accent-emerald-500" />
+                      <span className="text-sm font-semibold text-slate-300">Current Club</span>
                     </label>
                   </div>
-
                   <div className="px-5 pb-5">
-                    <button
-                      onClick={addCareerEntry}
-                      className="inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-5 py-3 text-xs font-bold text-[#061009] transition hover:bg-emerald-400"
-                    >
+                    <button onClick={addCareerEntry} className="inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-5 py-3 text-xs font-bold text-[#061009] transition hover:bg-emerald-400">
                       <Plus className="h-4 w-4" />
                       Add Career Entry
                     </button>
@@ -2180,161 +1447,80 @@ export default function ProfilePage() {
                   <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-amber-400/10">
                     <Briefcase className="h-7 w-7 text-amber-400" />
                   </div>
-
-                  <p className="mt-4 text-sm font-semibold text-slate-400">
-                    No career history added yet
-                  </p>
+                  <p className="mt-4 text-sm font-semibold text-slate-400">No career history added yet</p>
                 </div>
               ) : (
                 <div className="relative">
                   <div className="absolute bottom-5 left-[22px] top-5 w-px bg-gradient-to-b from-emerald-500/50 via-white/10 to-transparent" />
-
                   <div className="space-y-5">
-                    {careerHistory.map(
-                      (entry, index) => (
-                        <div
-                          key={entry.id}
-                          className="relative pl-12"
-                        >
-                          <div className="absolute left-3 top-6 flex h-5 w-5 items-center justify-center rounded-full border-4 border-[#070b09] bg-emerald-400 shadow-[0_0_15px_rgba(52,211,153,.35)]" />
-
-                          <div className={cardClass}>
-                            <div className="p-5">
-                              <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-                                <div>
-                                  <div className="flex flex-wrap items-center gap-2">
-                                    <h3 className="text-lg font-black text-white">
-                                      {entry.club_name}
-                                    </h3>
-
-                                    {entry.is_current && (
-                                      <span className="rounded-full bg-emerald-500/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-emerald-400">
-                                        Current
-                                      </span>
-                                    )}
-                                  </div>
-
-                                  <p className="mt-1 text-sm text-slate-500">
-                                    {entry.league &&
-                                      `${entry.league} • `}
-                                    {entry.country}
-                                  </p>
-
-                                  <p className="mt-2 text-xs font-semibold text-slate-600">
-                                    {entry.start_date &&
-                                      new Date(
-                                        entry.start_date
-                                      ).getFullYear()}{' '}
-                                    -
-                                    {' '}
-                                    {entry.is_current
-                                      ? 'Present'
-                                      : entry.end_date
-                                        ? new Date(
-                                            entry.end_date
-                                          ).getFullYear()
-                                        : ''}
-                                  </p>
-                                </div>
-
-                                {editing && (
-                                  <button
-                                    onClick={() =>
-                                      deleteCareerEntry(
-                                        entry.id
-                                      )
-                                    }
-                                    className="self-start rounded-xl p-2 text-slate-600 transition hover:bg-red-500/10 hover:text-red-400"
-                                  >
-                                    <Trash className="h-4 w-4" />
-                                  </button>
-                                )}
-                              </div>
-
-                              <div className="mt-5 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
-                                {entry.appearances > 0 && (
-                                  <span className="rounded-lg border border-white/[0.06] bg-white/[0.02] px-3 py-2 text-xs font-semibold text-slate-400">
-                                    {entry.appearances} apps
-                                  </span>
-                                )}
-
-                                {entry.goals > 0 && (
-                                  <span className="rounded-lg border border-emerald-500/10 bg-emerald-500/[0.04] px-3 py-2 text-xs font-semibold text-emerald-400">
-                                    {entry.goals} goals
-                                  </span>
-                                )}
-
-                                {entry.assists > 0 && (
-                                  <span className="rounded-lg border border-sky-500/10 bg-sky-500/[0.04] px-3 py-2 text-xs font-semibold text-sky-400">
-                                    {entry.assists} assists
-                                  </span>
-                                )}
-
-                                {entry.transfer_fee &&
-                                  entry.transfer_fee > 0 && (
-                                    <span className="rounded-lg border border-amber-500/10 bg-amber-500/[0.04] px-3 py-2 text-xs font-semibold text-amber-400">
-                                      €
-                                      {(
-                                        entry.transfer_fee /
-                                        1000000
-                                      ).toFixed(1)}
-                                      M
-                                    </span>
+                    {careerHistory.map((entry, index) => (
+                      <div key={entry.id} className="relative pl-12">
+                        <div className="absolute left-3 top-6 flex h-5 w-5 items-center justify-center rounded-full border-4 border-[#070b09] bg-emerald-400 shadow-[0_0_15px_rgba(52,211,153,.35)]" />
+                        <div className={cardClass}>
+                          <div className="p-5">
+                            <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+                              <div>
+                                <div className="flex flex-wrap items-center gap-2">
+                                  <h3 className="text-lg font-black text-white">{entry.club_name}</h3>
+                                  {entry.is_current && (
+                                    <span className="rounded-full bg-emerald-500/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-emerald-400">Current</span>
                                   )}
+                                </div>
+                                <p className="mt-1 text-sm text-slate-500">{entry.league && `${entry.league} • `}{entry.country}</p>
+                                <p className="mt-2 text-xs font-semibold text-slate-600">
+                                  {entry.start_date && new Date(entry.start_date).getFullYear()} - {entry.is_current ? 'Present' : entry.end_date ? new Date(entry.end_date).getFullYear() : ''}
+                                </p>
                               </div>
+                              {editing && (
+                                <button onClick={() => deleteCareerEntry(entry.id)} className="self-start rounded-xl p-2 text-slate-600 transition hover:bg-red-500/10 hover:text-red-400">
+                                  <Trash className="h-4 w-4" />
+                                </button>
+                              )}
+                            </div>
+                            <div className="mt-5 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
+                              {entry.appearances > 0 && (
+                                <span className="rounded-lg border border-white/[0.06] bg-white/[0.02] px-3 py-2 text-xs font-semibold text-slate-400">{entry.appearances} apps</span>
+                              )}
+                              {entry.goals > 0 && (
+                                <span className="rounded-lg border border-emerald-500/10 bg-emerald-500/[0.04] px-3 py-2 text-xs font-semibold text-emerald-400">{entry.goals} goals</span>
+                              )}
+                              {entry.assists > 0 && (
+                                <span className="rounded-lg border border-sky-500/10 bg-sky-500/[0.04] px-3 py-2 text-xs font-semibold text-sky-400">{entry.assists} assists</span>
+                              )}
+                              {entry.transfer_fee && entry.transfer_fee > 0 && (
+                                <span className="rounded-lg border border-amber-500/10 bg-amber-500/[0.04] px-3 py-2 text-xs font-semibold text-amber-400">€{(entry.transfer_fee / 1000000).toFixed(1)}M</span>
+                              )}
                             </div>
                           </div>
                         </div>
-                      )
-                    )}
+                      </div>
+                    ))}
                   </div>
                 </div>
               )}
             </div>
           )}
 
-          {/* ================= MEDIA ================= */}
+          {/* MEDIA TAB */}
           {activeTab === 'media' && (
             <div className="space-y-5">
-
               {editing && (
                 <div className={cardClass}>
                   <div className="p-5">
                     <div className="mb-4">
-                      <h3 className="text-base font-bold text-white">
-                        Upload Media
-                      </h3>
-                      <p className="mt-1 text-xs text-slate-600">
-                        Add images or video highlights to your profile
-                      </p>
+                      <h3 className="text-base font-bold text-white">Upload Media</h3>
+                      <p className="mt-1 text-xs text-slate-600">Add images or video highlights to your profile</p>
                     </div>
-
                     <label className="flex min-h-40 cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-white/10 bg-[#080d0a] px-5 text-center transition hover:border-emerald-500/30 hover:bg-emerald-500/[0.02]">
                       <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-500/10">
                         <Upload className="h-5 w-5 text-emerald-400" />
                       </div>
-
-                      <p className="mt-3 text-sm font-semibold text-slate-300">
-                        Click to upload image or video
-                      </p>
-
-                      <p className="mt-1 text-xs text-slate-600">
-                        Images up to 5MB · Videos up to 50MB
-                      </p>
-
-                      <input
-                        type="file"
-                        accept="image/*,video/*"
-                        onChange={handleMediaUpload}
-                        disabled={uploading}
-                        className="hidden"
-                      />
+                      <p className="mt-3 text-sm font-semibold text-slate-300">Click to upload image or video</p>
+                      <p className="mt-1 text-xs text-slate-600">Images up to 5MB · Videos up to 50MB</p>
+                      <input type="file" accept="image/*,video/*" onChange={handleMediaUpload} disabled={uploading} className="hidden" />
                     </label>
-
                     {uploading && (
-                      <div className="mt-4 text-center text-xs font-semibold text-emerald-400">
-                        Uploading...
-                      </div>
+                      <div className="mt-4 text-center text-xs font-semibold text-emerald-400">Uploading...</div>
                     )}
                   </div>
                 </div>
@@ -2345,60 +1531,28 @@ export default function ProfilePage() {
                   <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-emerald-500/10">
                     <Video className="h-7 w-7 text-emerald-400" />
                   </div>
-
-                  <p className="mt-4 text-sm font-semibold text-slate-400">
-                    No media uploaded yet
-                  </p>
+                  <p className="mt-4 text-sm font-semibold text-slate-400">No media uploaded yet</p>
                 </div>
               ) : (
                 <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
                   {media.map(item => (
-                    <div
-                      key={item.id}
-                      className="group overflow-hidden rounded-2xl border border-white/[0.07] bg-[#0b100d] shadow-xl"
-                    >
+                    <div key={item.id} className="group overflow-hidden rounded-2xl border border-white/[0.07] bg-[#0b100d] shadow-xl">
                       <div className="relative overflow-hidden bg-black">
                         {item.type === 'image' ? (
-                          <img
-                            src={item.url}
-                            alt={item.title}
-                            className="h-52 w-full object-cover transition duration-500 group-hover:scale-105"
-                          />
+                          <img src={item.url} alt={item.title} className="h-52 w-full object-cover transition duration-500 group-hover:scale-105" />
                         ) : (
-                          <video
-                            src={item.url}
-                            controls
-                            className="h-52 w-full object-cover"
-                          />
+                          <video src={item.url} controls className="h-52 w-full object-cover" />
                         )}
-
                         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-60" />
                       </div>
-
                       <div className="p-4">
                         <div className="flex items-start justify-between gap-3">
                           <div className="min-w-0">
-                            <h4 className="truncate text-sm font-bold text-white">
-                              {item.title}
-                            </h4>
-
-                            <p className="mt-1 text-[11px] text-slate-600">
-                              {new Date(
-                                item.created_at
-                              ).toLocaleDateString()}
-                            </p>
+                            <h4 className="truncate text-sm font-bold text-white">{item.title}</h4>
+                            <p className="mt-1 text-[11px] text-slate-600">{new Date(item.created_at).toLocaleDateString()}</p>
                           </div>
-
                           {editing && (
-                            <button
-                              onClick={() =>
-                                handleDeleteMedia(
-                                  item.id,
-                                  item.url
-                                )
-                              }
-                              className="shrink-0 rounded-lg p-2 text-slate-600 transition hover:bg-red-500/10 hover:text-red-400"
-                            >
+                            <button onClick={() => handleDeleteMedia(item.id, item.url)} className="shrink-0 rounded-lg p-2 text-slate-600 transition hover:bg-red-500/10 hover:text-red-400">
                               <Trash2 className="h-4 w-4" />
                             </button>
                           )}

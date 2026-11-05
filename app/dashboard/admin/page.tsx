@@ -216,6 +216,7 @@ export default function AdminDashboard() {
     if (data) setPendingDocuments(data)
   }
 
+  // ========== UPDATED PLAYER APPROVAL FUNCTION ==========
   const handleApprovePlayer = async (playerId: string) => {
     const { data: player, error: fetchError } = await supabase
       .from('players')
@@ -229,10 +230,26 @@ export default function AdminDashboard() {
       return
     }
 
-    if (!player || !player.email) {
-      console.error('Player or email not found:', player)
-      alert('Player email not found')
+    if (!player) {
+      alert('Player not found')
       return
+    }
+
+    // Handle missing email gracefully
+    let playerEmail = player.email
+    if (!playerEmail) {
+      const enteredEmail = prompt(
+        `The email for ${player.name} is missing in the database.\n\nPlease enter their email to send the approval notification (or leave blank to just approve them without an email):`
+      )
+      if (enteredEmail === null) {
+        // User clicked "Cancel" - abort approval
+        return
+      }
+      if (enteredEmail.trim() !== '') {
+        playerEmail = enteredEmail.trim()
+        // Save the email to the player's record for next time
+        await supabase.from('players').update({ email: playerEmail }).eq('id', playerId)
+      }
     }
 
     const { error } = await supabase
@@ -243,32 +260,37 @@ export default function AdminDashboard() {
     if (error) {
       alert('Error approving player: ' + error.message)
     } else {
-      const { error: notifError } = await supabase
-        .from('email_notifications')
-        .insert({
-          user_id: player.user_id,
-          recipient_email: player.email,
-          recipient_type: 'player',
-          subject: 'Your Profile Has Been Approved! 🎉',
-          message: `Dear ${player.name},\n\nCongratulations! Your profile has been approved by the admin.\n\nYou can now:\n✅ Complete your profile with statistics\n✅ Upload highlight videos\n✅ Get discovered by agents and scouts\n\nLogin to your dashboard to get started!\n\nBest regards,\nPlayerFynder Team`,
-          status: 'pending',
-          created_at: new Date().toISOString(),
-        })
+      if (playerEmail) {
+        const { error: notifError } = await supabase
+          .from('email_notifications')
+          .insert({
+            user_id: player.user_id,
+            recipient_email: playerEmail,
+            recipient_type: 'player',
+            subject: 'Your Profile Has Been Approved! 🎉',
+            message: `Dear ${player.name},\n\nCongratulations! Your profile has been approved by the admin.\n\nYou can now:\n✅ Complete your profile with statistics\n✅ Upload highlight videos\n✅ Get discovered by agents and scouts\n\nLogin to your dashboard to get started!\n\nBest regards,\nPlayerFynder Team`,
+            status: 'pending',
+            created_at: new Date().toISOString(),
+          })
 
-      if (notifError) {
-        console.error('Notification error:', notifError)
-        alert(
-          'Player approved but notification failed to send: ' +
-            notifError.message
-        )
+        if (notifError) {
+          console.error('Notification error:', notifError)
+          alert(
+            'Player approved but notification failed to send: ' +
+              notifError.message
+          )
+        } else {
+          alert('Player approved! Notification sent.')
+        }
       } else {
-        alert('Player approved! Notification sent.')
+        alert('Player approved successfully! (Notification skipped because no email was provided).')
       }
 
       fetchData()
       setShowPlayerDetailModal(false)
     }
   }
+  // ========================================================
 
   const handleRejectPlayer = async (playerId: string) => {
     const { data: player, error: fetchError } = await supabase
