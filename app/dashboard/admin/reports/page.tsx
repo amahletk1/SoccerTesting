@@ -1,3 +1,4 @@
+
 'use client'
 
 import { useEffect, useState } from 'react'
@@ -120,47 +121,44 @@ export default function AdminReportsPage() {
     switch (rec) {
       case 'sign_immediately':
         return {
-          wrapper:
-            'border-emerald-400/20 bg-emerald-400/[0.08] text-emerald-300',
-          icon: 'bg-emerald-400/15 text-emerald-300',
-          dot: 'bg-emerald-400',
+          wrapper: 'border-emerald-200 bg-emerald-50 text-emerald-700',
+          icon: 'bg-emerald-100 text-emerald-700',
+          dot: 'bg-emerald-500',
         }
 
       case 'trial_recommended':
         return {
-          wrapper:
-            'border-sky-400/20 bg-sky-400/[0.08] text-sky-300',
-          icon: 'bg-sky-400/15 text-sky-300',
-          dot: 'bg-sky-400',
+          wrapper: 'border-sky-200 bg-sky-50 text-sky-700',
+          icon: 'bg-sky-100 text-sky-700',
+          dot: 'bg-sky-500',
         }
 
       case 'monitor_further':
         return {
-          wrapper:
-            'border-amber-400/20 bg-amber-400/[0.08] text-amber-300',
-          icon: 'bg-amber-400/15 text-amber-300',
-          dot: 'bg-amber-400',
+          wrapper: 'border-amber-200 bg-amber-50 text-amber-700',
+          icon: 'bg-amber-100 text-amber-700',
+          dot: 'bg-amber-500',
         }
 
       default:
         return {
-          wrapper: 'border-red-400/20 bg-red-400/[0.08] text-red-300',
-          icon: 'bg-red-400/15 text-red-300',
-          dot: 'bg-red-400',
+          wrapper: 'border-red-200 bg-red-50 text-red-700',
+          icon: 'bg-red-100 text-red-700',
+          dot: 'bg-red-500',
         }
     }
   }
 
   const getRatingColor = (rating: number) => {
-    if (rating >= 8) return 'text-emerald-300'
-    if (rating >= 6) return 'text-amber-300'
-    return 'text-red-300'
+    if (rating >= 8) return 'text-emerald-600'
+    if (rating >= 6) return 'text-amber-600'
+    return 'text-red-600'
   }
 
   const getRatingBar = (rating: number) => {
-    if (rating >= 8) return 'bg-emerald-400'
-    if (rating >= 6) return 'bg-amber-400'
-    return 'bg-red-400'
+    if (rating >= 8) return 'bg-emerald-500'
+    if (rating >= 6) return 'bg-amber-500'
+    return 'bg-red-500'
   }
 
   const filteredReports = reports.filter(
@@ -219,21 +217,21 @@ export default function AdminReportsPage() {
 
   if (loading) {
     return (
-      <div className="min-h-[70vh] -m-4 md:-m-6 flex items-center justify-center bg-[#050907] text-white">
+      <div className="min-h-[70vh] -m-4 md:-m-6 flex items-center justify-center bg-[#F8F8F8] text-[#171717]">
         <div className="relative flex flex-col items-center">
-          <div className="absolute -inset-16 rounded-full bg-emerald-500/10 blur-3xl" />
+          <div className="absolute -inset-16 rounded-full bg-red-500/10 blur-3xl" />
 
           <div className="relative">
-            <div className="h-16 w-16 rounded-full border border-emerald-400/20 bg-white/[0.03] shadow-[0_0_40px_rgba(16,185,129,0.12)] flex items-center justify-center">
-              <RefreshCw className="h-6 w-6 text-emerald-400 animate-spin" />
+            <div className="h-16 w-16 rounded-full border border-red-200 bg-white shadow-[0_0_40px_rgba(220,38,38,0.10)] flex items-center justify-center">
+              <RefreshCw className="h-6 w-6 text-[#DC2626] animate-spin" />
             </div>
           </div>
 
-          <p className="relative mt-5 text-sm font-semibold text-white">
+          <p className="relative mt-5 text-sm font-semibold text-[#171717]">
             Loading scouting intelligence
           </p>
 
-          <p className="relative mt-1 text-xs text-slate-500">
+          <p className="relative mt-1 text-xs text-gray-500">
             Preparing the latest reports...
           </p>
         </div>
@@ -246,59 +244,57 @@ export default function AdminReportsPage() {
   }
 
   return (
-    <div className="min-h-screen -m-4 md:-m-6 bg-[#050907] text-white overflow-hidden">
+    <div className="min-h-screen -m-4 md:-m-6 bg-[#F8F8F8] text-[#171717] overflow-hidden">
       {/* Ambient background */}
       <div className="pointer-events-none fixed inset-0 overflow-hidden">
-        <div className="absolute -top-48 -left-48 h-[500px] w-[500px] rounded-full bg-emerald-500/[0.07] blur-[120px]" />
-        <div className="absolute top-1/3 -right-48 h-[500px] w-[500px] rounded-full bg-yellow-500/[0.035] blur-[120px]" />
+        <div className="absolute -top-48 -left-48 h-[500px] w-[500px] rounded-full bg-red-500/[0.045] blur-[120px]" />
+        <div className="absolute top-1/3 -right-48 h-[500px] w-[500px] rounded-full bg-gray-300/[0.20] blur-[120px]" />
 
         <div
           className="absolute inset-0 opacity-[0.025]"
           style={{
             backgroundImage:
-              'linear-gradient(rgba(255,255,255,0.8) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.8) 1px, transparent 1px)',
+              'linear-gradient(rgba(0,0,0,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,0.5) 1px, transparent 1px)',
             backgroundSize: '48px 48px',
           }}
         />
       </div>
 
       <div className="relative mx-auto max-w-[1600px] p-4 md:p-6 lg:p-8">
-        {/* ========================================================= */}
         {/* HEADER */}
-        {/* ========================================================= */}
-        <section className="relative mb-6 overflow-hidden rounded-[28px] border border-white/[0.08] bg-[#0b110e] shadow-2xl">
-          <div className="absolute inset-0 bg-gradient-to-br from-emerald-500/[0.10] via-transparent to-yellow-500/[0.04]" />
+        <section className="relative mb-6 overflow-hidden rounded-[28px] border border-gray-200 bg-white shadow-sm">
+          <div className="absolute inset-0 bg-gradient-to-br from-red-50 via-transparent to-gray-50" />
 
-          <div className="absolute -right-20 -top-28 h-72 w-72 rounded-full border border-emerald-400/[0.08]" />
-          <div className="absolute -right-8 -top-16 h-48 w-48 rounded-full border border-emerald-400/[0.05]" />
+          <div className="absolute -right-20 -top-28 h-72 w-72 rounded-full border border-red-100" />
+          <div className="absolute -right-8 -top-16 h-48 w-48 rounded-full border border-red-100/70" />
 
           <div className="relative p-6 md:p-8">
             <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
               <div>
                 <div className="mb-4 flex flex-wrap items-center gap-3">
-                  <div className="inline-flex items-center gap-2 rounded-full border border-emerald-400/20 bg-emerald-400/[0.07] px-3 py-1.5">
+                  <div className="inline-flex items-center gap-2 rounded-full border border-red-200 bg-red-50 px-3 py-1.5">
                     <span className="relative flex h-2 w-2">
-                      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-50" />
-                      <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+                      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-red-500 opacity-50" />
+                      <span className="relative inline-flex h-2 w-2 rounded-full bg-[#DC2626]" />
                     </span>
 
-                    <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-emerald-300">
+                    <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#DC2626]">
                       Admin Intelligence
                     </span>
                   </div>
 
-                  <div className="hidden h-4 w-px bg-white/10 sm:block" />
+                  <div className="hidden h-4 w-px bg-gray-200 sm:block" />
 
-                  <span className="text-xs font-medium text-slate-500">
-                    PlayerFynder / Scouting Reports
+                  <span className="text-xs font-medium text-gray-500">
+                    KIPIXI / Scouting Reports
                   </span>
                 </div>
 
-                <h1 className="text-3xl font-black tracking-tight text-white md:text-4xl">
+                <h1 className="text-3xl font-black tracking-tight text-[#171717] md:text-4xl">
                   Scouting Reports
                 </h1>
 
-                <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-400 md:text-base">
+                <p className="mt-2 max-w-2xl text-sm leading-6 text-gray-600 md:text-base">
                   Review player assessments, scout recommendations and
                   performance intelligence from across the platform.
                 </p>
@@ -306,7 +302,7 @@ export default function AdminReportsPage() {
 
               <button
                 onClick={fetchReports}
-                className="group inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/[0.05] px-4 text-sm font-bold text-white transition-all duration-200 hover:border-emerald-400/30 hover:bg-emerald-400/[0.08] hover:text-emerald-300"
+                className="group inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-gray-200 bg-white px-4 text-sm font-bold text-[#171717] shadow-sm transition-all duration-200 hover:border-red-200 hover:bg-red-50 hover:text-[#DC2626]"
               >
                 <RefreshCw className="h-4 w-4 transition-transform duration-500 group-hover:rotate-180" />
                 Refresh Reports
@@ -314,141 +310,137 @@ export default function AdminReportsPage() {
             </div>
 
             <div className="mt-7 flex flex-wrap gap-2">
-              <div className="inline-flex items-center gap-2 rounded-lg bg-black/20 px-3 py-2 text-xs text-slate-400">
-                <Shield className="h-3.5 w-3.5 text-emerald-400" />
+              <div className="inline-flex items-center gap-2 rounded-lg bg-gray-50 px-3 py-2 text-xs text-gray-600">
+                <Shield className="h-3.5 w-3.5 text-[#DC2626]" />
                 Admin verified
               </div>
 
-              <div className="inline-flex items-center gap-2 rounded-lg bg-black/20 px-3 py-2 text-xs text-slate-400">
-                <FileText className="h-3.5 w-3.5 text-emerald-400" />
+              <div className="inline-flex items-center gap-2 rounded-lg bg-gray-50 px-3 py-2 text-xs text-gray-600">
+                <FileText className="h-3.5 w-3.5 text-[#DC2626]" />
                 {reports.length} total reports
               </div>
 
-              <div className="inline-flex items-center gap-2 rounded-lg bg-black/20 px-3 py-2 text-xs text-slate-400">
-                <TrendingUp className="h-3.5 w-3.5 text-yellow-400" />
+              <div className="inline-flex items-center gap-2 rounded-lg bg-gray-50 px-3 py-2 text-xs text-gray-600">
+                <TrendingUp className="h-3.5 w-3.5 text-[#DC2626]" />
                 {averageRating} average rating
               </div>
             </div>
           </div>
         </section>
 
-        {/* ========================================================= */}
         {/* STATS */}
-        {/* ========================================================= */}
         <section className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {/* Total */}
-          <div className="group relative overflow-hidden rounded-2xl border border-white/[0.07] bg-[#0b110e] p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-emerald-400/20">
-            <div className="absolute -right-8 -top-8 h-28 w-28 rounded-full bg-emerald-400/[0.05] blur-2xl transition-all group-hover:bg-emerald-400/[0.09]" />
+          <div className="group relative overflow-hidden rounded-2xl border border-gray-200 bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-red-200 hover:shadow-md">
+            <div className="absolute -right-8 -top-8 h-28 w-28 rounded-full bg-red-500/[0.045] blur-2xl transition-all group-hover:bg-red-500/[0.08]" />
 
             <div className="relative flex items-start justify-between">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                <p className="text-xs font-semibold uppercase tracking-wider text-gray-500">
                   Total Reports
                 </p>
-                <p className="mt-2 text-3xl font-black text-white">
+                <p className="mt-2 text-3xl font-black text-[#171717]">
                   {reports.length}
                 </p>
-                <p className="mt-1 text-xs text-slate-600">
+                <p className="mt-1 text-xs text-gray-500">
                   All scouting submissions
                 </p>
               </div>
 
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-emerald-400/10 bg-emerald-400/[0.08]">
-                <FileText className="h-5 w-5 text-emerald-400" />
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-red-100 bg-red-50">
+                <FileText className="h-5 w-5 text-[#DC2626]" />
               </div>
             </div>
           </div>
 
           {/* Sign immediately */}
-          <div className="group relative overflow-hidden rounded-2xl border border-white/[0.07] bg-[#0b110e] p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-yellow-400/20">
-            <div className="absolute -right-8 -top-8 h-28 w-28 rounded-full bg-yellow-400/[0.045] blur-2xl" />
+          <div className="group relative overflow-hidden rounded-2xl border border-gray-200 bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-emerald-200 hover:shadow-md">
+            <div className="absolute -right-8 -top-8 h-28 w-28 rounded-full bg-emerald-400/[0.045] blur-2xl" />
 
             <div className="relative flex items-start justify-between">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                <p className="text-xs font-semibold uppercase tracking-wider text-gray-500">
                   Sign Immediately
                 </p>
-                <p className="mt-2 text-3xl font-black text-yellow-300">
+                <p className="mt-2 text-3xl font-black text-emerald-600">
                   {signImmediatelyCount}
                 </p>
-                <p className="mt-1 text-xs text-slate-600">
+                <p className="mt-1 text-xs text-gray-500">
                   Highest-priority prospects
                 </p>
               </div>
 
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-yellow-400/10 bg-yellow-400/[0.07]">
-                <Target className="h-5 w-5 text-yellow-300" />
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-emerald-100 bg-emerald-50">
+                <Target className="h-5 w-5 text-emerald-600" />
               </div>
             </div>
           </div>
 
           {/* Trial */}
-          <div className="group relative overflow-hidden rounded-2xl border border-white/[0.07] bg-[#0b110e] p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-sky-400/20">
-            <div className="absolute -right-8 -top-8 h-28 w-28 rounded-full bg-sky-400/[0.04] blur-2xl" />
+          <div className="group relative overflow-hidden rounded-2xl border border-gray-200 bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-sky-200 hover:shadow-md">
+            <div className="absolute -right-8 -top-8 h-28 w-28 rounded-full bg-sky-400/[0.045] blur-2xl" />
 
             <div className="relative flex items-start justify-between">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                <p className="text-xs font-semibold uppercase tracking-wider text-gray-500">
                   Trial Recommended
                 </p>
-                <p className="mt-2 text-3xl font-black text-sky-300">
+                <p className="mt-2 text-3xl font-black text-sky-600">
                   {trialRecommendedCount}
                 </p>
-                <p className="mt-1 text-xs text-slate-600">
+                <p className="mt-1 text-xs text-gray-500">
                   Candidates worth testing
                 </p>
               </div>
 
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-sky-400/10 bg-sky-400/[0.07]">
-                <Activity className="h-5 w-5 text-sky-300" />
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-sky-100 bg-sky-50">
+                <Activity className="h-5 w-5 text-sky-600" />
               </div>
             </div>
           </div>
 
           {/* Scouts */}
-          <div className="group relative overflow-hidden rounded-2xl border border-white/[0.07] bg-[#0b110e] p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-emerald-400/20">
-            <div className="absolute -right-8 -top-8 h-28 w-28 rounded-full bg-emerald-400/[0.05] blur-2xl" />
+          <div className="group relative overflow-hidden rounded-2xl border border-gray-200 bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-red-200 hover:shadow-md">
+            <div className="absolute -right-8 -top-8 h-28 w-28 rounded-full bg-red-500/[0.045] blur-2xl" />
 
             <div className="relative flex items-start justify-between">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                <p className="text-xs font-semibold uppercase tracking-wider text-gray-500">
                   Active Scouts
                 </p>
-                <p className="mt-2 text-3xl font-black text-emerald-300">
+                <p className="mt-2 text-3xl font-black text-[#DC2626]">
                   {uniqueScoutIds.size}
                 </p>
-                <p className="mt-1 text-xs text-slate-600">
+                <p className="mt-1 text-xs text-gray-500">
                   Scouts contributing reports
                 </p>
               </div>
 
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-emerald-400/10 bg-emerald-400/[0.08]">
-                <Users className="h-5 w-5 text-emerald-400" />
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-red-100 bg-red-50">
+                <Users className="h-5 w-5 text-[#DC2626]" />
               </div>
             </div>
           </div>
         </section>
 
-        {/* ========================================================= */}
         {/* SEARCH TOOLBAR */}
-        {/* ========================================================= */}
-        <section className="mb-6 rounded-2xl border border-white/[0.07] bg-[#0b110e] p-4 shadow-xl md:p-5">
+        <section className="mb-6 rounded-2xl border border-gray-200 bg-white p-4 shadow-sm md:p-5">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
             <div className="relative w-full lg:max-w-xl">
-              <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-600" />
+              <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
 
               <input
                 type="text"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 placeholder="Search by player or scout..."
-                className="h-12 w-full rounded-xl border border-white/[0.08] bg-black/20 pl-11 pr-11 text-sm text-white outline-none transition-all placeholder:text-slate-600 focus:border-emerald-400/30 focus:bg-black/30 focus:ring-2 focus:ring-emerald-400/[0.06]"
+                className="h-12 w-full rounded-xl border border-gray-200 bg-gray-50 pl-11 pr-11 text-sm text-[#171717] outline-none transition-all placeholder:text-gray-400 focus:border-red-300 focus:bg-white focus:ring-2 focus:ring-red-100"
               />
 
               {searchTerm && (
                 <button
                   onClick={() => setSearchTerm('')}
-                  className="absolute right-3 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-lg text-slate-500 transition-colors hover:bg-white/[0.06] hover:text-white"
+                  className="absolute right-3 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-lg text-gray-400 transition-colors hover:bg-red-50 hover:text-[#DC2626]"
                   aria-label="Clear search"
                 >
                   <XCircle className="h-4 w-4" />
@@ -457,22 +449,22 @@ export default function AdminReportsPage() {
             </div>
 
             <div className="flex items-center justify-between gap-4 text-xs">
-              <div className="flex items-center gap-2 text-slate-500">
+              <div className="flex items-center gap-2 text-gray-500">
                 <Search className="h-3.5 w-3.5" />
                 <span>
                   Showing{' '}
-                  <span className="font-bold text-slate-300">
+                  <span className="font-bold text-[#171717]">
                     {filteredReports.length}
                   </span>{' '}
                   of{' '}
-                  <span className="font-bold text-slate-300">
+                  <span className="font-bold text-[#171717]">
                     {reports.length}
                   </span>
                 </span>
               </div>
 
               {searchTerm && (
-                <span className="rounded-lg border border-emerald-400/10 bg-emerald-400/[0.05] px-2.5 py-1.5 font-medium text-emerald-300">
+                <span className="rounded-lg border border-red-100 bg-red-50 px-2.5 py-1.5 font-medium text-[#DC2626]">
                   Filter active
                 </span>
               )}
@@ -480,26 +472,24 @@ export default function AdminReportsPage() {
           </div>
         </section>
 
-        {/* ========================================================= */}
         {/* EMPTY STATE */}
-        {/* ========================================================= */}
         {filteredReports.length === 0 ? (
-          <section className="rounded-[28px] border border-white/[0.07] bg-[#0b110e] px-6 py-16 text-center shadow-xl">
-            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl border border-white/[0.08] bg-white/[0.03]">
+          <section className="rounded-[28px] border border-gray-200 bg-white px-6 py-16 text-center shadow-sm">
+            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl border border-red-100 bg-red-50">
               {searchTerm ? (
-                <Search className="h-7 w-7 text-slate-500" />
+                <Search className="h-7 w-7 text-[#DC2626]" />
               ) : (
-                <FileText className="h-7 w-7 text-slate-500" />
+                <FileText className="h-7 w-7 text-[#DC2626]" />
               )}
             </div>
 
-            <h3 className="mt-5 text-lg font-bold text-white">
+            <h3 className="mt-5 text-lg font-bold text-[#171717]">
               {searchTerm
                 ? 'No reports found'
                 : 'No scouting reports yet'}
             </h3>
 
-            <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-slate-500">
+            <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-gray-500">
               {searchTerm
                 ? `We couldn't find any reports matching "${searchTerm}". Try a different player or scout name.`
                 : 'Scouting reports will appear here once scouts begin submitting player assessments.'}
@@ -508,16 +498,14 @@ export default function AdminReportsPage() {
             {searchTerm && (
               <button
                 onClick={() => setSearchTerm('')}
-                className="mt-5 inline-flex items-center gap-2 rounded-xl bg-emerald-400 px-4 py-2.5 text-sm font-bold text-[#04100a] transition-all hover:bg-emerald-300"
+                className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#DC2626] px-4 py-2.5 text-sm font-bold text-white transition-all hover:bg-red-700"
               >
                 Clear Search
               </button>
             )}
           </section>
         ) : (
-          /* ======================================================= */
           /* REPORTS */
-          /* ======================================================= */
           <div className="space-y-5">
             {filteredReports.map((report) => {
               const RecommendationIcon = getRecommendationIcon(
@@ -557,18 +545,18 @@ export default function AdminReportsPage() {
               return (
                 <article
                   key={report.id}
-                  className="group overflow-hidden rounded-[26px] border border-white/[0.07] bg-[#0b110e] shadow-xl transition-all duration-300 hover:border-emerald-400/[0.18] hover:shadow-[0_20px_70px_rgba(0,0,0,0.35)]"
+                  className="group overflow-hidden rounded-[26px] border border-gray-200 bg-white shadow-sm transition-all duration-300 hover:border-red-200 hover:shadow-lg"
                 >
                   {/* REPORT HEADER */}
-                  <div className="relative overflow-hidden border-b border-white/[0.06] bg-gradient-to-r from-[#0e1712] via-[#0b110e] to-[#10150d]">
-                    <div className="absolute right-0 top-0 h-40 w-40 rounded-full bg-emerald-400/[0.04] blur-3xl" />
+                  <div className="relative overflow-hidden border-b border-gray-100 bg-gradient-to-r from-red-50/70 via-white to-gray-50">
+                    <div className="absolute right-0 top-0 h-40 w-40 rounded-full bg-red-100/50 blur-3xl" />
 
                     <div className="relative p-5 md:p-6">
                       <div className="flex flex-col gap-5 xl:flex-row xl:items-center xl:justify-between">
                         <div className="flex min-w-0 items-center gap-4">
                           {/* PLAYER IMAGE */}
                           <div className="relative shrink-0">
-                            <div className="h-16 w-16 overflow-hidden rounded-2xl border border-white/10 bg-black/30 shadow-lg md:h-[72px] md:w-[72px]">
+                            <div className="h-16 w-16 overflow-hidden rounded-2xl border border-gray-200 bg-gray-100 shadow-sm md:h-[72px] md:w-[72px]">
                               {report.player?.profile_picture ? (
                                 <img
                                   src={report.player.profile_picture}
@@ -576,49 +564,49 @@ export default function AdminReportsPage() {
                                   className="h-full w-full object-cover"
                                 />
                               ) : (
-                                <div className="flex h-full w-full items-center justify-center bg-emerald-400/[0.07]">
-                                  <UserRound className="h-7 w-7 text-emerald-400/60" />
+                                <div className="flex h-full w-full items-center justify-center bg-red-50">
+                                  <UserRound className="h-7 w-7 text-red-300" />
                                 </div>
                               )}
                             </div>
 
-                            <div className="absolute -bottom-1.5 -right-1.5 flex h-6 w-6 items-center justify-center rounded-full border-2 border-[#0b110e] bg-emerald-400">
-                              <Shield className="h-3 w-3 text-[#031008]" />
+                            <div className="absolute -bottom-1.5 -right-1.5 flex h-6 w-6 items-center justify-center rounded-full border-2 border-white bg-[#DC2626]">
+                              <Shield className="h-3 w-3 text-white" />
                             </div>
                           </div>
 
                           {/* PLAYER INFO */}
                           <div className="min-w-0">
                             <div className="flex flex-wrap items-center gap-2">
-                              <h2 className="truncate text-lg font-black text-white md:text-xl">
+                              <h2 className="truncate text-lg font-black text-[#171717] md:text-xl">
                                 {report.player?.name || 'Unknown Player'}
                               </h2>
 
                               {report.player?.position && (
-                                <span className="rounded-md border border-white/[0.08] bg-white/[0.04] px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                                <span className="rounded-md border border-gray-200 bg-gray-100 px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-gray-600">
                                   {report.player.position}
                                 </span>
                               )}
                             </div>
 
-                            <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-slate-500">
+                            <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-gray-500">
                               {report.player?.age && (
                                 <span className="flex items-center gap-1.5">
-                                  <Calendar className="h-3.5 w-3.5 text-slate-600" />
+                                  <Calendar className="h-3.5 w-3.5 text-gray-400" />
                                   Age {report.player.age}
                                 </span>
                               )}
 
                               {report.player?.nationality && (
                                 <span className="flex items-center gap-1.5">
-                                  <MapPin className="h-3.5 w-3.5 text-slate-600" />
+                                  <MapPin className="h-3.5 w-3.5 text-gray-400" />
                                   {report.player.nationality}
                                 </span>
                               )}
 
                               {report.scout?.name && (
                                 <span className="flex items-center gap-1.5">
-                                  <UserRound className="h-3.5 w-3.5 text-slate-600" />
+                                  <UserRound className="h-3.5 w-3.5 text-gray-400" />
                                   Scouted by {report.scout.name}
                                 </span>
                               )}
@@ -649,14 +637,14 @@ export default function AdminReportsPage() {
                             </div>
                           </div>
 
-                          <div className="flex items-center gap-2 rounded-xl border border-white/[0.06] bg-black/20 px-3 py-2.5">
-                            <Clock3 className="h-3.5 w-3.5 text-slate-600" />
+                          <div className="flex items-center gap-2 rounded-xl border border-gray-200 bg-white px-3 py-2.5">
+                            <Clock3 className="h-3.5 w-3.5 text-gray-400" />
 
                             <div>
-                              <p className="text-[9px] font-bold uppercase tracking-wider text-slate-600">
+                              <p className="text-[9px] font-bold uppercase tracking-wider text-gray-400">
                                 Submitted
                               </p>
-                              <p className="text-xs font-semibold text-slate-400">
+                              <p className="text-xs font-semibold text-gray-700">
                                 {formatDate(report.created_at)}
                               </p>
                             </div>
@@ -670,12 +658,12 @@ export default function AdminReportsPage() {
                   <div className="p-5 md:p-6">
                     {/* TOP SUMMARY */}
                     <div className="mb-6 grid grid-cols-2 gap-3 md:grid-cols-4">
-                      <div className="rounded-xl border border-white/[0.06] bg-black/20 p-4">
+                      <div className="rounded-xl border border-gray-200 bg-gray-50 p-4">
                         <div className="mb-2 flex items-center justify-between">
-                          <span className="text-[10px] font-bold uppercase tracking-wider text-slate-600">
+                          <span className="text-[10px] font-bold uppercase tracking-wider text-gray-500">
                             Overall
                           </span>
-                          <Star className="h-3.5 w-3.5 text-yellow-400" />
+                          <Star className="h-3.5 w-3.5 text-[#DC2626]" />
                         </div>
 
                         <div className="flex items-end gap-1.5">
@@ -686,81 +674,81 @@ export default function AdminReportsPage() {
                           >
                             {report.overall_rating ?? '—'}
                           </span>
-                          <span className="mb-1 text-xs text-slate-600">
+                          <span className="mb-1 text-xs text-gray-400">
                             / 10
                           </span>
                         </div>
                       </div>
 
-                      <div className="rounded-xl border border-white/[0.06] bg-black/20 p-4">
+                      <div className="rounded-xl border border-gray-200 bg-gray-50 p-4">
                         <div className="mb-2 flex items-center justify-between">
-                          <span className="text-[10px] font-bold uppercase tracking-wider text-slate-600">
+                          <span className="text-[10px] font-bold uppercase tracking-wider text-gray-500">
                             Scout
                           </span>
-                          <UserRound className="h-3.5 w-3.5 text-emerald-400" />
+                          <UserRound className="h-3.5 w-3.5 text-[#DC2626]" />
                         </div>
 
-                        <p className="truncate text-sm font-bold text-white">
+                        <p className="truncate text-sm font-bold text-[#171717]">
                           {report.scout?.name || 'Unknown'}
                         </p>
 
-                        <p className="mt-1 text-[10px] text-slate-600">
+                        <p className="mt-1 text-[10px] text-gray-500">
                           Report author
                         </p>
                       </div>
 
-                      <div className="rounded-xl border border-white/[0.06] bg-black/20 p-4">
+                      <div className="rounded-xl border border-gray-200 bg-gray-50 p-4">
                         <div className="mb-2 flex items-center justify-between">
-                          <span className="text-[10px] font-bold uppercase tracking-wider text-slate-600">
+                          <span className="text-[10px] font-bold uppercase tracking-wider text-gray-500">
                             Nationality
                           </span>
-                          <MapPin className="h-3.5 w-3.5 text-emerald-400" />
+                          <MapPin className="h-3.5 w-3.5 text-[#DC2626]" />
                         </div>
 
-                        <p className="truncate text-sm font-bold text-white">
+                        <p className="truncate text-sm font-bold text-[#171717]">
                           {report.player?.nationality || 'Not specified'}
                         </p>
 
-                        <p className="mt-1 text-[10px] text-slate-600">
+                        <p className="mt-1 text-[10px] text-gray-500">
                           Player profile
                         </p>
                       </div>
 
-                      <div className="rounded-xl border border-white/[0.06] bg-black/20 p-4">
+                      <div className="rounded-xl border border-gray-200 bg-gray-50 p-4">
                         <div className="mb-2 flex items-center justify-between">
-                          <span className="text-[10px] font-bold uppercase tracking-wider text-slate-600">
+                          <span className="text-[10px] font-bold uppercase tracking-wider text-gray-500">
                             Submitted
                           </span>
-                          <Calendar className="h-3.5 w-3.5 text-yellow-400" />
+                          <Calendar className="h-3.5 w-3.5 text-[#DC2626]" />
                         </div>
 
-                        <p className="truncate text-sm font-bold text-white">
+                        <p className="truncate text-sm font-bold text-[#171717]">
                           {formatDate(report.created_at)}
                         </p>
 
-                        <p className="mt-1 text-[10px] text-slate-600">
+                        <p className="mt-1 text-[10px] text-gray-500">
                           {formatTime(report.created_at)}
                         </p>
                       </div>
                     </div>
 
                     {/* ASSESSMENT */}
-                    <div className="mb-6 rounded-2xl border border-white/[0.06] bg-black/15 p-4 md:p-5">
+                    <div className="mb-6 rounded-2xl border border-gray-200 bg-gray-50/70 p-4 md:p-5">
                       <div className="mb-5 flex items-center justify-between">
                         <div>
                           <div className="flex items-center gap-2">
-                            <Zap className="h-4 w-4 text-yellow-400" />
-                            <h3 className="text-sm font-black text-white">
+                            <Zap className="h-4 w-4 text-[#DC2626]" />
+                            <h3 className="text-sm font-black text-[#171717]">
                               Player Assessment
                             </h3>
                           </div>
 
-                          <p className="mt-1 text-xs text-slate-600">
+                          <p className="mt-1 text-xs text-gray-500">
                             Scout performance breakdown
                           </p>
                         </div>
 
-                        <div className="hidden rounded-lg border border-white/[0.06] bg-white/[0.025] px-2.5 py-1.5 text-[10px] font-semibold text-slate-500 sm:block">
+                        <div className="hidden rounded-lg border border-gray-200 bg-white px-2.5 py-1.5 text-[10px] font-semibold text-gray-500 sm:block">
                           6 attributes
                         </div>
                       </div>
@@ -769,7 +757,7 @@ export default function AdminReportsPage() {
                         {ratings.map((rating) => (
                           <div key={rating.label}>
                             <div className="mb-2 flex items-center justify-between">
-                              <span className="text-xs font-semibold text-slate-400">
+                              <span className="text-xs font-semibold text-gray-600">
                                 {rating.label}
                               </span>
 
@@ -782,7 +770,7 @@ export default function AdminReportsPage() {
                               </span>
                             </div>
 
-                            <div className="h-1.5 overflow-hidden rounded-full bg-white/[0.06]">
+                            <div className="h-1.5 overflow-hidden rounded-full bg-gray-200">
                               <div
                                 className={`h-full rounded-full transition-all ${getRatingBar(
                                   rating.value
@@ -803,68 +791,68 @@ export default function AdminReportsPage() {
                     {/* INSIGHTS */}
                     <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
                       {/* Strengths */}
-                      <div className="rounded-2xl border border-emerald-400/10 bg-emerald-400/[0.035] p-5">
+                      <div className="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-5">
                         <div className="mb-3 flex items-center gap-2">
-                          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-400/10">
-                            <Award className="h-4 w-4 text-emerald-400" />
+                          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-100">
+                            <Award className="h-4 w-4 text-emerald-700" />
                           </div>
 
                           <div>
-                            <h3 className="text-xs font-black uppercase tracking-wider text-emerald-300">
+                            <h3 className="text-xs font-black uppercase tracking-wider text-emerald-700">
                               Strengths
                             </h3>
-                            <p className="text-[10px] text-emerald-400/40">
+                            <p className="text-[10px] text-emerald-600">
                               Key positives
                             </p>
                           </div>
                         </div>
 
-                        <p className="whitespace-pre-wrap text-sm leading-6 text-slate-400">
+                        <p className="whitespace-pre-wrap text-sm leading-6 text-gray-700">
                           {report.strengths || 'No strengths recorded.'}
                         </p>
                       </div>
 
                       {/* Weaknesses */}
-                      <div className="rounded-2xl border border-red-400/10 bg-red-400/[0.025] p-5">
+                      <div className="rounded-2xl border border-red-200 bg-red-50/70 p-5">
                         <div className="mb-3 flex items-center gap-2">
-                          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-red-400/10">
-                            <Shield className="h-4 w-4 text-red-300" />
+                          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-red-100">
+                            <Shield className="h-4 w-4 text-red-700" />
                           </div>
 
                           <div>
-                            <h3 className="text-xs font-black uppercase tracking-wider text-red-300">
+                            <h3 className="text-xs font-black uppercase tracking-wider text-red-700">
                               Weaknesses
                             </h3>
-                            <p className="text-[10px] text-red-400/40">
+                            <p className="text-[10px] text-red-600">
                               Areas to improve
                             </p>
                           </div>
                         </div>
 
-                        <p className="whitespace-pre-wrap text-sm leading-6 text-slate-400">
+                        <p className="whitespace-pre-wrap text-sm leading-6 text-gray-700">
                           {report.weaknesses ||
                             'No weaknesses recorded.'}
                         </p>
                       </div>
 
                       {/* Notes */}
-                      <div className="rounded-2xl border border-yellow-400/10 bg-yellow-400/[0.025] p-5">
+                      <div className="rounded-2xl border border-amber-200 bg-amber-50/70 p-5">
                         <div className="mb-3 flex items-center gap-2">
-                          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-yellow-400/10">
-                            <Heart className="h-4 w-4 text-yellow-300" />
+                          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-amber-100">
+                            <Heart className="h-4 w-4 text-amber-700" />
                           </div>
 
                           <div>
-                            <h3 className="text-xs font-black uppercase tracking-wider text-yellow-300">
+                            <h3 className="text-xs font-black uppercase tracking-wider text-amber-700">
                               Scout Notes
                             </h3>
-                            <p className="text-[10px] text-yellow-400/40">
+                            <p className="text-[10px] text-amber-600">
                               Additional intelligence
                             </p>
                           </div>
                         </div>
 
-                        <p className="whitespace-pre-wrap text-sm leading-6 text-slate-400">
+                        <p className="whitespace-pre-wrap text-sm leading-6 text-gray-700">
                           {report.notes || 'No additional notes.'}
                         </p>
                       </div>
@@ -872,18 +860,18 @@ export default function AdminReportsPage() {
                   </div>
 
                   {/* FOOTER */}
-                  <div className="border-t border-white/[0.06] bg-black/15 px-5 py-4 md:px-6">
+                  <div className="border-t border-gray-100 bg-gray-50/80 px-5 py-4 md:px-6">
                     <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                       <div className="flex items-center gap-3">
-                        <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-emerald-400/10 bg-emerald-400/[0.06]">
-                          <Shield className="h-4 w-4 text-emerald-400" />
+                        <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-red-100 bg-red-50">
+                          <Shield className="h-4 w-4 text-[#DC2626]" />
                         </div>
 
                         <div>
-                          <p className="text-xs font-bold text-slate-300">
+                          <p className="text-xs font-bold text-gray-800">
                             Admin Review Record
                           </p>
-                          <p className="text-[10px] text-slate-600">
+                          <p className="text-[10px] text-gray-500">
                             Submitted by {report.scout?.name || 'Unknown Scout'}
                           </p>
                         </div>
@@ -891,7 +879,7 @@ export default function AdminReportsPage() {
 
                       <Link
                         href={`/dashboard/players/${report.player_id}`}
-                        className="group/link inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-400 px-4 py-2.5 text-xs font-black text-[#04100a] transition-all duration-200 hover:bg-emerald-300 hover:shadow-[0_0_25px_rgba(52,211,153,0.18)]"
+                        className="group/link inline-flex items-center justify-center gap-2 rounded-xl bg-[#DC2626] px-4 py-2.5 text-xs font-black text-white transition-all duration-200 hover:bg-red-700 hover:shadow-[0_0_25px_rgba(220,38,38,0.18)]"
                       >
                         View Player Profile
                         <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5" />

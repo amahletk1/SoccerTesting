@@ -760,13 +760,13 @@ export default function AdminDashboard() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#080c0a] flex items-center justify-center px-6">
+      <div className="kipixi-admin-theme min-h-screen bg-[#F8FAFC] flex items-center justify-center px-6">
         <div className="text-center">
           <div className="relative mx-auto w-16 h-16">
             <div className="absolute inset-0 rounded-full border-2 border-white/10" />
-            <div className="absolute inset-0 rounded-full border-2 border-transparent border-t-emerald-400 border-r-amber-400 animate-spin" />
-            <div className="absolute inset-3 rounded-full bg-emerald-400/10 flex items-center justify-center">
-              <ShieldCheck className="w-6 h-6 text-emerald-400" />
+            <div className="absolute inset-0 rounded-full border-2 border-transparent border-t-red-400 border-r-slate-400 animate-spin" />
+            <div className="absolute inset-3 rounded-full bg-red-400/10 flex items-center justify-center">
+              <ShieldCheck className="w-6 h-6 text-red-400" />
             </div>
           </div>
 
@@ -791,35 +791,35 @@ export default function AdminDashboard() {
       label: 'Pending Players',
       value: pendingPlayers.length,
       icon: UserRound,
-      accent: 'emerald',
+      accent: 'red',
       description: 'Awaiting review',
     },
     {
       label: 'Approved Players',
       value: approvedPlayers.length,
       icon: UserCheck,
-      accent: 'gold',
+      accent: 'neutral',
       description: 'Recently approved',
     },
     {
       label: 'Total Agents',
       value: agents.length,
       icon: BriefcaseBusiness,
-      accent: 'blue',
+      accent: 'red',
       description: 'Registered agents',
     },
     {
       label: 'Total Scouts',
       value: scouts.length,
       icon: ShieldCheck,
-      accent: 'teal',
+      accent: 'red',
       description: 'Registered scouts',
     },
     {
       label: 'Engagements',
       value: pendingEngagements.length,
       icon: MessageSquare,
-      accent: 'purple',
+      accent: 'red',
       description: 'Pending requests',
     },
   ]
@@ -858,53 +858,45 @@ export default function AdminDashboard() {
   ]
 
   const accentStyles: Record<string, string> = {
-    emerald:
-      'bg-emerald-400/10 text-emerald-400 border-emerald-400/15',
-    gold:
-      'bg-amber-400/10 text-amber-400 border-amber-400/15',
-    blue:
-      'bg-blue-400/10 text-blue-400 border-blue-400/15',
-    teal:
-      'bg-cyan-400/10 text-cyan-400 border-cyan-400/15',
-    purple:
-      'bg-purple-400/10 text-purple-400 border-purple-400/15',
+    red: 'bg-red-400/10 text-red-400 border-red-400/15',
+    neutral: 'bg-slate-400/10 text-slate-400 border-slate-400/15',
   }
 
   return (
-    <div className="min-h-screen bg-[#080c0a] text-white relative overflow-x-hidden">
+    <div className="kipixi-admin-theme min-h-screen bg-[#F8FAFC] text-[#171717] relative overflow-x-hidden">
       {/* Ambient background */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden">
-        <div className="absolute -top-48 -right-40 w-[500px] h-[500px] rounded-full bg-emerald-500/10 blur-[130px]" />
-        <div className="absolute top-[35%] -left-48 w-[450px] h-[450px] rounded-full bg-emerald-700/5 blur-[120px]" />
-        <div className="absolute -bottom-48 right-[20%] w-[500px] h-[500px] rounded-full bg-amber-400/5 blur-[140px]" />
+        <div className="absolute -top-48 -right-40 w-[500px] h-[500px] rounded-full bg-red-500/10 blur-[130px]" />
+        <div className="absolute top-[35%] -left-48 w-[450px] h-[450px] rounded-full bg-red-700/5 blur-[120px]" />
+        <div className="absolute -bottom-48 right-[20%] w-[500px] h-[500px] rounded-full bg-slate-400/5 blur-[140px]" />
       </div>
 
       <main className="relative max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-6 md:py-8">
         {/* Header */}
-        <section className="relative overflow-hidden rounded-[28px] border border-white/10 bg-[#0d1410] shadow-2xl">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_85%_20%,rgba(34,197,94,0.16),transparent_30%),radial-gradient(circle_at_70%_100%,rgba(212,175,55,0.08),transparent_28%)]" />
+        <section className="relative overflow-hidden rounded-[28px] border border-white/10 bg-[#111111] shadow-2xl">
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_85%_20%,rgba(220,38,38,0.16),transparent_30%),radial-gradient(circle_at_70%_100%,rgba(255,255,255,0.05),transparent_28%)]" />
 
-          <div className="absolute top-0 right-0 w-[360px] h-[360px] rounded-full border border-emerald-400/5 translate-x-1/3 -translate-y-1/3" />
-          <div className="absolute top-8 right-12 w-[180px] h-[180px] rounded-full border border-amber-400/5" />
+          <div className="absolute top-0 right-0 w-[360px] h-[360px] rounded-full border border-red-400/5 translate-x-1/3 -translate-y-1/3" />
+          <div className="absolute top-8 right-12 w-[180px] h-[180px] rounded-full border border-slate-400/5" />
 
           <div className="relative px-5 sm:px-7 lg:px-9 py-7 md:py-9">
             <div className="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-7">
               <div>
                 <div className="flex flex-wrap items-center gap-2 mb-4">
-                  <span className="inline-flex items-center gap-2 rounded-full border border-emerald-400/20 bg-emerald-400/10 px-3 py-1.5 text-[10px] sm:text-xs font-black tracking-[0.12em] text-emerald-300">
+                  <span className="inline-flex items-center gap-2 rounded-full border border-red-400/20 bg-red-400/10 px-3 py-1.5 text-[10px] sm:text-xs font-black tracking-[0.12em] text-red-300">
                     <Activity className="w-3.5 h-3.5" />
                     ADMIN CONTROL CENTRE
                   </span>
 
                   <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-[10px] font-bold text-slate-400">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.8)]" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-red-400 shadow-[0_0_10px_rgba(248,113,113,0.8)]" />
                     SYSTEM ONLINE
                   </span>
                 </div>
 
                 <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-none">
                   PlayerFynder{' '}
-                  <span className="bg-gradient-to-r from-emerald-300 via-emerald-400 to-amber-300 bg-clip-text text-transparent">
+                  <span className="bg-gradient-to-r from-red-300 via-red-400 to-slate-300 bg-clip-text text-transparent">
                     Admin
                   </span>
                 </h1>
@@ -917,9 +909,9 @@ export default function AdminDashboard() {
 
               <button
                 onClick={fetchData}
-                className="group inline-flex items-center justify-center gap-2.5 rounded-xl border border-white/10 bg-white/[0.05] px-5 py-3.5 text-sm font-bold text-white hover:bg-emerald-400/10 hover:border-emerald-400/20 transition-all"
+                className="group inline-flex items-center justify-center gap-2.5 rounded-xl border border-white/10 bg-white/[0.05] px-5 py-3.5 text-sm font-bold text-white hover:bg-red-400/10 hover:border-red-400/20 transition-all"
               >
-                <RefreshCw className="w-4 h-4 text-emerald-400 group-hover:rotate-180 transition-transform duration-500" />
+                <RefreshCw className="w-4 h-4 text-red-400 group-hover:rotate-180 transition-transform duration-500" />
                 Refresh Data
               </button>
             </div>
@@ -934,9 +926,9 @@ export default function AdminDashboard() {
             return (
               <div
                 key={stat.label}
-                className="group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0d1410] p-4 md:p-5 hover:border-white/15 hover:-translate-y-0.5 transition-all duration-200"
+                className="group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#111111] p-4 md:p-5 hover:border-white/15 hover:-translate-y-0.5 transition-all duration-200"
               >
-                <div className="absolute -right-8 -top-8 w-24 h-24 rounded-full bg-emerald-400/5 blur-2xl group-hover:bg-emerald-400/10 transition-colors" />
+                <div className="absolute -right-8 -top-8 w-24 h-24 rounded-full bg-red-400/5 blur-2xl group-hover:bg-red-400/10 transition-colors" />
 
                 <div className="relative flex items-start justify-between">
                   <div
@@ -965,7 +957,7 @@ export default function AdminDashboard() {
         </section>
 
         {/* Navigation */}
-        <section className="mt-5 rounded-2xl border border-white/[0.08] bg-[#0d1410] p-2 shadow-xl">
+        <section className="mt-5 rounded-2xl border border-white/[0.08] bg-[#111111] p-2 shadow-xl">
           <div className="flex gap-1.5 overflow-x-auto scrollbar-hide">
             {tabs.map((tab) => {
               const Icon = tab.icon
@@ -977,7 +969,7 @@ export default function AdminDashboard() {
                   onClick={() => setActiveTab(tab.key)}
                   className={`shrink-0 flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all ${
                     isActive
-                      ? 'bg-emerald-400 text-[#06100a] shadow-lg shadow-emerald-400/10'
+                      ? 'bg-red-400 text-[#111111] shadow-lg shadow-red-400/10'
                       : 'text-slate-500 hover:text-white hover:bg-white/[0.05]'
                   }`}
                 >
@@ -987,7 +979,7 @@ export default function AdminDashboard() {
                   <span
                     className={`min-w-5 h-5 px-1.5 flex items-center justify-center rounded-full text-[10px] font-black ${
                       isActive
-                        ? 'bg-[#06100a]/15 text-[#06100a]'
+                        ? 'bg-[#111111]/15 text-[#111111]'
                         : 'bg-white/[0.06] text-slate-500'
                     }`}
                   >
@@ -999,7 +991,7 @@ export default function AdminDashboard() {
 
             <Link
               href="/dashboard/admin/conversations"
-              className="shrink-0 ml-auto flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-500 hover:text-white hover:bg-purple-400/10 transition-all"
+              className="shrink-0 ml-auto flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-500 hover:text-white hover:bg-red-400/10 transition-all"
             >
               <MessageSquare className="w-4 h-4" />
               <span className="hidden sm:inline">
@@ -1014,9 +1006,9 @@ export default function AdminDashboard() {
         {activeTab === 'engagements' && (
           <div className="space-y-4 mt-5">
             {pendingEngagements.length === 0 ? (
-              <div className="rounded-2xl border border-white/[0.08] bg-[#0d1410] p-12 text-center">
-                <div className="mx-auto w-16 h-16 rounded-2xl bg-purple-400/10 border border-purple-400/10 flex items-center justify-center mb-5">
-                  <MessageSquare className="w-7 h-7 text-purple-400" />
+              <div className="rounded-2xl border border-white/[0.08] bg-[#111111] p-12 text-center">
+                <div className="mx-auto w-16 h-16 rounded-2xl bg-red-400/10 border border-red-400/10 flex items-center justify-center mb-5">
+                  <MessageSquare className="w-7 h-7 text-red-400" />
                 </div>
 
                 <h3 className="text-lg font-black text-white">
@@ -1030,7 +1022,7 @@ export default function AdminDashboard() {
 
                 <button
                   onClick={fetchData}
-                  className="mt-5 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-purple-500/10 border border-purple-400/20 text-purple-300 text-sm font-bold hover:bg-purple-500/20 transition"
+                  className="mt-5 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-red-500/10 border border-red-400/20 text-red-300 text-sm font-bold hover:bg-red-500/20 transition"
                 >
                   <RefreshCw className="w-4 h-4" />
                   Refresh
@@ -1040,15 +1032,15 @@ export default function AdminDashboard() {
               pendingEngagements.map((engagement) => (
                 <div
                   key={engagement.id}
-                  className="group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0d1410] hover:border-purple-400/20 hover:shadow-2xl hover:shadow-purple-950/10 transition-all"
+                  className="group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#111111] hover:border-red-400/20 hover:shadow-2xl hover:shadow-red-950/10 transition-all"
                 >
-                  <div className="h-px bg-gradient-to-r from-purple-500 via-fuchsia-400 to-emerald-400" />
+                  <div className="h-px bg-gradient-to-r from-red-500 via-red-400 to-red-400" />
 
                   <div className="p-5 md:p-6">
                     <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
                       <div className="flex-1">
                         <div className="flex flex-wrap items-center gap-2 mb-5">
-                          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-400/10 text-amber-300 border border-amber-400/15 text-[10px] font-black uppercase tracking-wide">
+                          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-400/10 text-slate-300 border border-slate-400/15 text-[10px] font-black uppercase tracking-wide">
                             <Clock className="w-3 h-3" />
                             Awaiting Review
                           </span>
@@ -1064,7 +1056,7 @@ export default function AdminDashboard() {
                         <div className="grid md:grid-cols-2 gap-3">
                           <div className="rounded-xl bg-white/[0.025] border border-white/[0.06] p-4">
                             <div className="flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.12em] text-slate-600 mb-3">
-                              <BriefcaseBusiness className="w-3.5 h-3.5 text-blue-400" />
+                              <BriefcaseBusiness className="w-3.5 h-3.5 text-red-400" />
                               Agent
                             </div>
 
@@ -1077,8 +1069,8 @@ export default function AdminDashboard() {
                             </p>
                           </div>
 
-                          <div className="rounded-xl bg-emerald-400/[0.035] border border-emerald-400/10 p-4">
-                            <div className="flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.12em] text-emerald-500 mb-3">
+                          <div className="rounded-xl bg-red-400/[0.035] border border-red-400/10 p-4">
+                            <div className="flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.12em] text-red-500 mb-3">
                               <UserRound className="w-3.5 h-3.5" />
                               Player
                             </div>
@@ -1097,7 +1089,7 @@ export default function AdminDashboard() {
 
                       <button
                         onClick={() => setSelectedEngagement(engagement)}
-                        className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white text-[#08100b] text-sm font-black hover:bg-emerald-300 transition-all shadow-lg"
+                        className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white text-[#111111] text-sm font-black hover:bg-red-300 transition-all shadow-lg"
                       >
                         <Eye className="w-4 h-4" />
                         Review Request
@@ -1115,9 +1107,9 @@ export default function AdminDashboard() {
         {activeTab === 'players' && (
           <div className="space-y-4 mt-5">
             {pendingPlayers.length === 0 ? (
-              <div className="rounded-2xl border border-white/[0.08] bg-[#0d1410] p-12 text-center">
-                <div className="mx-auto w-16 h-16 rounded-2xl bg-emerald-400/10 border border-emerald-400/10 flex items-center justify-center mb-5">
-                  <CheckCircle className="w-7 h-7 text-emerald-400" />
+              <div className="rounded-2xl border border-white/[0.08] bg-[#111111] p-12 text-center">
+                <div className="mx-auto w-16 h-16 rounded-2xl bg-red-400/10 border border-red-400/10 flex items-center justify-center mb-5">
+                  <CheckCircle className="w-7 h-7 text-red-400" />
                 </div>
 
                 <h3 className="text-lg font-black text-white">
@@ -1132,9 +1124,9 @@ export default function AdminDashboard() {
               pendingPlayers.map((player) => (
                 <div
                   key={player.id}
-                  className="group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0d1410] hover:border-emerald-400/15 hover:shadow-xl transition-all"
+                  className="group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#111111] hover:border-red-400/15 hover:shadow-xl transition-all"
                 >
-                  <div className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-emerald-400 to-amber-400" />
+                  <div className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-red-400 to-slate-400" />
 
                   <div className="p-5 md:p-6">
                     <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
@@ -1157,7 +1149,7 @@ export default function AdminDashboard() {
                               {player.name}
                             </h3>
 
-                            <span className="px-2 py-0.5 rounded-full bg-amber-400/10 border border-amber-400/15 text-amber-300 text-[10px] font-black uppercase">
+                            <span className="px-2 py-0.5 rounded-full bg-slate-400/10 border border-slate-400/15 text-slate-300 text-[10px] font-black uppercase">
                               Pending
                             </span>
                           </div>
@@ -1182,13 +1174,13 @@ export default function AdminDashboard() {
                           onClick={() => fetchPlayerDetails(player.id)}
                           className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/[0.05] border border-white/10 text-white text-sm font-bold hover:bg-white/[0.09] transition"
                         >
-                          <Eye className="w-4 h-4 text-blue-400" />
+                          <Eye className="w-4 h-4 text-red-400" />
                           View Profile
                         </button>
 
                         <button
                           onClick={() => handleApprovePlayer(player.id)}
-                          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500 text-[#06100a] text-sm font-black hover:bg-emerald-400 transition"
+                          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-red-500 text-[#111111] text-sm font-black hover:bg-red-400 transition"
                         >
                           <CheckCircle className="w-4 h-4" />
                           Approve
@@ -1218,35 +1210,35 @@ export default function AdminDashboard() {
                 fetchPendingDocuments()
                 setShowDocModal(true)
               }}
-              className="w-full group relative overflow-hidden bg-amber-400/[0.04] border border-amber-400/15 rounded-2xl p-4 flex items-center justify-between hover:bg-amber-400/[0.07] hover:border-amber-400/25 transition-all"
+              className="w-full group relative overflow-hidden bg-slate-400/[0.04] border border-slate-400/15 rounded-2xl p-4 flex items-center justify-between hover:bg-slate-400/[0.07] hover:border-slate-400/25 transition-all"
             >
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-amber-400/10 border border-amber-400/10 flex items-center justify-center">
-                  <FileText className="w-5 h-5 text-amber-400" />
+                <div className="w-10 h-10 rounded-xl bg-slate-400/10 border border-slate-400/10 flex items-center justify-center">
+                  <FileText className="w-5 h-5 text-slate-400" />
                 </div>
 
                 <div className="text-left">
-                  <p className="text-sm font-black text-amber-200">
+                  <p className="text-sm font-black text-slate-200">
                     Pending Document Verifications
                   </p>
 
-                  <p className="text-xs text-amber-400/50 mt-0.5">
+                  <p className="text-xs text-slate-400/50 mt-0.5">
                     Review submitted agent documents
                   </p>
                 </div>
               </div>
 
               <div className="flex items-center gap-2">
-                <span className="min-w-8 h-8 px-2 rounded-full bg-amber-400 text-[#171205] text-xs font-black flex items-center justify-center">
+                <span className="min-w-8 h-8 px-2 rounded-full bg-slate-400 text-[#111111] text-xs font-black flex items-center justify-center">
                   {pendingDocuments.length}
                 </span>
 
-                <ChevronRight className="w-4 h-4 text-amber-400 group-hover:translate-x-1 transition-transform" />
+                <ChevronRight className="w-4 h-4 text-slate-400 group-hover:translate-x-1 transition-transform" />
               </div>
             </button>
 
             {agents.length === 0 ? (
-              <div className="rounded-2xl border border-white/[0.08] bg-[#0d1410] p-12 text-center">
+              <div className="rounded-2xl border border-white/[0.08] bg-[#111111] p-12 text-center">
                 <BriefcaseBusiness className="w-10 h-10 mx-auto text-slate-700 mb-3" />
                 <p className="font-semibold text-slate-400">
                   No agents registered
@@ -1256,16 +1248,16 @@ export default function AdminDashboard() {
               agents.map((agent) => (
                 <div
                   key={agent.id}
-                  className="group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0d1410] hover:border-blue-400/15 hover:shadow-xl transition-all"
+                  className="group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#111111] hover:border-red-400/15 hover:shadow-xl transition-all"
                 >
-                  <div className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-blue-400 to-indigo-500" />
+                  <div className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-red-400 to-red-500" />
 
                   <div className="p-5 md:p-6">
                     <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-6">
                       <div className="flex-1">
                         <div className="flex flex-wrap items-center gap-3">
-                          <div className="w-11 h-11 rounded-xl bg-blue-400/10 border border-blue-400/10 flex items-center justify-center">
-                            <BriefcaseBusiness className="w-5 h-5 text-blue-400" />
+                          <div className="w-11 h-11 rounded-xl bg-red-400/10 border border-red-400/10 flex items-center justify-center">
+                            <BriefcaseBusiness className="w-5 h-5 text-red-400" />
                           </div>
 
                           <div>
@@ -1277,10 +1269,10 @@ export default function AdminDashboard() {
                               <span
                                 className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-black uppercase ${
                                   agent.verification_status === 'verified'
-                                    ? 'bg-emerald-400/10 text-emerald-300 border border-emerald-400/15'
+                                    ? 'bg-red-400/10 text-red-300 border border-red-400/15'
                                     : agent.verification_status === 'rejected'
                                     ? 'bg-red-400/10 text-red-300 border border-red-400/15'
-                                    : 'bg-amber-400/10 text-amber-300 border border-amber-400/15'
+                                    : 'bg-slate-400/10 text-slate-300 border border-slate-400/15'
                                 }`}
                               >
                                 {agent.verification_status === 'verified' ? (
@@ -1360,7 +1352,7 @@ export default function AdminDashboard() {
                           }}
                           className="inline-flex items-center gap-2 px-3.5 py-2.5 bg-white/[0.05] border border-white/10 text-white rounded-xl text-sm font-bold hover:bg-white/[0.09] transition"
                         >
-                          <Eye className="w-4 h-4 text-blue-400" />
+                          <Eye className="w-4 h-4 text-red-400" />
                           Details
                         </button>
 
@@ -1369,7 +1361,7 @@ export default function AdminDashboard() {
                             onClick={() =>
                               handleVerifyAgent(agent.id, 'verified')
                             }
-                            className="inline-flex items-center gap-2 px-3.5 py-2.5 bg-emerald-500 text-[#06100a] rounded-xl text-sm font-black hover:bg-emerald-400 transition"
+                            className="inline-flex items-center gap-2 px-3.5 py-2.5 bg-red-500 text-[#111111] rounded-xl text-sm font-black hover:bg-red-400 transition"
                           >
                             <CheckCircle className="w-4 h-4" />
                             Verify
@@ -1380,7 +1372,7 @@ export default function AdminDashboard() {
                           onClick={() => handleAddAdmin(agent.user_id)}
                           className="inline-flex items-center gap-2 px-3.5 py-2.5 bg-white/[0.05] border border-white/10 text-white rounded-xl text-sm font-bold hover:bg-white/[0.09] transition"
                         >
-                          <Shield className="w-4 h-4 text-amber-400" />
+                          <Shield className="w-4 h-4 text-slate-400" />
                           Make Admin
                         </button>
                       </div>
@@ -1396,7 +1388,7 @@ export default function AdminDashboard() {
         {activeTab === 'scouts' && (
           <div className="space-y-4 mt-5">
             {scouts.length === 0 ? (
-              <div className="rounded-2xl border border-white/[0.08] bg-[#0d1410] p-12 text-center">
+              <div className="rounded-2xl border border-white/[0.08] bg-[#111111] p-12 text-center">
                 <ShieldCheck className="w-10 h-10 mx-auto text-slate-700 mb-3" />
                 <p className="font-semibold text-slate-400">
                   No scouts registered
@@ -1406,15 +1398,15 @@ export default function AdminDashboard() {
               scouts.map((scout) => (
                 <div
                   key={scout.id}
-                  className="group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0d1410] hover:border-cyan-400/15 hover:shadow-xl transition-all"
+                  className="group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#111111] hover:border-red-400/15 hover:shadow-xl transition-all"
                 >
-                  <div className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-cyan-400 to-emerald-400" />
+                  <div className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-red-400 to-red-400" />
 
                   <div className="p-5 md:p-6">
                     <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
                       <div className="flex items-center gap-4">
-                        <div className="w-12 h-12 rounded-2xl bg-cyan-400/10 border border-cyan-400/10 flex items-center justify-center">
-                          <ShieldCheck className="w-6 h-6 text-cyan-400" />
+                        <div className="w-12 h-12 rounded-2xl bg-red-400/10 border border-red-400/10 flex items-center justify-center">
+                          <ShieldCheck className="w-6 h-6 text-red-400" />
                         </div>
 
                         <div>
@@ -1426,10 +1418,10 @@ export default function AdminDashboard() {
                             <span
                               className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-black uppercase ${
                                 scout.verification_status === 'verified'
-                                  ? 'bg-emerald-400/10 text-emerald-300 border border-emerald-400/15'
+                                  ? 'bg-red-400/10 text-red-300 border border-red-400/15'
                                   : scout.verification_status === 'rejected'
                                   ? 'bg-red-400/10 text-red-300 border border-red-400/15'
-                                  : 'bg-amber-400/10 text-amber-300 border border-amber-400/15'
+                                  : 'bg-slate-400/10 text-slate-300 border border-slate-400/15'
                               }`}
                             >
                               {scout.verification_status === 'verified' ? (
@@ -1471,7 +1463,7 @@ export default function AdminDashboard() {
                             onClick={() =>
                               handleVerifyScout(scout.id, 'verified')
                             }
-                            className="inline-flex items-center gap-2 px-4 py-2.5 bg-emerald-500 text-[#06100a] rounded-xl text-sm font-black hover:bg-emerald-400 transition"
+                            className="inline-flex items-center gap-2 px-4 py-2.5 bg-red-500 text-[#111111] rounded-xl text-sm font-black hover:bg-red-400 transition"
                           >
                             <CheckCircle className="w-4 h-4" />
                             Verify Scout
@@ -1490,7 +1482,7 @@ export default function AdminDashboard() {
         {activeTab === 'admins' && (
           <div className="space-y-4 mt-5">
             {admins.length === 0 ? (
-              <div className="rounded-2xl border border-white/[0.08] bg-[#0d1410] p-12 text-center">
+              <div className="rounded-2xl border border-white/[0.08] bg-[#111111] p-12 text-center">
                 <Shield className="w-10 h-10 mx-auto text-slate-700 mb-3" />
                 <p className="font-semibold text-slate-400">No admins</p>
               </div>
@@ -1498,7 +1490,7 @@ export default function AdminDashboard() {
               admins.map((admin) => (
                 <div
                   key={admin.id}
-                  className="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0d1410]"
+                  className="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#111111]"
                 >
                   <div className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-slate-400 to-slate-700" />
 
@@ -1542,7 +1534,7 @@ export default function AdminDashboard() {
                         </p>
                       </div>
 
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-400/10 border border-emerald-400/15 text-emerald-300 text-xs font-bold">
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-red-400/10 border border-red-400/15 text-red-300 text-xs font-bold">
                         <CheckCircle className="w-3.5 h-3.5" />
                         Active
                       </span>
@@ -1558,14 +1550,14 @@ export default function AdminDashboard() {
       {/* Engagement Review Modal */}
       {selectedEngagement && (
         <div className="fixed inset-0 bg-black/80 backdrop-blur-md flex items-center justify-center z-50 p-4">
-          <div className="bg-[#0d1410] border border-white/10 rounded-[28px] shadow-2xl max-w-2xl w-full max-h-[92vh] overflow-y-auto">
-            <div className="sticky top-0 z-10 bg-[#0d1410]/95 backdrop-blur border-b border-white/[0.08] px-6 py-5">
+          <div className="bg-[#111111] border border-white/10 rounded-[28px] shadow-2xl max-w-2xl w-full max-h-[92vh] overflow-y-auto">
+            <div className="sticky top-0 z-10 bg-[#111111]/95 backdrop-blur border-b border-white/[0.08] px-6 py-5">
               <div className="flex justify-between items-center">
                 <div>
                   <div className="flex items-center gap-2 mb-1">
-                    <span className="w-2 h-2 rounded-full bg-purple-400 shadow-[0_0_10px_rgba(192,132,252,0.7)]" />
+                    <span className="w-2 h-2 rounded-full bg-red-400 shadow-[0_0_10px_rgba(192,132,252,0.7)]" />
 
-                    <span className="text-[10px] font-black uppercase tracking-[0.14em] text-purple-400">
+                    <span className="text-[10px] font-black uppercase tracking-[0.14em] text-red-400">
                       Engagement Review
                     </span>
                   </div>
@@ -1586,16 +1578,16 @@ export default function AdminDashboard() {
 
             <div className="p-6 space-y-5">
               <div className="grid md:grid-cols-2 gap-4">
-                <div className="rounded-2xl bg-blue-400/[0.05] border border-blue-400/10 p-5">
+                <div className="rounded-2xl bg-red-400/[0.05] border border-red-400/10 p-5">
                   <div className="flex items-center gap-2 mb-4">
-                    <div className="w-9 h-9 rounded-xl bg-blue-400/10 flex items-center justify-center">
-                      <BriefcaseBusiness className="w-4 h-4 text-blue-400" />
+                    <div className="w-9 h-9 rounded-xl bg-red-400/10 flex items-center justify-center">
+                      <BriefcaseBusiness className="w-4 h-4 text-red-400" />
                     </div>
 
                     <h3 className="font-bold text-white">Agent</h3>
                   </div>
 
-                  <p className="text-[10px] text-blue-400/60 uppercase font-black tracking-wider">
+                  <p className="text-[10px] text-red-400/60 uppercase font-black tracking-wider">
                     Name
                   </p>
 
@@ -1603,7 +1595,7 @@ export default function AdminDashboard() {
                     {selectedEngagement.agent_name}
                   </p>
 
-                  <p className="text-[10px] text-blue-400/60 uppercase font-black tracking-wider mt-4">
+                  <p className="text-[10px] text-red-400/60 uppercase font-black tracking-wider mt-4">
                     Agency
                   </p>
 
@@ -1612,16 +1604,16 @@ export default function AdminDashboard() {
                   </p>
                 </div>
 
-                <div className="rounded-2xl bg-emerald-400/[0.05] border border-emerald-400/10 p-5">
+                <div className="rounded-2xl bg-red-400/[0.05] border border-red-400/10 p-5">
                   <div className="flex items-center gap-2 mb-4">
-                    <div className="w-9 h-9 rounded-xl bg-emerald-400/10 flex items-center justify-center">
-                      <UserRound className="w-4 h-4 text-emerald-400" />
+                    <div className="w-9 h-9 rounded-xl bg-red-400/10 flex items-center justify-center">
+                      <UserRound className="w-4 h-4 text-red-400" />
                     </div>
 
                     <h3 className="font-bold text-white">Player</h3>
                   </div>
 
-                  <p className="text-[10px] text-emerald-400/60 uppercase font-black tracking-wider">
+                  <p className="text-[10px] text-red-400/60 uppercase font-black tracking-wider">
                     Name
                   </p>
 
@@ -1631,7 +1623,7 @@ export default function AdminDashboard() {
 
                   <div className="grid grid-cols-2 gap-3 mt-4">
                     <div>
-                      <p className="text-[10px] text-emerald-400/60 uppercase font-black tracking-wider">
+                      <p className="text-[10px] text-red-400/60 uppercase font-black tracking-wider">
                         Position
                       </p>
 
@@ -1641,7 +1633,7 @@ export default function AdminDashboard() {
                     </div>
 
                     <div>
-                      <p className="text-[10px] text-emerald-400/60 uppercase font-black tracking-wider">
+                      <p className="text-[10px] text-red-400/60 uppercase font-black tracking-wider">
                         Age
                       </p>
 
@@ -1654,10 +1646,10 @@ export default function AdminDashboard() {
               </div>
 
               {selectedEngagement.agent_message && (
-                <div className="rounded-2xl bg-purple-400/[0.05] border border-purple-400/10 p-5">
+                <div className="rounded-2xl bg-red-400/[0.05] border border-red-400/10 p-5">
                   <div className="flex items-start gap-3">
-                    <div className="w-9 h-9 shrink-0 rounded-xl bg-purple-400/10 flex items-center justify-center">
-                      <MessageSquare className="w-4 h-4 text-purple-400" />
+                    <div className="w-9 h-9 shrink-0 rounded-xl bg-red-400/10 flex items-center justify-center">
+                      <MessageSquare className="w-4 h-4 text-red-400" />
                     </div>
 
                     <div className="flex-1">
@@ -1690,17 +1682,17 @@ export default function AdminDashboard() {
                     onChange={(e) =>
                       setRestrictionLevel(e.target.value)
                     }
-                    className="w-full px-4 py-3 bg-white/[0.03] border border-white/10 rounded-xl text-sm font-medium text-slate-300 outline-none focus:ring-2 focus:ring-emerald-400/30 focus:border-emerald-400/30"
+                    className="w-full px-4 py-3 bg-white/[0.03] border border-white/10 rounded-xl text-sm font-medium text-slate-300 outline-none focus:ring-2 focus:ring-red-400/30 focus:border-red-400/30"
                   >
-                    <option value="none" className="bg-[#0d1410]">
+                    <option value="none" className="bg-[#111111]">
                       None - Full access
                     </option>
 
-                    <option value="monitor" className="bg-[#0d1410]">
+                    <option value="monitor" className="bg-[#111111]">
                       Monitor - Admin reviews messages
                     </option>
 
-                    <option value="restricted" className="bg-[#0d1410]">
+                    <option value="restricted" className="bg-[#111111]">
                       Restricted - No contact info sharing
                     </option>
                   </select>
@@ -1715,7 +1707,7 @@ export default function AdminDashboard() {
                     value={adminNotes}
                     onChange={(e) => setAdminNotes(e.target.value)}
                     rows={3}
-                    className="w-full px-4 py-3 bg-white/[0.03] border border-white/10 rounded-xl text-sm text-white outline-none focus:ring-2 focus:ring-emerald-400/30 focus:border-emerald-400/30 resize-none"
+                    className="w-full px-4 py-3 bg-white/[0.03] border border-white/10 rounded-xl text-sm text-white outline-none focus:ring-2 focus:ring-red-400/30 focus:border-red-400/30 resize-none"
                     placeholder="Internal notes..."
                   />
                 </div>
@@ -1738,7 +1730,7 @@ export default function AdminDashboard() {
               </div>
             </div>
 
-            <div className="sticky bottom-0 border-t border-white/[0.08] bg-[#0a100d]/95 backdrop-blur px-6 py-5 flex flex-col-reverse sm:flex-row justify-end gap-3">
+            <div className="sticky bottom-0 border-t border-white/[0.08] bg-[#111111]/95 backdrop-blur px-6 py-5 flex flex-col-reverse sm:flex-row justify-end gap-3">
               <button
                 onClick={() => setSelectedEngagement(null)}
                 className="px-5 py-3 rounded-xl border border-white/10 bg-white/[0.03] text-slate-300 text-sm font-semibold hover:bg-white/[0.07] transition"
@@ -1756,7 +1748,7 @@ export default function AdminDashboard() {
 
               <button
                 onClick={handleApproveEngagement}
-                className="px-5 py-3 rounded-xl bg-emerald-500 text-[#06100a] text-sm font-black hover:bg-emerald-400 transition inline-flex items-center justify-center gap-2"
+                className="px-5 py-3 rounded-xl bg-red-500 text-[#111111] text-sm font-black hover:bg-red-400 transition inline-flex items-center justify-center gap-2"
               >
                 <CheckCircle className="w-4 h-4" />
                 Approve
@@ -1769,11 +1761,11 @@ export default function AdminDashboard() {
       {/* Player Detail Modal */}
       {showPlayerDetailModal && selectedPlayer && (
         <div className="fixed inset-0 bg-black/80 backdrop-blur-md flex items-center justify-center z-50 p-4">
-          <div className="bg-[#0d1410] border border-white/10 rounded-[28px] shadow-2xl max-w-3xl w-full max-h-[92vh] overflow-y-auto">
-            <div className="sticky top-0 z-20 bg-[#0d1410]/95 backdrop-blur border-b border-white/[0.08] px-6 py-5">
+          <div className="bg-[#111111] border border-white/10 rounded-[28px] shadow-2xl max-w-3xl w-full max-h-[92vh] overflow-y-auto">
+            <div className="sticky top-0 z-20 bg-[#111111]/95 backdrop-blur border-b border-white/[0.08] px-6 py-5">
               <div className="flex justify-between items-center">
                 <div>
-                  <span className="text-[10px] font-black uppercase tracking-[0.14em] text-emerald-400">
+                  <span className="text-[10px] font-black uppercase tracking-[0.14em] text-red-400">
                     Player Review
                   </span>
 
@@ -1795,9 +1787,9 @@ export default function AdminDashboard() {
 
             <div className="p-6 space-y-5">
               {/* Player Identity */}
-              <div className="relative overflow-hidden rounded-2xl bg-[#080d0a] border border-white/[0.08] p-6">
-                <div className="absolute right-0 top-0 w-48 h-48 rounded-full bg-emerald-500/10 blur-3xl" />
-                <div className="absolute right-20 bottom-0 w-32 h-32 rounded-full bg-amber-400/5 blur-3xl" />
+              <div className="relative overflow-hidden rounded-2xl bg-[#111111] border border-white/[0.08] p-6">
+                <div className="absolute right-0 top-0 w-48 h-48 rounded-full bg-red-500/10 blur-3xl" />
+                <div className="absolute right-20 bottom-0 w-32 h-32 rounded-full bg-slate-400/5 blur-3xl" />
 
                 <div className="relative flex items-center gap-4">
                   {selectedPlayer.profile_picture ? (
@@ -1822,7 +1814,7 @@ export default function AdminDashboard() {
                       {selectedPlayer.nationality || 'Nationality N/A'}
                     </p>
 
-                    <span className="inline-flex items-center gap-1.5 mt-3 px-2.5 py-1 rounded-full bg-amber-400/10 border border-amber-400/15 text-amber-300 text-[10px] font-black uppercase">
+                    <span className="inline-flex items-center gap-1.5 mt-3 px-2.5 py-1 rounded-full bg-slate-400/10 border border-slate-400/15 text-slate-300 text-[10px] font-black uppercase">
                       <Clock className="w-3 h-3" />
                       Pending Approval
                     </span>
@@ -1833,8 +1825,8 @@ export default function AdminDashboard() {
               {/* Basic Info */}
               <div className="rounded-2xl border border-white/[0.08] bg-white/[0.02] p-5">
                 <div className="flex items-center gap-2 mb-5">
-                  <div className="w-9 h-9 rounded-xl bg-blue-400/10 flex items-center justify-center">
-                    <UserRound className="w-4 h-4 text-blue-400" />
+                  <div className="w-9 h-9 rounded-xl bg-red-400/10 flex items-center justify-center">
+                    <UserRound className="w-4 h-4 text-red-400" />
                   </div>
 
                   <h3 className="font-bold text-white">
@@ -1887,10 +1879,10 @@ export default function AdminDashboard() {
 
               {/* Performance */}
               {selectedPlayer.performance_ratings && (
-                <div className="rounded-2xl border border-emerald-400/10 bg-emerald-400/[0.035] p-5">
+                <div className="rounded-2xl border border-red-400/10 bg-red-400/[0.035] p-5">
                   <div className="flex items-center gap-2 mb-5">
-                    <div className="w-9 h-9 rounded-xl bg-emerald-400/10 flex items-center justify-center">
-                      <Activity className="w-4 h-4 text-emerald-400" />
+                    <div className="w-9 h-9 rounded-xl bg-red-400/10 flex items-center justify-center">
+                      <Activity className="w-4 h-4 text-red-400" />
                     </div>
 
                     <h3 className="font-bold text-white">
@@ -1908,14 +1900,14 @@ export default function AdminDashboard() {
                             {key}
                           </p>
 
-                          <span className="text-xs font-black text-emerald-400">
+                          <span className="text-xs font-black text-red-400">
                             {value}/100
                           </span>
                         </div>
 
-                        <div className="h-1.5 bg-emerald-400/10 rounded-full overflow-hidden">
+                        <div className="h-1.5 bg-red-400/10 rounded-full overflow-hidden">
                           <div
-                            className="h-full bg-gradient-to-r from-emerald-600 to-emerald-300 rounded-full transition-all"
+                            className="h-full bg-gradient-to-r from-red-600 to-red-300 rounded-full transition-all"
                             style={{ width: `${value}%` }}
                           />
                         </div>
@@ -1928,10 +1920,10 @@ export default function AdminDashboard() {
               {/* Achievements */}
               {selectedPlayer.achievements &&
                 selectedPlayer.achievements.length > 0 && (
-                  <div className="rounded-2xl border border-amber-400/10 bg-amber-400/[0.035] p-5">
+                  <div className="rounded-2xl border border-slate-400/10 bg-slate-400/[0.035] p-5">
                     <div className="flex items-center gap-2 mb-4">
-                      <div className="w-9 h-9 rounded-xl bg-amber-400/10 flex items-center justify-center">
-                        <Award className="w-4 h-4 text-amber-400" />
+                      <div className="w-9 h-9 rounded-xl bg-slate-400/10 flex items-center justify-center">
+                        <Award className="w-4 h-4 text-slate-400" />
                       </div>
 
                       <h3 className="font-bold text-white">
@@ -1944,7 +1936,7 @@ export default function AdminDashboard() {
                         (achievement: string, idx: number) => (
                           <span
                             key={idx}
-                            className="bg-white/[0.04] border border-amber-400/10 text-amber-300 px-3 py-1.5 rounded-full text-xs font-semibold"
+                            className="bg-white/[0.04] border border-slate-400/10 text-slate-300 px-3 py-1.5 rounded-full text-xs font-semibold"
                           >
                             {achievement}
                           </span>
@@ -1976,7 +1968,7 @@ export default function AdminDashboard() {
                     handleApprovePlayer(selectedPlayer.id)
                     setShowPlayerDetailModal(false)
                   }}
-                  className="px-5 py-3 rounded-xl bg-emerald-500 text-[#06100a] font-black text-sm hover:bg-emerald-400 transition flex items-center justify-center gap-2"
+                  className="px-5 py-3 rounded-xl bg-red-500 text-[#111111] font-black text-sm hover:bg-red-400 transition flex items-center justify-center gap-2"
                 >
                   <CheckCircle className="w-4 h-4" />
                   Approve Player
@@ -2001,11 +1993,11 @@ export default function AdminDashboard() {
       {/* Agent Detail Modal */}
       {showAgentDetailModal && selectedAgent && (
         <div className="fixed inset-0 bg-black/80 backdrop-blur-md flex items-center justify-center z-50 p-4">
-          <div className="bg-[#0d1410] border border-white/10 rounded-[28px] shadow-2xl max-w-3xl w-full max-h-[92vh] overflow-y-auto">
-            <div className="sticky top-0 z-20 bg-[#0d1410]/95 backdrop-blur border-b border-white/[0.08] px-6 py-5">
+          <div className="bg-[#111111] border border-white/10 rounded-[28px] shadow-2xl max-w-3xl w-full max-h-[92vh] overflow-y-auto">
+            <div className="sticky top-0 z-20 bg-[#111111]/95 backdrop-blur border-b border-white/[0.08] px-6 py-5">
               <div className="flex justify-between items-center">
                 <div>
-                  <span className="text-[10px] font-black uppercase tracking-[0.14em] text-blue-400">
+                  <span className="text-[10px] font-black uppercase tracking-[0.14em] text-red-400">
                     Agent Verification
                   </span>
 
@@ -2027,13 +2019,13 @@ export default function AdminDashboard() {
 
             <div className="p-6 space-y-5">
               {/* Agent header */}
-              <div className="rounded-2xl bg-[#080d0a] border border-white/[0.08] p-6 relative overflow-hidden">
-                <div className="absolute -right-20 -top-20 w-60 h-60 rounded-full bg-emerald-500/10 blur-3xl" />
+              <div className="rounded-2xl bg-[#111111] border border-white/[0.08] p-6 relative overflow-hidden">
+                <div className="absolute -right-20 -top-20 w-60 h-60 rounded-full bg-red-500/10 blur-3xl" />
 
                 <div className="relative flex flex-col sm:flex-row sm:items-center justify-between gap-5">
                   <div className="flex items-center gap-4">
-                    <div className="w-16 h-16 rounded-2xl bg-blue-400/10 border border-blue-400/15 flex items-center justify-center">
-                      <BriefcaseBusiness className="w-7 h-7 text-blue-400" />
+                    <div className="w-16 h-16 rounded-2xl bg-red-400/10 border border-red-400/15 flex items-center justify-center">
+                      <BriefcaseBusiness className="w-7 h-7 text-red-400" />
                     </div>
 
                     <div>
@@ -2055,7 +2047,7 @@ export default function AdminDashboard() {
                           'verified'
                         )
                       }
-                      className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500 text-[#06100a] text-sm font-black hover:bg-emerald-400 transition"
+                      className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-red-500 text-[#111111] text-sm font-black hover:bg-red-400 transition"
                     >
                       <CheckCircle className="w-4 h-4" />
                       Verify Agent
@@ -2068,8 +2060,8 @@ export default function AdminDashboard() {
               <div className="rounded-2xl border border-white/[0.08] bg-white/[0.02] p-5">
                 <div className="flex items-center justify-between mb-5">
                   <div className="flex items-center gap-2">
-                    <div className="w-9 h-9 rounded-xl bg-blue-400/10 flex items-center justify-center">
-                      <UserRound className="w-4 h-4 text-blue-400" />
+                    <div className="w-9 h-9 rounded-xl bg-red-400/10 flex items-center justify-center">
+                      <UserRound className="w-4 h-4 text-red-400" />
                     </div>
 
                     <h3 className="font-bold text-white">
@@ -2087,17 +2079,17 @@ export default function AdminDashboard() {
                         e.target.value
                       )
                     }
-                    className="px-3 py-2 border border-white/10 rounded-xl text-xs font-semibold bg-white/[0.04] text-slate-300 outline-none focus:ring-2 focus:ring-emerald-400/30"
+                    className="px-3 py-2 border border-white/10 rounded-xl text-xs font-semibold bg-white/[0.04] text-slate-300 outline-none focus:ring-2 focus:ring-red-400/30"
                   >
-                    <option value="pending" className="bg-[#0d1410]">
+                    <option value="pending" className="bg-[#111111]">
                       Pending
                     </option>
 
-                    <option value="verified" className="bg-[#0d1410]">
+                    <option value="verified" className="bg-[#111111]">
                       Verified
                     </option>
 
-                    <option value="rejected" className="bg-[#0d1410]">
+                    <option value="rejected" className="bg-[#111111]">
                       Rejected
                     </option>
                   </select>
@@ -2161,10 +2153,10 @@ export default function AdminDashboard() {
               </div>
 
               {/* Contact */}
-              <div className="rounded-2xl border border-emerald-400/10 bg-emerald-400/[0.035] p-5">
+              <div className="rounded-2xl border border-red-400/10 bg-red-400/[0.035] p-5">
                 <div className="flex items-center gap-2 mb-5">
-                  <div className="w-9 h-9 rounded-xl bg-emerald-400/10 flex items-center justify-center">
-                    <Mail className="w-4 h-4 text-emerald-400" />
+                  <div className="w-9 h-9 rounded-xl bg-red-400/10 flex items-center justify-center">
+                    <Mail className="w-4 h-4 text-red-400" />
                   </div>
 
                   <h3 className="font-bold text-white">
@@ -2206,10 +2198,10 @@ export default function AdminDashboard() {
               </div>
 
               {/* Specializations */}
-              <div className="rounded-2xl border border-purple-400/10 bg-purple-400/[0.035] p-5">
+              <div className="rounded-2xl border border-red-400/10 bg-red-400/[0.035] p-5">
                 <div className="flex items-center gap-2 mb-5">
-                  <div className="w-9 h-9 rounded-xl bg-purple-400/10 flex items-center justify-center">
-                    <Sparkles className="w-4 h-4 text-purple-400" />
+                  <div className="w-9 h-9 rounded-xl bg-red-400/10 flex items-center justify-center">
+                    <Sparkles className="w-4 h-4 text-red-400" />
                   </div>
 
                   <h3 className="font-bold text-white">
@@ -2229,7 +2221,7 @@ export default function AdminDashboard() {
                           (spec: string) => (
                             <span
                               key={spec}
-                              className="bg-white/[0.04] border border-purple-400/10 text-purple-300 px-2.5 py-1 rounded-full text-xs font-semibold"
+                              className="bg-white/[0.04] border border-red-400/10 text-red-300 px-2.5 py-1 rounded-full text-xs font-semibold"
                             >
                               {spec}
                             </span>
@@ -2252,7 +2244,7 @@ export default function AdminDashboard() {
                           (lang: string) => (
                             <span
                               key={lang}
-                              className="bg-white/[0.04] border border-emerald-400/10 text-emerald-300 px-2.5 py-1 rounded-full text-xs font-semibold"
+                              className="bg-white/[0.04] border border-red-400/10 text-red-300 px-2.5 py-1 rounded-full text-xs font-semibold"
                             >
                               {lang}
                             </span>
@@ -2281,11 +2273,11 @@ export default function AdminDashboard() {
               )}
 
               {/* Documents */}
-              <div className="rounded-2xl border border-orange-400/10 bg-orange-400/[0.035] p-5">
+              <div className="rounded-2xl border border-red-400/10 bg-red-400/[0.035] p-5">
                 <div className="flex items-center justify-between mb-5">
                   <div className="flex items-center gap-2">
-                    <div className="w-9 h-9 rounded-xl bg-orange-400/10 flex items-center justify-center">
-                      <FileText className="w-4 h-4 text-orange-400" />
+                    <div className="w-9 h-9 rounded-xl bg-red-400/10 flex items-center justify-center">
+                      <FileText className="w-4 h-4 text-red-400" />
                     </div>
 
                     <div>
@@ -2293,13 +2285,13 @@ export default function AdminDashboard() {
                         Verification Documents
                       </h3>
 
-                      <p className="text-xs text-orange-400/50 mt-0.5">
+                      <p className="text-xs text-red-400/50 mt-0.5">
                         Review submitted verification evidence
                       </p>
                     </div>
                   </div>
 
-                  <span className="px-2.5 py-1 rounded-full bg-white/[0.04] border border-orange-400/10 text-orange-300 text-xs font-bold">
+                  <span className="px-2.5 py-1 rounded-full bg-white/[0.04] border border-red-400/10 text-red-300 text-xs font-bold">
                     {agentDocuments.length}
                   </span>
                 </div>
@@ -2350,7 +2342,7 @@ export default function AdminDashboard() {
                               href={doc.document_url}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-blue-400/10 border border-blue-400/10 text-blue-300 text-xs font-bold hover:bg-blue-400/20 transition"
+                              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-red-400/10 border border-red-400/10 text-red-300 text-xs font-bold hover:bg-red-400/20 transition"
                             >
                               <Eye className="w-3.5 h-3.5" />
                               View
@@ -2365,7 +2357,7 @@ export default function AdminDashboard() {
                                       selectedAgent.id
                                     )
                                   }
-                                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-emerald-500 text-[#06100a] text-xs font-black hover:bg-emerald-400 transition"
+                                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-red-500 text-[#111111] text-xs font-black hover:bg-red-400 transition"
                                 >
                                   <Check className="w-3.5 h-3.5" />
                                   Approve
@@ -2389,10 +2381,10 @@ export default function AdminDashboard() {
                             <span
                               className={`text-[10px] px-2.5 py-1.5 rounded-full font-black uppercase ${
                                 doc.status === 'verified'
-                                  ? 'bg-emerald-400/10 text-emerald-300'
+                                  ? 'bg-red-400/10 text-red-300'
                                   : doc.status === 'rejected'
                                   ? 'bg-red-400/10 text-red-300'
-                                  : 'bg-amber-400/10 text-amber-300'
+                                  : 'bg-slate-400/10 text-slate-300'
                               }`}
                             >
                               {doc.status}
@@ -2412,11 +2404,11 @@ export default function AdminDashboard() {
       {/* Pending Documents Modal */}
       {showDocModal && (
         <div className="fixed inset-0 bg-black/80 backdrop-blur-md flex items-center justify-center z-50 p-4">
-          <div className="bg-[#0d1410] border border-white/10 rounded-[28px] shadow-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto">
-            <div className="sticky top-0 z-20 bg-[#0d1410]/95 backdrop-blur border-b border-white/[0.08] px-6 py-5">
+          <div className="bg-[#111111] border border-white/10 rounded-[28px] shadow-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto">
+            <div className="sticky top-0 z-20 bg-[#111111]/95 backdrop-blur border-b border-white/[0.08] px-6 py-5">
               <div className="flex items-center justify-between">
                 <div>
-                  <span className="text-[10px] font-black uppercase tracking-[0.14em] text-amber-400">
+                  <span className="text-[10px] font-black uppercase tracking-[0.14em] text-slate-400">
                     Verification Queue
                   </span>
 
@@ -2437,7 +2429,7 @@ export default function AdminDashboard() {
             <div className="p-6">
               {pendingDocuments.length === 0 ? (
                 <div className="py-12 text-center">
-                  <CheckCircle className="w-12 h-12 mx-auto text-emerald-400 mb-3" />
+                  <CheckCircle className="w-12 h-12 mx-auto text-red-400 mb-3" />
 
                   <h3 className="font-bold text-white">
                     No pending documents
@@ -2452,12 +2444,12 @@ export default function AdminDashboard() {
                   {pendingDocuments.map((doc) => (
                     <div
                       key={doc.id}
-                      className="border border-white/[0.08] bg-white/[0.02] rounded-2xl p-4 hover:border-amber-400/15 transition"
+                      className="border border-white/[0.08] bg-white/[0.02] rounded-2xl p-4 hover:border-slate-400/15 transition"
                     >
                       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                         <div>
                           <div className="flex items-center gap-2">
-                            <FileText className="w-4 h-4 text-amber-400" />
+                            <FileText className="w-4 h-4 text-slate-400" />
 
                             <p className="font-bold text-white capitalize">
                               {doc.document_type}
@@ -2478,7 +2470,7 @@ export default function AdminDashboard() {
                             href={doc.document_url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="px-3 py-2 rounded-lg bg-blue-400/10 border border-blue-400/10 text-blue-300 text-xs font-bold"
+                            className="px-3 py-2 rounded-lg bg-red-400/10 border border-red-400/10 text-red-300 text-xs font-bold"
                           >
                             View
                           </a>
@@ -2490,7 +2482,7 @@ export default function AdminDashboard() {
                                 doc.agent_id
                               )
                             }
-                            className="px-3 py-2 rounded-lg bg-emerald-500 text-[#06100a] text-xs font-black"
+                            className="px-3 py-2 rounded-lg bg-red-500 text-[#111111] text-xs font-black"
                           >
                             Approve
                           </button>
@@ -2516,6 +2508,69 @@ export default function AdminDashboard() {
           </div>
         </div>
       )}
+      <style jsx global>{`
+        .kipixi-admin-theme {
+          background-color: #f8fafc !important;
+          color: #171717 !important;
+        }
+
+        /* Convert the original dark panels into clean white surfaces. */
+        .kipixi-admin-theme [class*="bg-[#111111]"] {
+          background-color: #ffffff !important;
+        }
+
+        /* Main and secondary typography. */
+        .kipixi-admin-theme [class~="text-white"] {
+          color: #171717 !important;
+        }
+        .kipixi-admin-theme [class*="text-slate-200"],
+        .kipixi-admin-theme [class*="text-slate-300"],
+        .kipixi-admin-theme [class*="text-slate-400"] {
+          color: #475569 !important;
+        }
+        .kipixi-admin-theme [class*="text-slate-500"],
+        .kipixi-admin-theme [class*="text-slate-600"],
+        .kipixi-admin-theme [class*="text-slate-700"] {
+          color: #64748b !important;
+        }
+
+        /* Neutral borders and subtle surfaces. */
+        .kipixi-admin-theme [class*="border-white/"] {
+          border-color: #e5e7eb !important;
+        }
+        .kipixi-admin-theme [class*="bg-white/"] {
+          background-color: #f8fafc !important;
+        }
+
+        /* KIPIXI red accents. Keep translucent red backgrounds translucent. */
+        .kipixi-admin-theme [class~="bg-red-500"] {
+          background-color: #dc2626 !important;
+        }
+        .kipixi-admin-theme [class*="text-red-300"],
+        .kipixi-admin-theme [class*="text-red-400"] {
+          color: #dc2626 !important;
+        }
+        .kipixi-admin-theme [class*="border-red-400/"] {
+          border-color: #fecaca !important;
+        }
+
+        /* Form controls. */
+        .kipixi-admin-theme input,
+        .kipixi-admin-theme textarea,
+        .kipixi-admin-theme select {
+          color: #171717 !important;
+          background-color: #ffffff !important;
+          border-color: #d1d5db !important;
+        }
+        .kipixi-admin-theme input::placeholder,
+        .kipixi-admin-theme textarea::placeholder {
+          color: #94a3b8 !important;
+        }
+        .kipixi-admin-theme option {
+          color: #171717 !important;
+          background-color: #ffffff !important;
+        }
+      `}</style>
     </div>
   )
 }
