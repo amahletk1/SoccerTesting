@@ -1,3 +1,4 @@
+
 'use client'
 
 import { useEffect, useState } from 'react'
@@ -15,7 +16,6 @@ import {
   RefreshCw,
   CheckCircle2,
   Clock3,
-  XCircle,
   ArrowUpRight,
   Database,
 } from 'lucide-react'
@@ -145,11 +145,11 @@ export default function OverviewPage() {
 
   if (loading) {
     return (
-      <div className="min-h-[70vh] bg-[#070b09] flex items-center justify-center">
+      <div className="min-h-[70vh] bg-[#080808] flex items-center justify-center">
         <div className="flex flex-col items-center gap-4">
           <div className="relative">
-            <div className="h-14 w-14 rounded-full border-2 border-emerald-500/20 border-t-emerald-400 animate-spin" />
-            <BarChart3 className="absolute inset-0 m-auto h-5 w-5 text-emerald-400" />
+            <div className="h-14 w-14 rounded-full border-2 border-red-500/20 border-t-[#DC2626] animate-spin" />
+            <BarChart3 className="absolute inset-0 m-auto h-5 w-5 text-[#DC2626]" />
           </div>
 
           <p className="text-sm text-zinc-500">
@@ -185,29 +185,26 @@ export default function OverviewPage() {
       : 0
 
   return (
-    <div className="min-h-screen bg-[#070b09] text-white">
+    <div className="min-h-screen bg-[#080808] text-white">
       {/* Background atmosphere */}
       <div className="pointer-events-none fixed inset-0 overflow-hidden">
-        <div className="absolute -top-48 -left-48 h-[500px] w-[500px] rounded-full bg-emerald-500/[0.07] blur-3xl" />
-        <div className="absolute right-[-200px] top-20 h-[450px] w-[450px] rounded-full bg-yellow-500/[0.04] blur-3xl" />
+        <div className="absolute -top-48 -left-48 h-[500px] w-[500px] rounded-full bg-red-600/[0.07] blur-3xl" />
+        <div className="absolute right-[-200px] top-20 h-[450px] w-[450px] rounded-full bg-red-900/[0.06] blur-3xl" />
       </div>
 
-      <div className="relative mx-auto max-w-[1600px] px-4 py-6 sm:px-6 lg:px-8">
+      <div className="relative mx-auto max-w-[1600px] px-4 py-8 sm:px-6 lg:px-8">
 
-        {/* =========================================================
-            HEADER
-        ========================================================= */}
+        {/* HEADER */}
         <div className="mb-8">
           <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-
             <div>
               <div className="mb-3 flex items-center gap-2">
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-emerald-400/20 bg-emerald-400/10">
-                  <BarChart3 className="h-4 w-4 text-emerald-400" />
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-red-500/20 bg-red-500/10">
+                  <BarChart3 className="h-5 w-5 text-[#DC2626]" />
                 </div>
 
-                <span className="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-400">
-                  Admin Command Centre
+                <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#DC2626]">
+                  KIPIXI Admin Command Centre
                 </span>
               </div>
 
@@ -223,7 +220,7 @@ export default function OverviewPage() {
             <div className="flex flex-wrap items-center gap-3">
               <button
                 onClick={fetchData}
-                className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-2.5 text-sm font-medium text-zinc-300 transition-all hover:border-emerald-400/30 hover:bg-emerald-400/10 hover:text-emerald-300"
+                className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-[#111111] px-4 py-2.5 text-sm font-semibold text-zinc-300 transition-all hover:border-red-500/40 hover:bg-red-500/10 hover:text-white"
               >
                 <RefreshCw className="h-4 w-4" />
                 Refresh
@@ -231,7 +228,7 @@ export default function OverviewPage() {
 
               <button
                 onClick={handleExportData}
-                className="inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-4 py-2.5 text-sm font-semibold text-black transition-all hover:bg-emerald-400 hover:shadow-lg hover:shadow-emerald-500/10"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#DC2626] px-4 py-2.5 text-sm font-bold text-white transition-all hover:bg-red-700 hover:shadow-lg hover:shadow-red-600/10"
               >
                 <Download className="h-4 w-4" />
                 Export Report
@@ -240,18 +237,16 @@ export default function OverviewPage() {
           </div>
         </div>
 
-        {/* =========================================================
-            HERO ANALYTICS BANNER
-        ========================================================= */}
-        <div className="relative mb-8 overflow-hidden rounded-3xl border border-emerald-400/15 bg-gradient-to-br from-emerald-950/60 via-[#0b1510] to-[#080c0a] p-6 sm:p-8">
-          <div className="absolute right-[-80px] top-[-100px] h-72 w-72 rounded-full bg-emerald-400/10 blur-3xl" />
-          <div className="absolute bottom-[-120px] left-1/2 h-64 w-64 rounded-full bg-yellow-400/[0.04] blur-3xl" />
+        {/* HERO BANNER */}
+        <div className="relative mb-8 overflow-hidden rounded-3xl border border-red-500/20 bg-gradient-to-br from-red-950/50 via-[#171010] to-[#0b0b0b] p-6 sm:p-8">
+          <div className="absolute right-[-80px] top-[-100px] h-72 w-72 rounded-full bg-red-500/10 blur-3xl" />
+          <div className="absolute bottom-[-120px] left-1/2 h-64 w-64 rounded-full bg-red-900/10 blur-3xl" />
 
           <div className="relative flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
             <div>
-              <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-emerald-400/20 bg-emerald-400/10 px-3 py-1.5">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                <span className="text-xs font-semibold uppercase tracking-wider text-emerald-300">
+              <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-red-500/25 bg-red-500/10 px-3 py-1.5">
+                <span className="h-1.5 w-1.5 rounded-full bg-red-500" />
+                <span className="text-xs font-bold uppercase tracking-wider text-red-300">
                   Platform Performance
                 </span>
               </div>
@@ -266,12 +261,12 @@ export default function OverviewPage() {
               </p>
             </div>
 
-            <div className="shrink-0 rounded-2xl border border-white/10 bg-black/20 px-4 py-3">
+            <div className="shrink-0 rounded-2xl border border-white/10 bg-black/30 px-4 py-3">
               <div className="flex items-center gap-3">
-                <Calendar className="h-4 w-4 text-emerald-400" />
+                <Calendar className="h-4 w-4 text-[#DC2626]" />
 
                 <div>
-                  <p className="text-[10px] font-semibold uppercase tracking-wider text-zinc-600">
+                  <p className="text-[10px] font-bold uppercase tracking-wider text-zinc-600">
                     Dashboard Date
                   </p>
 
@@ -289,25 +284,22 @@ export default function OverviewPage() {
           </div>
         </div>
 
-        {/* =========================================================
-            KEY METRICS
-        ========================================================= */}
+        {/* KEY METRICS */}
         <div className="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
 
           {/* Players */}
-          <div className="group relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.035] p-5 backdrop-blur-xl transition-all hover:border-emerald-400/25">
-            <div className="absolute right-[-20px] top-[-30px] h-32 w-32 rounded-full bg-emerald-400/10 blur-3xl" />
+          <div className="group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#111111] p-5 transition-all hover:border-red-500/30">
+            <div className="absolute right-[-20px] top-[-30px] h-32 w-32 rounded-full bg-red-500/[0.08] blur-3xl" />
 
             <div className="relative">
               <div className="flex items-start justify-between">
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-emerald-400/20 bg-emerald-400/10">
-                  <Users className="h-5 w-5 text-emerald-400" />
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-red-500/20 bg-red-500/10">
+                  <Users className="h-5 w-5 text-[#DC2626]" />
                 </div>
-
-                <ArrowUpRight className="h-4 w-4 text-zinc-700 transition-colors group-hover:text-emerald-400" />
+                <ArrowUpRight className="h-4 w-4 text-zinc-700 transition-colors group-hover:text-red-400" />
               </div>
 
-              <p className="mt-5 text-xs font-medium uppercase tracking-wider text-zinc-500">
+              <p className="mt-5 text-xs font-semibold uppercase tracking-wider text-zinc-500">
                 Total Players
               </p>
 
@@ -315,13 +307,13 @@ export default function OverviewPage() {
                 {stats.totalPlayers}
               </p>
 
-              <div className="mt-4 flex flex-wrap gap-2 text-[10px] font-medium">
+              <div className="mt-4 flex flex-wrap gap-2 text-[10px] font-semibold">
                 <span className="inline-flex items-center gap-1 rounded-full bg-emerald-400/10 px-2 py-1 text-emerald-400">
                   <CheckCircle2 className="h-3 w-3" />
                   {stats.approvedPlayers} approved
                 </span>
 
-                <span className="inline-flex items-center gap-1 rounded-full bg-yellow-400/10 px-2 py-1 text-yellow-400">
+                <span className="inline-flex items-center gap-1 rounded-full bg-amber-400/10 px-2 py-1 text-amber-400">
                   <Clock3 className="h-3 w-3" />
                   {stats.pendingPlayers} pending
                 </span>
@@ -330,19 +322,18 @@ export default function OverviewPage() {
           </div>
 
           {/* Agents */}
-          <div className="group relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.035] p-5 backdrop-blur-xl transition-all hover:border-yellow-400/25">
-            <div className="absolute right-[-20px] top-[-30px] h-32 w-32 rounded-full bg-yellow-400/[0.06] blur-3xl" />
+          <div className="group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#111111] p-5 transition-all hover:border-red-500/30">
+            <div className="absolute right-[-20px] top-[-30px] h-32 w-32 rounded-full bg-red-500/[0.06] blur-3xl" />
 
             <div className="relative">
               <div className="flex items-start justify-between">
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-yellow-400/20 bg-yellow-400/10">
-                  <UserCheck className="h-5 w-5 text-yellow-400" />
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-red-500/20 bg-red-500/10">
+                  <UserCheck className="h-5 w-5 text-[#DC2626]" />
                 </div>
-
-                <ArrowUpRight className="h-4 w-4 text-zinc-700 transition-colors group-hover:text-yellow-400" />
+                <ArrowUpRight className="h-4 w-4 text-zinc-700 transition-colors group-hover:text-red-400" />
               </div>
 
-              <p className="mt-5 text-xs font-medium uppercase tracking-wider text-zinc-500">
+              <p className="mt-5 text-xs font-semibold uppercase tracking-wider text-zinc-500">
                 Total Agents
               </p>
 
@@ -357,19 +348,18 @@ export default function OverviewPage() {
           </div>
 
           {/* Engagements */}
-          <div className="group relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.035] p-5 backdrop-blur-xl transition-all hover:border-emerald-400/25">
-            <div className="absolute right-[-20px] top-[-30px] h-32 w-32 rounded-full bg-emerald-400/[0.06] blur-3xl" />
+          <div className="group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#111111] p-5 transition-all hover:border-red-500/30">
+            <div className="absolute right-[-20px] top-[-30px] h-32 w-32 rounded-full bg-red-500/[0.06] blur-3xl" />
 
             <div className="relative">
               <div className="flex items-start justify-between">
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-emerald-400/20 bg-emerald-400/10">
-                  <Activity className="h-5 w-5 text-emerald-400" />
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-red-500/20 bg-red-500/10">
+                  <Activity className="h-5 w-5 text-[#DC2626]" />
                 </div>
-
-                <ArrowUpRight className="h-4 w-4 text-zinc-700 transition-colors group-hover:text-emerald-400" />
+                <ArrowUpRight className="h-4 w-4 text-zinc-700 transition-colors group-hover:text-red-400" />
               </div>
 
-              <p className="mt-5 text-xs font-medium uppercase tracking-wider text-zinc-500">
+              <p className="mt-5 text-xs font-semibold uppercase tracking-wider text-zinc-500">
                 Engagements
               </p>
 
@@ -384,19 +374,18 @@ export default function OverviewPage() {
           </div>
 
           {/* Media */}
-          <div className="group relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.035] p-5 backdrop-blur-xl transition-all hover:border-yellow-400/25">
-            <div className="absolute right-[-20px] top-[-30px] h-32 w-32 rounded-full bg-yellow-400/[0.05] blur-3xl" />
+          <div className="group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#111111] p-5 transition-all hover:border-red-500/30">
+            <div className="absolute right-[-20px] top-[-30px] h-32 w-32 rounded-full bg-red-500/[0.05] blur-3xl" />
 
             <div className="relative">
               <div className="flex items-start justify-between">
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-yellow-400/20 bg-yellow-400/10">
-                  <BarChart3 className="h-5 w-5 text-yellow-400" />
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-red-500/20 bg-red-500/10">
+                  <BarChart3 className="h-5 w-5 text-[#DC2626]" />
                 </div>
-
-                <ArrowUpRight className="h-4 w-4 text-zinc-700 transition-colors group-hover:text-yellow-400" />
+                <ArrowUpRight className="h-4 w-4 text-zinc-700 transition-colors group-hover:text-red-400" />
               </div>
 
-              <p className="mt-5 text-xs font-medium uppercase tracking-wider text-zinc-500">
+              <p className="mt-5 text-xs font-semibold uppercase tracking-wider text-zinc-500">
                 Media Uploads
               </p>
 
@@ -411,18 +400,16 @@ export default function OverviewPage() {
           </div>
         </div>
 
-        {/* =========================================================
-            PERFORMANCE
-        ========================================================= */}
+        {/* PERFORMANCE */}
         <div className="mb-8 grid grid-cols-1 gap-5 lg:grid-cols-2">
 
           {/* Player Approval */}
-          <div className="rounded-2xl border border-white/10 bg-white/[0.035] p-6 backdrop-blur-xl">
+          <div className="rounded-2xl border border-white/[0.08] bg-[#111111] p-6">
             <div className="flex items-start justify-between">
               <div>
                 <div className="flex items-center gap-2">
-                  <TrendingUp className="h-5 w-5 text-emerald-400" />
-                  <h3 className="font-semibold text-white">
+                  <TrendingUp className="h-5 w-5 text-[#DC2626]" />
+                  <h3 className="font-bold text-white">
                     Player Approval Rate
                   </h3>
                 </div>
@@ -432,17 +419,14 @@ export default function OverviewPage() {
                 </p>
               </div>
 
-              <span className="rounded-full border border-emerald-400/20 bg-emerald-400/10 px-2.5 py-1 text-xs font-bold text-emerald-400">
+              <span className="rounded-full border border-red-500/20 bg-red-500/10 px-2.5 py-1 text-xs font-bold text-red-400">
                 {approvalRate}%
               </span>
             </div>
 
             <div className="mt-8 flex justify-center">
               <div className="relative h-40 w-40">
-                <svg
-                  className="h-full w-full -rotate-90"
-                  viewBox="0 0 100 100"
-                >
+                <svg className="h-full w-full -rotate-90" viewBox="0 0 100 100">
                   <circle
                     cx="50"
                     cy="50"
@@ -451,13 +435,12 @@ export default function OverviewPage() {
                     stroke="rgba(255,255,255,0.06)"
                     strokeWidth="10"
                   />
-
                   <circle
                     cx="50"
                     cy="50"
                     r="40"
                     fill="none"
-                    stroke="#10b981"
+                    stroke="#DC2626"
                     strokeWidth="10"
                     strokeDasharray={`${(approvalRate / 100) * 251.2} 251.2`}
                     strokeLinecap="round"
@@ -469,8 +452,7 @@ export default function OverviewPage() {
                     <p className="text-3xl font-bold text-white">
                       {approvalRate}%
                     </p>
-
-                    <p className="text-[10px] uppercase tracking-wider text-zinc-600">
+                    <p className="text-[10px] font-semibold uppercase tracking-wider text-zinc-600">
                       Approved
                     </p>
                   </div>
@@ -481,10 +463,7 @@ export default function OverviewPage() {
             <div className="mt-7 space-y-4">
               <div>
                 <div className="mb-2 flex justify-between text-xs">
-                  <span className="text-zinc-500">
-                    Approved Players
-                  </span>
-
+                  <span className="text-zinc-500">Approved Players</span>
                   <span className="font-semibold text-emerald-400">
                     {stats.approvedPlayers}
                   </span>
@@ -502,18 +481,15 @@ export default function OverviewPage() {
 
               <div>
                 <div className="mb-2 flex justify-between text-xs">
-                  <span className="text-zinc-500">
-                    Pending Approval
-                  </span>
-
-                  <span className="font-semibold text-yellow-400">
+                  <span className="text-zinc-500">Pending Approval</span>
+                  <span className="font-semibold text-amber-400">
                     {stats.pendingPlayers}
                   </span>
                 </div>
 
                 <div className="h-2 overflow-hidden rounded-full bg-white/[0.06]">
                   <div
-                    className="h-full rounded-full bg-yellow-400 transition-all"
+                    className="h-full rounded-full bg-amber-400 transition-all"
                     style={{
                       width: `${Math.min(pendingPercentage, 100)}%`,
                     }}
@@ -524,12 +500,12 @@ export default function OverviewPage() {
           </div>
 
           {/* Engagement Success */}
-          <div className="rounded-2xl border border-white/10 bg-white/[0.035] p-6 backdrop-blur-xl">
+          <div className="rounded-2xl border border-white/[0.08] bg-[#111111] p-6">
             <div className="flex items-start justify-between">
               <div>
                 <div className="flex items-center gap-2">
-                  <Activity className="h-5 w-5 text-yellow-400" />
-                  <h3 className="font-semibold text-white">
+                  <Activity className="h-5 w-5 text-[#DC2626]" />
+                  <h3 className="font-bold text-white">
                     Engagement Success Rate
                   </h3>
                 </div>
@@ -539,17 +515,14 @@ export default function OverviewPage() {
                 </p>
               </div>
 
-              <span className="rounded-full border border-yellow-400/20 bg-yellow-400/10 px-2.5 py-1 text-xs font-bold text-yellow-400">
+              <span className="rounded-full border border-red-500/20 bg-red-500/10 px-2.5 py-1 text-xs font-bold text-red-400">
                 {engagementSuccessRate}%
               </span>
             </div>
 
             <div className="mt-8 flex justify-center">
               <div className="relative h-40 w-40">
-                <svg
-                  className="h-full w-full -rotate-90"
-                  viewBox="0 0 100 100"
-                >
+                <svg className="h-full w-full -rotate-90" viewBox="0 0 100 100">
                   <circle
                     cx="50"
                     cy="50"
@@ -558,13 +531,12 @@ export default function OverviewPage() {
                     stroke="rgba(255,255,255,0.06)"
                     strokeWidth="10"
                   />
-
                   <circle
                     cx="50"
                     cy="50"
                     r="40"
                     fill="none"
-                    stroke="#eab308"
+                    stroke="#DC2626"
                     strokeWidth="10"
                     strokeDasharray={`${(engagementSuccessRate / 100) * 251.2} 251.2`}
                     strokeLinecap="round"
@@ -576,8 +548,7 @@ export default function OverviewPage() {
                     <p className="text-3xl font-bold text-white">
                       {engagementSuccessRate}%
                     </p>
-
-                    <p className="text-[10px] uppercase tracking-wider text-zinc-600">
+                    <p className="text-[10px] font-semibold uppercase tracking-wider text-zinc-600">
                       Success
                     </p>
                   </div>
@@ -585,12 +556,12 @@ export default function OverviewPage() {
               </div>
             </div>
 
-            <div className="mt-7 grid grid-cols-3 divide-x divide-white/[0.06] rounded-xl border border-white/[0.06] bg-black/10">
+            <div className="mt-7 grid grid-cols-3 divide-x divide-white/[0.06] rounded-xl border border-white/[0.06] bg-black/20">
               <div className="p-4 text-center">
                 <p className="text-xl font-bold text-white">
                   {stats.totalEngagements}
                 </p>
-                <p className="mt-1 text-[10px] uppercase tracking-wider text-zinc-600">
+                <p className="mt-1 text-[10px] font-semibold uppercase tracking-wider text-zinc-600">
                   Requests
                 </p>
               </div>
@@ -599,16 +570,16 @@ export default function OverviewPage() {
                 <p className="text-xl font-bold text-emerald-400">
                   {stats.approvedEngagements}
                 </p>
-                <p className="mt-1 text-[10px] uppercase tracking-wider text-zinc-600">
+                <p className="mt-1 text-[10px] font-semibold uppercase tracking-wider text-zinc-600">
                   Approved
                 </p>
               </div>
 
               <div className="p-4 text-center">
-                <p className="text-xl font-bold text-yellow-400">
+                <p className="text-xl font-bold text-amber-400">
                   {pendingEngagements.length}
                 </p>
-                <p className="mt-1 text-[10px] uppercase tracking-wider text-zinc-600">
+                <p className="mt-1 text-[10px] font-semibold uppercase tracking-wider text-zinc-600">
                   Pending
                 </p>
               </div>
@@ -616,18 +587,16 @@ export default function OverviewPage() {
           </div>
         </div>
 
-        {/* =========================================================
-            RECENT ACTIVITY
-        ========================================================= */}
+        {/* RECENT ACTIVITY */}
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
 
           {/* Recent Players */}
-          <div className="rounded-2xl border border-white/10 bg-white/[0.035] p-6 backdrop-blur-xl">
+          <div className="rounded-2xl border border-white/[0.08] bg-[#111111] p-6">
             <div className="mb-5 flex items-center justify-between">
               <div>
                 <div className="flex items-center gap-2">
-                  <Trophy className="h-5 w-5 text-emerald-400" />
-                  <h3 className="font-semibold text-white">
+                  <Trophy className="h-5 w-5 text-[#DC2626]" />
+                  <h3 className="font-bold text-white">
                     Recent Approved Players
                   </h3>
                 </div>
@@ -646,7 +615,7 @@ export default function OverviewPage() {
               {approvedPlayers.map((player) => (
                 <div
                   key={player.id}
-                  className="group flex items-center justify-between rounded-xl border border-transparent p-3 transition-all hover:border-emerald-400/10 hover:bg-white/[0.035]"
+                  className="group flex items-center justify-between rounded-xl border border-transparent p-3 transition-all hover:border-red-500/15 hover:bg-white/[0.035]"
                 >
                   <div className="flex min-w-0 items-center gap-3">
                     {player.profile_picture ? (
@@ -656,8 +625,8 @@ export default function OverviewPage() {
                         className="h-11 w-11 shrink-0 rounded-xl object-cover ring-1 ring-white/10"
                       />
                     ) : (
-                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-emerald-400/20 bg-emerald-400/10">
-                        <Users className="h-5 w-5 text-emerald-400" />
+                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-red-500/20 bg-red-500/10">
+                        <Users className="h-5 w-5 text-[#DC2626]" />
                       </div>
                     )}
 
@@ -673,14 +642,9 @@ export default function OverviewPage() {
                   </div>
 
                   <div className="ml-3 shrink-0 text-right">
-                    <p className="text-[10px] text-zinc-600">
-                      Added
-                    </p>
-
-                    <p className="mt-0.5 text-xs font-medium text-emerald-400/80">
-                      {new Date(
-                        player.created_at
-                      ).toLocaleDateString()}
+                    <p className="text-[10px] text-zinc-600">Added</p>
+                    <p className="mt-0.5 text-xs font-medium text-zinc-400">
+                      {new Date(player.created_at).toLocaleDateString()}
                     </p>
                   </div>
                 </div>
@@ -698,12 +662,12 @@ export default function OverviewPage() {
           </div>
 
           {/* Recent Agents */}
-          <div className="rounded-2xl border border-white/10 bg-white/[0.035] p-6 backdrop-blur-xl">
+          <div className="rounded-2xl border border-white/[0.08] bg-[#111111] p-6">
             <div className="mb-5 flex items-center justify-between">
               <div>
                 <div className="flex items-center gap-2">
-                  <Star className="h-5 w-5 text-yellow-400" />
-                  <h3 className="font-semibold text-white">
+                  <Star className="h-5 w-5 text-[#DC2626]" />
+                  <h3 className="font-bold text-white">
                     Recent Agents
                   </h3>
                 </div>
@@ -722,11 +686,11 @@ export default function OverviewPage() {
               {agents.map((agent) => (
                 <div
                   key={agent.id}
-                  className="group flex items-center justify-between rounded-xl border border-transparent p-3 transition-all hover:border-yellow-400/10 hover:bg-white/[0.035]"
+                  className="group flex items-center justify-between rounded-xl border border-transparent p-3 transition-all hover:border-red-500/15 hover:bg-white/[0.035]"
                 >
                   <div className="flex min-w-0 items-center gap-3">
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-yellow-400/15 bg-yellow-400/[0.07]">
-                      <UserCheck className="h-5 w-5 text-yellow-400" />
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-red-500/20 bg-red-500/10">
+                      <UserCheck className="h-5 w-5 text-[#DC2626]" />
                     </div>
 
                     <div className="min-w-0">
@@ -741,14 +705,9 @@ export default function OverviewPage() {
                   </div>
 
                   <div className="ml-3 shrink-0 text-right">
-                    <p className="text-[10px] text-zinc-600">
-                      Added
-                    </p>
-
-                    <p className="mt-0.5 text-xs font-medium text-yellow-400/80">
-                      {new Date(
-                        agent.created_at
-                      ).toLocaleDateString()}
+                    <p className="text-[10px] text-zinc-600">Added</p>
+                    <p className="mt-0.5 text-xs font-medium text-zinc-400">
+                      {new Date(agent.created_at).toLocaleDateString()}
                     </p>
                   </div>
                 </div>
@@ -766,23 +725,20 @@ export default function OverviewPage() {
           </div>
         </div>
 
-        {/* =========================================================
-            PLATFORM SUMMARY
-        ========================================================= */}
-        <div className="relative mt-8 overflow-hidden rounded-2xl border border-emerald-400/15 bg-gradient-to-r from-emerald-950/30 via-white/[0.025] to-yellow-950/10 p-6">
-          <div className="absolute right-0 top-0 h-40 w-40 rounded-full bg-emerald-400/[0.05] blur-3xl" />
+        {/* PLATFORM SUMMARY */}
+        <div className="relative mt-8 overflow-hidden rounded-2xl border border-red-500/20 bg-gradient-to-r from-red-950/30 via-[#111111] to-[#111111] p-6">
+          <div className="absolute right-0 top-0 h-40 w-40 rounded-full bg-red-500/[0.06] blur-3xl" />
 
           <div className="relative">
             <div className="mb-6 flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-emerald-400/20 bg-emerald-400/10">
-                <Database className="h-5 w-5 text-emerald-400" />
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-red-500/20 bg-red-500/10">
+                <Database className="h-5 w-5 text-[#DC2626]" />
               </div>
 
               <div>
-                <h3 className="font-semibold text-white">
+                <h3 className="font-bold text-white">
                   Platform Summary
                 </h3>
-
                 <p className="text-xs text-zinc-600">
                   Current ecosystem totals
                 </p>
@@ -790,42 +746,38 @@ export default function OverviewPage() {
             </div>
 
             <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
-              <div className="rounded-xl border border-white/[0.06] bg-black/10 p-4 text-center">
-                <p className="text-2xl font-bold text-emerald-400">
+              <div className="rounded-xl border border-white/[0.06] bg-black/20 p-4 text-center">
+                <p className="text-2xl font-bold text-white">
                   {stats.totalPlayers}
                 </p>
-
-                <p className="mt-1 text-[10px] uppercase tracking-wider text-zinc-600">
+                <p className="mt-1 text-[10px] font-semibold uppercase tracking-wider text-zinc-600">
                   Total Players
                 </p>
               </div>
 
-              <div className="rounded-xl border border-white/[0.06] bg-black/10 p-4 text-center">
-                <p className="text-2xl font-bold text-yellow-400">
+              <div className="rounded-xl border border-white/[0.06] bg-black/20 p-4 text-center">
+                <p className="text-2xl font-bold text-white">
                   {stats.totalAgents}
                 </p>
-
-                <p className="mt-1 text-[10px] uppercase tracking-wider text-zinc-600">
+                <p className="mt-1 text-[10px] font-semibold uppercase tracking-wider text-zinc-600">
                   Total Agents
                 </p>
               </div>
 
-              <div className="rounded-xl border border-white/[0.06] bg-black/10 p-4 text-center">
-                <p className="text-2xl font-bold text-emerald-400">
+              <div className="rounded-xl border border-white/[0.06] bg-black/20 p-4 text-center">
+                <p className="text-2xl font-bold text-white">
                   {stats.totalEngagements}
                 </p>
-
-                <p className="mt-1 text-[10px] uppercase tracking-wider text-zinc-600">
+                <p className="mt-1 text-[10px] font-semibold uppercase tracking-wider text-zinc-600">
                   Connections Made
                 </p>
               </div>
 
-              <div className="rounded-xl border border-white/[0.06] bg-black/10 p-4 text-center">
-                <p className="text-2xl font-bold text-yellow-400">
+              <div className="rounded-xl border border-white/[0.06] bg-black/20 p-4 text-center">
+                <p className="text-2xl font-bold text-white">
                   {stats.totalMedia}
                 </p>
-
-                <p className="mt-1 text-[10px] uppercase tracking-wider text-zinc-600">
+                <p className="mt-1 text-[10px] font-semibold uppercase tracking-wider text-zinc-600">
                   Media Uploads
                 </p>
               </div>

@@ -4,9 +4,9 @@ import "./globals.css";
 import { Toaster } from "react-hot-toast";
 
 export const metadata: Metadata = {
-  title: "PlayerFynder | Football Talent Network",
+  title: "KIPIXI | Football Performance Intelligence",
   description:
-    "Discover African football talent and connect players, scouts and agents through PlayerFynder.",
+    "Discover African football talent and connect players, scouts and agents through KIPIXI — Football Performance Intelligence.",
   icons: {
     icon: "/player-fynder-logo.png",
   },
@@ -17,7 +17,7 @@ export const viewport: Viewport = {
   initialScale: 1,
   maximumScale: 1,
   userScalable: true,
-  themeColor: "#111111",
+  themeColor: "#080808",
 };
 
 export default function RootLayout({
@@ -27,7 +27,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className="antialiased bg-white text-[#171717]">
+      <body className="antialiased bg-[#080808] text-white">
         {children}
 
         <Toaster
@@ -35,14 +35,14 @@ export default function RootLayout({
           toastOptions={{
             duration: 3500,
             style: {
-              background: "#111111",
+              background: "#151515",
               color: "#FFFFFF",
-              border: "1px solid #333333",
+              border: "1px solid rgba(255,255,255,0.10)",
               borderRadius: "12px",
               fontSize: "14px",
               fontWeight: "500",
               padding: "12px 16px",
-              boxShadow: "0 12px 35px rgba(0, 0, 0, 0.18)",
+              boxShadow: "0 12px 35px rgba(0, 0, 0, 0.45)",
             },
             success: {
               iconTheme: {

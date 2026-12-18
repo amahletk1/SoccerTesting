@@ -1,3 +1,4 @@
+
 'use client'
 
 import { useEffect, useState } from 'react'
@@ -8,7 +9,6 @@ import {
   Target,
   FileText,
   Star,
-  Clock,
   TrendingUp,
   Award,
   Users,
@@ -31,7 +31,6 @@ export default function ScoutDashboard() {
   const [playersCount, setPlayersCount] = useState(0)
   const [scoutId, setScoutId] = useState<string>('')
 
-  // Qualifications state
   const [qualifications, setQualifications] = useState('')
   const [certificateUrl, setCertificateUrl] = useState('')
   const [uploadingCert, setUploadingCert] = useState(false)
@@ -60,7 +59,6 @@ export default function ScoutDashboard() {
           return
         }
 
-        // Get scout profile
         const { data: scout, error: scoutError } = await supabase
           .from('scouts')
           .select('*')
@@ -77,7 +75,6 @@ export default function ScoutDashboard() {
         setQualifications(scout.qualifications || '')
         setCertificateUrl(scout.certificate_url || '')
 
-        // Get scout's reports
         const { data: reportsData } = await supabase
           .from('scouting_reports')
           .select(`
@@ -127,7 +124,6 @@ export default function ScoutDashboard() {
           })
         }
 
-        // Get total players count for scouting target
         const { count: playersTotal } = await supabase
           .from('players')
           .select('*', { count: 'exact', head: true })
@@ -144,7 +140,6 @@ export default function ScoutDashboard() {
     loadDashboard()
   }, [])
 
-  // Handle certificate upload
   const handleCertificateUpload = async (
     e: React.ChangeEvent<HTMLInputElement>
   ) => {
@@ -206,7 +201,6 @@ export default function ScoutDashboard() {
     setUploadingCert(false)
   }
 
-  // Save qualifications on blur
   const saveQualifications = async () => {
     const { error } = await supabase
       .from('scouts')
@@ -220,13 +214,12 @@ export default function ScoutDashboard() {
 
   if (loading) {
     return (
-      <div className="min-h-[70vh] flex items-center justify-center">
+      <div className="min-h-[70vh] flex items-center justify-center bg-[#080808]">
         <div className="text-center">
           <div className="relative mx-auto h-14 w-14">
-            <div className="absolute inset-0 rounded-full border-2 border-emerald-500/20" />
-            <div className="absolute inset-0 animate-spin rounded-full border-2 border-transparent border-t-emerald-400" />
+            <div className="absolute inset-0 rounded-full border-2 border-red-500/20" />
+            <div className="absolute inset-0 animate-spin rounded-full border-2 border-transparent border-t-red-500" />
           </div>
-
           <p className="mt-4 text-sm text-slate-500">
             Loading scout dashboard...
           </p>
@@ -236,60 +229,57 @@ export default function ScoutDashboard() {
   }
 
   return (
-    <div className="min-h-screen text-white">
-      {/* Ambient background */}
-      <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
-        <div className="absolute left-[-180px] top-[-180px] h-[520px] w-[520px] rounded-full bg-emerald-500/[0.055] blur-[150px]" />
-        <div className="absolute right-[-180px] top-[20%] h-[500px] w-[500px] rounded-full bg-amber-400/[0.025] blur-[150px]" />
-        <div className="absolute bottom-[-200px] left-[35%] h-[450px] w-[450px] rounded-full bg-emerald-500/[0.025] blur-[140px]" />
+    <div className="relative min-h-screen overflow-hidden bg-[#080808] text-white">
+      {/* Background atmosphere */}
+      <div className="pointer-events-none fixed inset-0 -z-0 overflow-hidden">
+        <div className="absolute left-[-180px] top-[-180px] h-[520px] w-[520px] rounded-full bg-red-600/[0.07] blur-[150px]" />
+        <div className="absolute right-[-180px] top-[20%] h-[500px] w-[500px] rounded-full bg-white/[0.025] blur-[150px]" />
+        <div className="absolute bottom-[-200px] left-[35%] h-[450px] w-[450px] rounded-full bg-red-600/[0.035] blur-[140px]" />
       </div>
 
-      <div className="mx-auto max-w-7xl px-3 py-5 sm:px-5 lg:px-6 lg:py-7">
-        {/* =========================================================
-            HERO / WELCOME
-        ========================================================= */}
-        <section className="relative mb-5 overflow-hidden rounded-3xl border border-white/[0.07] bg-[#0b100d] shadow-2xl">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_5%_0%,rgba(16,185,129,.16),transparent_34%),radial-gradient(circle_at_100%_100%,rgba(245,158,11,.07),transparent_30%)]" />
+      <div className="relative z-10 mx-auto max-w-7xl px-3 py-5 sm:px-5 lg:px-6 lg:py-7">
 
-          <div className="absolute right-[-80px] top-[-100px] h-72 w-72 rounded-full border border-emerald-500/[0.05]" />
-          <div className="absolute right-[-30px] top-[-50px] h-52 w-52 rounded-full border border-emerald-500/[0.05]" />
+        {/* HERO */}
+        <section className="relative mb-5 overflow-hidden rounded-3xl border border-white/[0.08] bg-[#111111] shadow-2xl">
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_5%_0%,rgba(220,38,38,.20),transparent_38%),radial-gradient(circle_at_100%_100%,rgba(255,255,255,.045),transparent_30%)]" />
+
+          <div className="absolute right-[-80px] top-[-100px] h-72 w-72 rounded-full border border-red-500/[0.08]" />
+          <div className="absolute right-[-30px] top-[-50px] h-52 w-52 rounded-full border border-red-500/[0.07]" />
 
           <div className="relative p-5 sm:p-7 lg:p-8">
             <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
               <div className="flex items-center gap-4 sm:gap-5">
-                <div className="relative flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-emerald-500/10 ring-1 ring-emerald-400/20 sm:h-20 sm:w-20">
-                  <div className="absolute inset-0 rounded-2xl bg-emerald-400/5 blur-xl" />
-                  <Target className="relative h-8 w-8 text-emerald-400 sm:h-10 sm:w-10" />
+                <div className="relative flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl border border-red-500/20 bg-red-600/10 sm:h-20 sm:w-20">
+                  <div className="absolute inset-0 rounded-2xl bg-red-500/10 blur-xl" />
+                  <Target className="relative h-8 w-8 text-red-500 sm:h-10 sm:w-10" />
                 </div>
 
                 <div>
-                  <div className="mb-2 flex items-center gap-2">
-                    <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-emerald-400">
+                  <div className="mb-2 flex flex-wrap items-center gap-2">
+                    <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-red-500">
                       Scout Command Centre
                     </span>
-                    <span className="h-1 w-1 rounded-full bg-emerald-400" />
-                    <span className="text-[10px] font-medium uppercase tracking-wider text-slate-600">
+                    <span className="h-1 w-1 rounded-full bg-red-500" />
+                    <span className="text-[10px] font-medium uppercase tracking-wider text-emerald-500">
                       Active
                     </span>
                   </div>
 
                   <h1 className="text-2xl font-black tracking-tight text-white sm:text-3xl">
-                    Welcome back,{' '}
-                    {profile?.name?.split(' ')[0] || 'Scout'}
+                    Welcome back, {profile?.name?.split(' ')[0] || 'Scout'}
                   </h1>
 
-                  <p className="mt-1.5 text-sm text-slate-500">
-                    Discover talent. Build reports. Identify the next
-                    generation.
+                  <p className="mt-1.5 text-sm text-slate-400">
+                    Discover talent. Build reports. Identify the next generation.
                   </p>
 
                   <div className="mt-4 flex flex-wrap gap-2">
-                    <span className="inline-flex items-center rounded-full border border-white/[0.07] bg-white/[0.03] px-3 py-1.5 text-[11px] font-medium text-slate-400">
+                    <span className="inline-flex items-center rounded-full border border-white/[0.08] bg-white/[0.04] px-3 py-1.5 text-[11px] font-medium text-slate-300">
                       {profile?.club_name || 'Independent Scout'}
                     </span>
 
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.07] bg-white/[0.03] px-3 py-1.5 text-[11px] font-medium text-slate-500">
-                      <Calendar className="h-3 w-3 text-emerald-400" />
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.08] bg-white/[0.04] px-3 py-1.5 text-[11px] font-medium text-slate-400">
+                      <Calendar className="h-3 w-3 text-red-500" />
                       Member since{' '}
                       {profile?.created_at
                         ? new Date(profile.created_at).getFullYear()
@@ -301,7 +291,7 @@ export default function ScoutDashboard() {
 
               <Link
                 href="/dashboard/scouting"
-                className="group inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-emerald-500 px-5 py-3 text-xs font-bold text-[#061009] transition hover:bg-emerald-400"
+                className="group inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-red-600 px-5 py-3 text-xs font-bold text-white shadow-lg shadow-red-950/30 transition hover:-translate-y-0.5 hover:bg-red-500"
               >
                 <Target className="h-4 w-4" />
                 Find Players
@@ -311,21 +301,19 @@ export default function ScoutDashboard() {
           </div>
         </section>
 
-        {/* =========================================================
-            QUALIFICATIONS
-        ========================================================= */}
-        <section className="mb-5 overflow-hidden rounded-3xl border border-white/[0.07] bg-[#0b100d] shadow-xl">
-          <div className="border-b border-white/[0.06] px-5 py-4 sm:px-6">
+        {/* SCOUT CREDENTIALS */}
+        <section className="mb-5 overflow-hidden rounded-3xl border border-white/[0.08] bg-[#111111] shadow-xl">
+          <div className="border-b border-white/[0.07] px-5 py-4 sm:px-6">
             <div className="flex items-center gap-3">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-500/10">
-                <Award className="h-4 w-4 text-emerald-400" />
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-red-500/15 bg-red-500/10">
+                <Award className="h-4 w-4 text-red-500" />
               </div>
 
               <div>
                 <h2 className="text-sm font-bold text-white">
                   Scout Credentials
                 </h2>
-                <p className="text-[11px] text-slate-600">
+                <p className="text-[11px] text-slate-500">
                   Keep your professional qualifications up to date
                 </p>
               </div>
@@ -334,7 +322,7 @@ export default function ScoutDashboard() {
 
           <div className="grid gap-5 p-5 sm:p-6 lg:grid-cols-[1fr_auto] lg:items-start">
             <div>
-              <label className="mb-2 block text-[10px] font-bold uppercase tracking-[0.15em] text-slate-600">
+              <label className="mb-2 block text-[10px] font-bold uppercase tracking-[0.15em] text-slate-400">
                 Qualifications
               </label>
 
@@ -343,22 +331,22 @@ export default function ScoutDashboard() {
                 onChange={(e) => setQualifications(e.target.value)}
                 onBlur={saveQualifications}
                 placeholder="Enter your qualifications (e.g., UEFA B License, Scouting Diploma)..."
-                className="w-full resize-none rounded-xl border border-white/[0.08] bg-[#080d0a] px-4 py-3 text-sm text-slate-300 outline-none transition placeholder:text-slate-700 focus:border-emerald-500/40 focus:ring-2 focus:ring-emerald-500/10"
+                className="w-full resize-none rounded-xl border border-white/[0.09] bg-[#080808] px-4 py-3 text-sm text-slate-200 outline-none transition placeholder:text-slate-600 focus:border-red-500/50 focus:ring-2 focus:ring-red-500/10"
                 rows={3}
               />
 
-              <div className="mt-2 flex items-center gap-2 text-[10px] text-slate-700">
-                <Shield className="h-3 w-3" />
+              <div className="mt-2 flex items-center gap-2 text-[10px] text-slate-500">
+                <Shield className="h-3 w-3 text-red-500" />
                 Qualifications are visible to clubs and agents
               </div>
             </div>
 
             <div className="lg:min-w-[330px]">
-              <label className="mb-2 block text-[10px] font-bold uppercase tracking-[0.15em] text-slate-600">
+              <label className="mb-2 block text-[10px] font-bold uppercase tracking-[0.15em] text-slate-400">
                 Certificate
               </label>
 
-              <div className="rounded-2xl border border-dashed border-white/[0.1] bg-[#080d0a] p-4">
+              <div className="rounded-2xl border border-dashed border-white/[0.12] bg-[#080808] p-4">
                 <input
                   type="file"
                   accept=".pdf,.jpg,.jpeg,.png"
@@ -371,14 +359,12 @@ export default function ScoutDashboard() {
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
                   <label
                     htmlFor="certificate-upload"
-                    className={`inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-white/[0.08] bg-white/[0.03] px-4 py-2.5 text-xs font-bold text-slate-400 transition hover:border-emerald-500/30 hover:bg-emerald-500/[0.05] hover:text-emerald-400 ${
+                    className={`inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-white/[0.09] bg-white/[0.04] px-4 py-2.5 text-xs font-bold text-slate-300 transition hover:border-red-500/40 hover:bg-red-500/10 hover:text-red-400 ${
                       uploadingCert ? 'pointer-events-none opacity-50' : ''
                     }`}
                   >
                     <UploadCloud className="h-4 w-4" />
-                    {uploadingCert
-                      ? 'Uploading...'
-                      : 'Upload Certificate'}
+                    {uploadingCert ? 'Uploading...' : 'Upload Certificate'}
                   </label>
 
                   {certificateUrl && (
@@ -386,7 +372,7 @@ export default function ScoutDashboard() {
                       href={certificateUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400 transition hover:text-emerald-300"
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-red-400 transition hover:text-red-300"
                     >
                       <FileText className="h-4 w-4" />
                       View Certificate
@@ -394,7 +380,7 @@ export default function ScoutDashboard() {
                   )}
                 </div>
 
-                <p className="mt-3 text-[10px] text-slate-700">
+                <p className="mt-3 text-[10px] text-slate-500">
                   PDF, JPG, or PNG · Maximum 10MB
                 </p>
               </div>
@@ -402,105 +388,78 @@ export default function ScoutDashboard() {
           </div>
         </section>
 
-        {/* =========================================================
-            STATS
-        ========================================================= */}
+        {/* STATISTICS */}
         <section className="mb-5 grid grid-cols-2 gap-3 lg:grid-cols-4">
-          {/* Players */}
-          <div className="group relative overflow-hidden rounded-2xl border border-white/[0.07] bg-[#0b100d] p-4 shadow-lg transition hover:border-emerald-500/20">
-            <div className="absolute right-[-20px] top-[-20px] h-24 w-24 rounded-full bg-emerald-500/[0.04] blur-2xl" />
-
+          <div className="group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#111111] p-4 shadow-lg transition hover:border-red-500/30">
+            <div className="absolute right-[-20px] top-[-20px] h-24 w-24 rounded-full bg-red-500/[0.07] blur-2xl" />
             <div className="relative">
               <div className="mb-4 flex items-center justify-between">
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-500/10">
-                  <Users className="h-4 w-4 text-emerald-400" />
+                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-red-500/10">
+                  <Users className="h-4 w-4 text-red-400" />
                 </div>
-
-                <TrendingUp className="h-3.5 w-3.5 text-emerald-500/40" />
+                <TrendingUp className="h-3.5 w-3.5 text-red-500/50" />
               </div>
-
-              <p className="text-[10px] font-bold uppercase tracking-wider text-slate-600">
+              <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
                 Players Scouted
               </p>
-
               <p className="mt-1 text-2xl font-black text-white">
                 {stats.playersScouted}
               </p>
             </div>
           </div>
 
-          {/* Reports */}
-          <div className="group relative overflow-hidden rounded-2xl border border-white/[0.07] bg-[#0b100d] p-4 shadow-lg transition hover:border-sky-500/20">
-            <div className="absolute right-[-20px] top-[-20px] h-24 w-24 rounded-full bg-sky-500/[0.04] blur-2xl" />
-
+          <div className="group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#111111] p-4 shadow-lg transition hover:border-red-500/30">
+            <div className="absolute right-[-20px] top-[-20px] h-24 w-24 rounded-full bg-red-500/[0.05] blur-2xl" />
             <div className="relative">
               <div className="mb-4 flex items-center justify-between">
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-sky-500/10">
-                  <FileText className="h-4 w-4 text-sky-400" />
+                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-red-500/10">
+                  <FileText className="h-4 w-4 text-red-400" />
                 </div>
-
-                <span className="text-[10px] font-bold text-sky-400">
+                <span className="text-[10px] font-bold text-red-400">
                   +{stats.thisMonthReports}
                 </span>
               </div>
-
-              <p className="text-[10px] font-bold uppercase tracking-wider text-slate-600">
+              <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
                 Reports Written
               </p>
-
               <p className="mt-1 text-2xl font-black text-white">
                 {stats.reportsWritten}
               </p>
-
-              <p className="mt-1 text-[10px] text-slate-700">
-                this month
-              </p>
+              <p className="mt-1 text-[10px] text-slate-500">this month</p>
             </div>
           </div>
 
-          {/* Average */}
-          <div className="group relative overflow-hidden rounded-2xl border border-white/[0.07] bg-[#0b100d] p-4 shadow-lg transition hover:border-amber-500/20">
-            <div className="absolute right-[-20px] top-[-20px] h-24 w-24 rounded-full bg-amber-500/[0.04] blur-2xl" />
-
+          <div className="group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#111111] p-4 shadow-lg transition hover:border-amber-500/30">
+            <div className="absolute right-[-20px] top-[-20px] h-24 w-24 rounded-full bg-amber-500/[0.05] blur-2xl" />
             <div className="relative">
               <div className="mb-4 flex items-center justify-between">
                 <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-500/10">
                   <BarChart3 className="h-4 w-4 text-amber-400" />
                 </div>
-
                 <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
               </div>
-
-              <p className="text-[10px] font-bold uppercase tracking-wider text-slate-600">
+              <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
                 Average Rating
               </p>
-
               <p className="mt-1 text-2xl font-black text-white">
                 {stats.averageRating}
-                <span className="ml-1 text-xs font-medium text-slate-600">
-                  /10
-                </span>
+                <span className="ml-1 text-xs font-medium text-slate-500">/10</span>
               </p>
             </div>
           </div>
 
-          {/* Available */}
-          <div className="group relative overflow-hidden rounded-2xl border border-white/[0.07] bg-[#0b100d] p-4 shadow-lg transition hover:border-purple-500/20">
-            <div className="absolute right-[-20px] top-[-20px] h-24 w-24 rounded-full bg-purple-500/[0.04] blur-2xl" />
-
+          <div className="group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#111111] p-4 shadow-lg transition hover:border-red-500/30">
+            <div className="absolute right-[-20px] top-[-20px] h-24 w-24 rounded-full bg-red-500/[0.05] blur-2xl" />
             <div className="relative">
               <div className="mb-4 flex items-center justify-between">
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-purple-500/10">
-                  <Users className="h-4 w-4 text-purple-400" />
+                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-red-500/10">
+                  <Users className="h-4 w-4 text-red-400" />
                 </div>
-
-                <Activity className="h-3.5 w-3.5 text-purple-500/40" />
+                <Activity className="h-3.5 w-3.5 text-red-500/50" />
               </div>
-
-              <p className="text-[10px] font-bold uppercase tracking-wider text-slate-600">
+              <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
                 Available Players
               </p>
-
               <p className="mt-1 text-2xl font-black text-white">
                 {playersCount}
               </p>
@@ -508,24 +467,21 @@ export default function ScoutDashboard() {
           </div>
         </section>
 
-        {/* =========================================================
-            TOP DISCOVERY
-        ========================================================= */}
+        {/* TOP DISCOVERY */}
         {stats.topPlayer && stats.topRating > 0 && (
-          <section className="relative mb-5 overflow-hidden rounded-3xl border border-amber-400/10 bg-[#0b100d] shadow-xl">
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_100%_50%,rgba(245,158,11,.08),transparent_40%)]" />
+          <section className="relative mb-5 overflow-hidden rounded-3xl border border-amber-400/15 bg-[#111111] shadow-xl">
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_100%_50%,rgba(245,158,11,.09),transparent_40%)]" />
 
             <div className="relative p-5 sm:p-6">
               <div className="mb-5 flex items-center gap-2">
                 <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-400/10">
                   <Trophy className="h-4 w-4 text-amber-400" />
                 </div>
-
                 <div>
                   <p className="text-[10px] font-bold uppercase tracking-[0.15em] text-amber-400">
                     Top Discovery
                   </p>
-                  <p className="text-xs text-slate-600">
+                  <p className="text-xs text-slate-500">
                     Your highest-rated player
                   </p>
                 </div>
@@ -536,8 +492,7 @@ export default function ScoutDashboard() {
                   <h2 className="text-2xl font-black tracking-tight text-white">
                     {stats.topPlayer}
                   </h2>
-
-                  <p className="mt-1 text-sm text-slate-500">
+                  <p className="mt-1 text-sm text-slate-400">
                     Highest overall rating across your reports
                   </p>
                 </div>
@@ -548,9 +503,8 @@ export default function ScoutDashboard() {
                       {stats.topRating}
                     </span>
                   </div>
-
                   <div>
-                    <p className="text-[10px] font-bold uppercase tracking-wider text-slate-600">
+                    <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
                       Overall
                     </p>
                     <p className="text-sm font-bold text-slate-400">
@@ -563,21 +517,18 @@ export default function ScoutDashboard() {
           </section>
         )}
 
-        {/* =========================================================
-            RECENT REPORTS
-        ========================================================= */}
-        <section className="mb-5 overflow-hidden rounded-3xl border border-white/[0.07] bg-[#0b100d] shadow-xl">
-          <div className="flex flex-col gap-3 border-b border-white/[0.06] px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+        {/* RECENT REPORTS */}
+        <section className="mb-5 overflow-hidden rounded-3xl border border-white/[0.08] bg-[#111111] shadow-xl">
+          <div className="flex flex-col gap-3 border-b border-white/[0.07] px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
             <div className="flex items-center gap-3">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-500/10">
-                <FileText className="h-4 w-4 text-emerald-400" />
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-red-500/10">
+                <FileText className="h-4 w-4 text-red-400" />
               </div>
-
               <div>
                 <h2 className="text-sm font-bold text-white">
                   My Recent Reports
                 </h2>
-                <p className="text-[11px] text-slate-600">
+                <p className="text-[11px] text-slate-500">
                   Latest player evaluations
                 </p>
               </div>
@@ -585,7 +536,7 @@ export default function ScoutDashboard() {
 
             <Link
               href="/dashboard/scouting/reports"
-              className="group inline-flex items-center gap-1 text-xs font-semibold text-emerald-400 transition hover:text-emerald-300"
+              className="group inline-flex items-center gap-1 text-xs font-semibold text-red-400 transition hover:text-red-300"
             >
               View all ({stats.reportsWritten})
               <ChevronRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
@@ -594,38 +545,34 @@ export default function ScoutDashboard() {
 
           {myReports.length === 0 ? (
             <div className="px-5 py-12 text-center sm:px-6">
-              <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl border border-white/[0.06] bg-white/[0.02]">
-                <FileText className="h-7 w-7 text-slate-700" />
+              <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl border border-white/[0.07] bg-white/[0.025]">
+                <FileText className="h-7 w-7 text-slate-600" />
               </div>
-
               <p className="mt-4 text-sm font-semibold text-slate-400">
                 No reports written yet
               </p>
-
               <Link
                 href="/dashboard/scouting"
-                className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-emerald-400 hover:text-emerald-300"
+                className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-red-400 hover:text-red-300"
               >
                 Start scouting
                 <ChevronRight className="h-3.5 w-3.5" />
               </Link>
             </div>
           ) : (
-            <div className="divide-y divide-white/[0.05]">
+            <div className="divide-y divide-white/[0.06]">
               {myReports.slice(0, 5).map((report) => {
                 const rating = Number(report.overall_rating || 0)
 
                 return (
                   <div
                     key={report.id}
-                    className="group flex flex-col gap-4 px-5 py-4 transition hover:bg-white/[0.015] sm:flex-row sm:items-center sm:justify-between sm:px-6"
+                    className="group flex flex-col gap-4 px-5 py-4 transition hover:bg-white/[0.025] sm:flex-row sm:items-center sm:justify-between sm:px-6"
                   >
                     <div className="flex min-w-0 items-center gap-3">
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-500/[0.07] ring-1 ring-emerald-500/10">
-                        <span className="text-xs font-black text-emerald-400">
-                          {report.player?.name
-                            ?.charAt(0)
-                            ?.toUpperCase() || 'P'}
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-red-500/15 bg-red-500/[0.08]">
+                        <span className="text-xs font-black text-red-400">
+                          {report.player?.name?.charAt(0)?.toUpperCase() || 'P'}
                         </span>
                       </div>
 
@@ -633,23 +580,12 @@ export default function ScoutDashboard() {
                         <p className="truncate text-sm font-bold text-white">
                           {report.player?.name || 'Unknown Player'}
                         </p>
-
-                        <div className="mt-1 flex flex-wrap items-center gap-2 text-[10px] text-slate-600">
-                          <span>
-                            {report.player?.position || 'Position N/A'}
-                          </span>
-
+                        <div className="mt-1 flex flex-wrap items-center gap-2 text-[10px] text-slate-500">
+                          <span>{report.player?.position || 'Position N/A'}</span>
                           <span>•</span>
-
-                          <span>
-                            Age {report.player?.age || '?'}
-                          </span>
-
+                          <span>Age {report.player?.age || '?'}</span>
                           <span>•</span>
-
-                          <span>
-                            {report.player?.nationality || 'N/A'}
-                          </span>
+                          <span>{report.player?.nationality || 'N/A'}</span>
                         </div>
                       </div>
                     </div>
@@ -665,7 +601,6 @@ export default function ScoutDashboard() {
                                 : 'fill-slate-600 text-slate-600'
                           }`}
                         />
-
                         <span className="text-sm font-black text-white">
                           {report.overall_rating || '?'}/10
                         </span>
@@ -673,7 +608,7 @@ export default function ScoutDashboard() {
 
                       <Link
                         href={`/dashboard/players/${report.player_id}`}
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.07] bg-white/[0.02] px-3 py-2 text-[10px] font-bold text-slate-400 transition hover:border-emerald-500/20 hover:bg-emerald-500/[0.06] hover:text-emerald-400"
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.09] bg-white/[0.03] px-3 py-2 text-[10px] font-bold text-slate-300 transition hover:border-red-500/30 hover:bg-red-500/10 hover:text-red-400"
                       >
                         <Eye className="h-3.5 w-3.5" />
                         View
@@ -686,129 +621,105 @@ export default function ScoutDashboard() {
           )}
         </section>
 
-        {/* =========================================================
-            QUICK ACTIONS
-        ========================================================= */}
+        {/* QUICK ACTIONS */}
         <section className="mb-5 grid gap-4 md:grid-cols-2">
           <Link
             href="/dashboard/scouting"
-            className="group relative overflow-hidden rounded-3xl border border-emerald-500/10 bg-[#0b100d] p-5 shadow-xl transition hover:-translate-y-0.5 hover:border-emerald-500/25 sm:p-6"
+            className="group relative overflow-hidden rounded-3xl border border-red-500/15 bg-[#111111] p-5 shadow-xl transition hover:-translate-y-0.5 hover:border-red-500/35 sm:p-6"
           >
-            <div className="absolute right-[-50px] top-[-50px] h-40 w-40 rounded-full bg-emerald-500/[0.07] blur-3xl" />
+            <div className="absolute right-[-50px] top-[-50px] h-40 w-40 rounded-full bg-red-500/[0.09] blur-3xl" />
 
             <div className="relative flex items-center justify-between">
               <div>
-                <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/10">
-                  <Target className="h-5 w-5 text-emerald-400" />
+                <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-red-500/10">
+                  <Target className="h-5 w-5 text-red-400" />
                 </div>
-
-                <h3 className="text-lg font-black text-white">
-                  Find Players
-                </h3>
-
-                <p className="mt-1 text-xs text-slate-600">
+                <h3 className="text-lg font-black text-white">Find Players</h3>
+                <p className="mt-1 text-xs text-slate-500">
                   Discover new football talent
                 </p>
               </div>
 
-              <div className="flex h-10 w-10 items-center justify-center rounded-full border border-white/[0.07] bg-white/[0.02] transition group-hover:border-emerald-500/30 group-hover:bg-emerald-500/10">
-                <ChevronRight className="h-4 w-4 text-slate-500 transition group-hover:translate-x-0.5 group-hover:text-emerald-400" />
+              <div className="flex h-10 w-10 items-center justify-center rounded-full border border-white/[0.08] bg-white/[0.03] transition group-hover:border-red-500/40 group-hover:bg-red-500/10">
+                <ChevronRight className="h-4 w-4 text-slate-400 transition group-hover:translate-x-0.5 group-hover:text-red-400" />
               </div>
             </div>
           </Link>
 
           <Link
             href="/dashboard/scouting/reports"
-            className="group relative overflow-hidden rounded-3xl border border-amber-500/10 bg-[#0b100d] p-5 shadow-xl transition hover:-translate-y-0.5 hover:border-amber-500/25 sm:p-6"
+            className="group relative overflow-hidden rounded-3xl border border-white/[0.09] bg-[#111111] p-5 shadow-xl transition hover:-translate-y-0.5 hover:border-red-500/30 sm:p-6"
           >
-            <div className="absolute right-[-50px] top-[-50px] h-40 w-40 rounded-full bg-amber-500/[0.05] blur-3xl" />
+            <div className="absolute right-[-50px] top-[-50px] h-40 w-40 rounded-full bg-red-500/[0.06] blur-3xl" />
 
             <div className="relative flex items-center justify-between">
               <div>
-                <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-amber-500/10">
-                  <FileText className="h-5 w-5 text-amber-400" />
+                <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-red-500/10">
+                  <FileText className="h-5 w-5 text-red-400" />
                 </div>
-
-                <h3 className="text-lg font-black text-white">
-                  My Reports
-                </h3>
-
-                <p className="mt-1 text-xs text-slate-600">
+                <h3 className="text-lg font-black text-white">My Reports</h3>
+                <p className="mt-1 text-xs text-slate-500">
                   Manage your player evaluations
                 </p>
               </div>
 
-              <div className="flex h-10 w-10 items-center justify-center rounded-full border border-white/[0.07] bg-white/[0.02] transition group-hover:border-amber-500/30 group-hover:bg-amber-500/10">
-                <ChevronRight className="h-4 w-4 text-slate-500 transition group-hover:translate-x-0.5 group-hover:text-amber-400" />
+              <div className="flex h-10 w-10 items-center justify-center rounded-full border border-white/[0.08] bg-white/[0.03] transition group-hover:border-red-500/40 group-hover:bg-red-500/10">
+                <ChevronRight className="h-4 w-4 text-slate-400 transition group-hover:translate-x-0.5 group-hover:text-red-400" />
               </div>
             </div>
           </Link>
         </section>
 
-        {/* =========================================================
-            SCOUT TIPS
-        ========================================================= */}
-        <section className="overflow-hidden rounded-3xl border border-white/[0.07] bg-[#0b100d] shadow-xl">
-          <div className="border-b border-white/[0.06] px-5 py-4 sm:px-6">
+        {/* SCOUT TIPS */}
+        <section className="overflow-hidden rounded-3xl border border-white/[0.08] bg-[#111111] shadow-xl">
+          <div className="border-b border-white/[0.07] px-5 py-4 sm:px-6">
             <div className="flex items-center gap-3">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-500/10">
-                <Zap className="h-4 w-4 text-emerald-400" />
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-red-500/10">
+                <Zap className="h-4 w-4 text-red-400" />
               </div>
-
               <div>
                 <h3 className="text-sm font-bold text-white">
                   Scout Success Tips
                 </h3>
-                <p className="text-[11px] text-slate-600">
+                <p className="text-[11px] text-slate-500">
                   Build stronger, more consistent evaluations
                 </p>
               </div>
             </div>
           </div>
 
-          <div className="grid gap-px bg-white/[0.04] md:grid-cols-3">
-            <div className="bg-[#0b100d] p-5">
-              <div className="mb-3 flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-500/10">
-                <CheckCircle className="h-4 w-4 text-emerald-400" />
+          <div className="grid gap-px bg-white/[0.06] md:grid-cols-3">
+            <div className="bg-[#111111] p-5">
+              <div className="mb-3 flex h-8 w-8 items-center justify-center rounded-lg bg-red-500/10">
+                <CheckCircle className="h-4 w-4 text-red-400" />
               </div>
-
-              <p className="text-xs font-bold text-white">
-                Watch 3+ matches
-              </p>
-
-              <p className="mt-1.5 text-[11px] leading-5 text-slate-600">
-                Build a reliable view of a player's consistency before
-                rating them.
+              <p className="text-xs font-bold text-white">Watch 3+ matches</p>
+              <p className="mt-1.5 text-[11px] leading-5 text-slate-400">
+                Build a reliable view of a player's consistency before rating them.
               </p>
             </div>
 
-            <div className="bg-[#0b100d] p-5">
-              <div className="mb-3 flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-500/10">
-                <BarChart3 className="h-4 w-4 text-emerald-400" />
+            <div className="bg-[#111111] p-5">
+              <div className="mb-3 flex h-8 w-8 items-center justify-center rounded-lg bg-red-500/10">
+                <BarChart3 className="h-4 w-4 text-red-400" />
               </div>
-
               <p className="text-xs font-bold text-white">
                 Use professional benchmarks
               </p>
-
-              <p className="mt-1.5 text-[11px] leading-5 text-slate-600">
-                Compare performances against realistic standards for
-                the player's level.
+              <p className="mt-1.5 text-[11px] leading-5 text-slate-400">
+                Compare performances against realistic standards for the player's level.
               </p>
             </div>
 
-            <div className="bg-[#0b100d] p-5">
-              <div className="mb-3 flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-500/10">
-                <FileText className="h-4 w-4 text-emerald-400" />
+            <div className="bg-[#111111] p-5">
+              <div className="mb-3 flex h-8 w-8 items-center justify-center rounded-lg bg-red-500/10">
+                <FileText className="h-4 w-4 text-red-400" />
               </div>
-
               <p className="text-xs font-bold text-white">
                 Document both sides
               </p>
-
-              <p className="mt-1.5 text-[11px] leading-5 text-slate-600">
-                Record clear strengths and weaknesses for balanced
-                scouting decisions.
+              <p className="mt-1.5 text-[11px] leading-5 text-slate-400">
+                Record clear strengths and weaknesses for balanced scouting decisions.
               </p>
             </div>
           </div>

@@ -1,3 +1,4 @@
+
 'use client'
 
 import { useEffect, useState } from 'react'
@@ -120,32 +121,28 @@ export default function MessagesPage() {
       case 'approved':
         return {
           text: 'Active',
-          color:
-            'bg-emerald-500/10 text-emerald-300 border-emerald-500/20',
+          color: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20',
           icon: CheckCircle
         }
 
       case 'pending':
         return {
           text: 'Pending Admin Approval',
-          color:
-            'bg-yellow-500/10 text-yellow-300 border-yellow-500/20',
+          color: 'bg-amber-500/10 text-amber-400 border-amber-500/20',
           icon: Clock
         }
 
       case 'rejected':
         return {
           text: 'Rejected',
-          color:
-            'bg-red-500/10 text-red-300 border-red-500/20',
+          color: 'bg-red-500/10 text-red-400 border-red-500/20',
           icon: XCircle
         }
 
       default:
         return {
           text: 'Unknown',
-          color:
-            'bg-white/[0.04] text-slate-400 border-white/10',
+          color: 'bg-white/[0.04] text-slate-400 border-white/10',
           icon: AlertCircle
         }
     }
@@ -169,16 +166,16 @@ export default function MessagesPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#070b09] text-white flex items-center justify-center relative overflow-hidden">
+      <div className="min-h-screen bg-[#080808] text-white flex items-center justify-center relative overflow-hidden">
         <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute -top-48 left-1/2 -translate-x-1/2 w-[650px] h-[650px] rounded-full bg-emerald-500/[0.08] blur-3xl" />
-          <div className="absolute bottom-0 right-0 w-[400px] h-[400px] rounded-full bg-yellow-500/[0.04] blur-3xl" />
+          <div className="absolute -top-48 left-1/2 -translate-x-1/2 w-[650px] h-[650px] rounded-full bg-red-600/[0.08] blur-3xl" />
+          <div className="absolute bottom-0 right-0 w-[400px] h-[400px] rounded-full bg-red-900/[0.06] blur-3xl" />
         </div>
 
         <div className="relative flex flex-col items-center gap-4">
           <div className="relative">
-            <div className="w-14 h-14 rounded-full border-2 border-emerald-500/20 border-t-emerald-400 animate-spin" />
-            <MessageSquare className="absolute inset-0 m-auto w-5 h-5 text-emerald-400" />
+            <div className="w-14 h-14 rounded-full border-2 border-red-500/20 border-t-red-500 animate-spin" />
+            <MessageSquare className="absolute inset-0 m-auto w-5 h-5 text-red-500" />
           </div>
 
           <p className="text-sm text-slate-400">
@@ -190,14 +187,12 @@ export default function MessagesPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#070b09] text-white relative overflow-hidden">
+    <div className="min-h-screen bg-[#080808] text-white relative overflow-hidden">
 
-      {/* =========================================================
-          AMBIENT BACKGROUND
-      ========================================================== */}
+      {/* AMBIENT BACKGROUND */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden">
-        <div className="absolute -top-72 left-1/4 w-[700px] h-[700px] rounded-full bg-emerald-500/[0.055] blur-3xl" />
-        <div className="absolute top-1/3 -right-72 w-[600px] h-[600px] rounded-full bg-yellow-500/[0.025] blur-3xl" />
+        <div className="absolute -top-72 left-1/4 w-[700px] h-[700px] rounded-full bg-red-600/[0.055] blur-3xl" />
+        <div className="absolute top-1/3 -right-72 w-[600px] h-[600px] rounded-full bg-red-900/[0.035] blur-3xl" />
 
         <div
           className="absolute inset-0 opacity-[0.025]"
@@ -211,24 +206,22 @@ export default function MessagesPage() {
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
 
-        {/* =========================================================
-            PAGE HEADER
-        ========================================================== */}
-        <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-[#0b120f]/95 p-6 sm:p-8 mb-6">
+        {/* PAGE HEADER */}
+        <div className="relative overflow-hidden rounded-3xl border border-white/[0.08] bg-[#111111] p-6 sm:p-8 mb-6 shadow-2xl shadow-black/20">
 
-          <div className="absolute -top-40 -right-32 w-96 h-96 rounded-full bg-emerald-500/10 blur-3xl" />
-          <div className="absolute -bottom-40 left-1/3 w-80 h-80 rounded-full bg-yellow-500/5 blur-3xl" />
+          <div className="absolute -top-40 -right-32 w-96 h-96 rounded-full bg-red-600/[0.09] blur-3xl" />
+          <div className="absolute -bottom-40 left-1/3 w-80 h-80 rounded-full bg-red-900/[0.07] blur-3xl" />
 
           <div className="relative flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
 
             <div>
               <div className="flex items-center gap-2 mb-3">
-                <div className="w-9 h-9 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center">
-                  <MessageSquare className="w-4 h-4 text-emerald-400" />
+                <div className="w-9 h-9 rounded-xl bg-red-600/10 border border-red-500/20 flex items-center justify-center">
+                  <MessageSquare className="w-4 h-4 text-red-500" />
                 </div>
 
-                <span className="text-xs uppercase tracking-[0.18em] font-bold text-emerald-400/80">
-                  PlayerFynder Communication
+                <span className="text-xs uppercase tracking-[0.18em] font-bold text-red-500">
+                  KIPIXI Communication
                 </span>
               </div>
 
@@ -237,7 +230,7 @@ export default function MessagesPage() {
                   Messages
                 </h1>
 
-                <Sparkles className="hidden sm:block w-5 h-5 text-yellow-400/70" />
+                <Sparkles className="hidden sm:block w-5 h-5 text-red-500/70" />
               </div>
 
               <p className="text-slate-400 mt-2 text-sm sm:text-base">
@@ -246,8 +239,8 @@ export default function MessagesPage() {
 
               <div className="flex flex-wrap gap-3 mt-5">
 
-                <div className="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-white/[0.035] border border-white/10">
-                  <MessageSquare className="w-4 h-4 text-emerald-400" />
+                <div className="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-white/[0.035] border border-white/[0.08]">
+                  <MessageSquare className="w-4 h-4 text-red-500" />
 
                   <span className="text-sm font-semibold text-white">
                     {conversations.length}
@@ -260,8 +253,8 @@ export default function MessagesPage() {
                   </span>
                 </div>
 
-                <div className="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-white/[0.035] border border-white/10">
-                  <ShieldCheck className="w-4 h-4 text-yellow-400" />
+                <div className="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-white/[0.035] border border-white/[0.08]">
+                  <ShieldCheck className="w-4 h-4 text-emerald-400" />
 
                   <span className="text-xs text-slate-400">
                     Secure communication
@@ -270,24 +263,20 @@ export default function MessagesPage() {
               </div>
             </div>
 
-            <div className="hidden lg:flex w-20 h-20 rounded-2xl bg-emerald-500/[0.06] border border-emerald-500/10 items-center justify-center">
-              <MessageSquare className="w-9 h-9 text-emerald-400/60" />
+            <div className="hidden lg:flex w-20 h-20 rounded-2xl bg-red-600/[0.07] border border-red-500/15 items-center justify-center">
+              <MessageSquare className="w-9 h-9 text-red-500/70" />
             </div>
           </div>
         </div>
 
-        {/* =========================================================
-            MAIN MESSAGING AREA
-        ========================================================== */}
+        {/* MAIN MESSAGING AREA */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 lg:gap-6">
 
-          {/* =======================================================
-              CONVERSATIONS SIDEBAR
-          ======================================================== */}
-          <div className="lg:col-span-1 rounded-2xl border border-white/10 bg-[#0b120f]/95 overflow-hidden">
+          {/* CONVERSATIONS SIDEBAR */}
+          <div className="lg:col-span-1 rounded-2xl border border-white/[0.08] bg-[#111111] overflow-hidden shadow-xl shadow-black/10">
 
             {/* Sidebar header */}
-            <div className="p-4 sm:p-5 border-b border-white/10">
+            <div className="p-4 sm:p-5 border-b border-white/[0.08]">
 
               <div className="flex items-center justify-between gap-3 mb-4">
                 <div>
@@ -303,8 +292,8 @@ export default function MessagesPage() {
                   </p>
                 </div>
 
-                <div className="w-9 h-9 rounded-xl bg-emerald-500/10 border border-emerald-500/15 flex items-center justify-center">
-                  <Users className="w-4 h-4 text-emerald-400" />
+                <div className="w-9 h-9 rounded-xl bg-red-600/10 border border-red-500/20 flex items-center justify-center">
+                  <Users className="w-4 h-4 text-red-500" />
                 </div>
               </div>
 
@@ -317,7 +306,7 @@ export default function MessagesPage() {
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
                   placeholder="Search conversations..."
-                  className="w-full h-10 pl-9 pr-3 rounded-xl bg-[#08100d] border border-white/10 text-xs text-white placeholder:text-slate-600 outline-none focus:border-emerald-500/30 focus:ring-4 focus:ring-emerald-500/5"
+                  className="w-full h-10 pl-9 pr-3 rounded-xl bg-[#080808] border border-white/[0.09] text-xs text-white placeholder:text-slate-600 outline-none focus:border-red-500/50 focus:ring-4 focus:ring-red-500/[0.06]"
                 />
               </div>
             </div>
@@ -328,7 +317,7 @@ export default function MessagesPage() {
               {filteredConversations.length === 0 ? (
                 <div className="p-8 sm:p-10 text-center">
 
-                  <div className="w-16 h-16 mx-auto rounded-2xl bg-white/[0.035] border border-white/10 flex items-center justify-center mb-4">
+                  <div className="w-16 h-16 mx-auto rounded-2xl bg-white/[0.035] border border-white/[0.08] flex items-center justify-center mb-4">
                     <MessageSquare className="w-7 h-7 text-slate-600" />
                   </div>
 
@@ -369,13 +358,13 @@ export default function MessagesPage() {
                       }
                       className={`relative w-full p-4 text-left border-b border-white/[0.06] transition-all group ${
                         isSelected
-                          ? 'bg-emerald-500/[0.08]'
+                          ? 'bg-red-500/[0.09]'
                           : 'hover:bg-white/[0.025]'
                       }`}
                     >
                       {/* Selected indicator */}
                       {isSelected && (
-                        <div className="absolute left-0 top-0 bottom-0 w-0.5 bg-emerald-400" />
+                        <div className="absolute left-0 top-0 bottom-0 w-[3px] bg-red-500" />
                       )}
 
                       <div className="flex items-start gap-3">
@@ -390,17 +379,17 @@ export default function MessagesPage() {
                               className="w-11 h-11 rounded-xl object-cover border border-white/10"
                             />
                           ) : (
-                            <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-emerald-950 to-[#111a15] border border-white/10 flex items-center justify-center">
+                            <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-red-950 to-[#181010] border border-white/10 flex items-center justify-center">
                               {userType === 'agent' ? (
-                                <Users className="w-5 h-5 text-emerald-400/70" />
+                                <Users className="w-5 h-5 text-red-400/80" />
                               ) : (
-                                <UserCircle className="w-5 h-5 text-emerald-400/70" />
+                                <UserCircle className="w-5 h-5 text-red-400/80" />
                               )}
                             </div>
                           )}
 
                           {conv.engagement?.status === 'approved' && (
-                            <span className="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-emerald-500 border-2 border-[#0b120f]" />
+                            <span className="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-emerald-500 border-2 border-[#111111]" />
                           )}
                         </div>
 
@@ -460,7 +449,7 @@ export default function MessagesPage() {
                         <ChevronRight
                           className={`w-3.5 h-3.5 shrink-0 mt-5 transition-all ${
                             isSelected
-                              ? 'text-emerald-400'
+                              ? 'text-red-400'
                               : 'text-slate-700 group-hover:text-slate-500'
                           }`}
                         />
@@ -472,13 +461,11 @@ export default function MessagesPage() {
             </div>
           </div>
 
-          {/* =======================================================
-              CHAT WINDOW
-          ======================================================== */}
+          {/* CHAT WINDOW */}
           <div className="lg:col-span-2 min-h-[550px]">
 
             {selectedConversation ? (
-              <div className="h-full rounded-2xl border border-white/10 overflow-hidden bg-[#0b120f]/95">
+              <div className="h-full rounded-2xl border border-white/[0.08] overflow-hidden bg-[#111111] shadow-xl shadow-black/10">
 
                 <Chat
                   conversationId={selectedConversation.id}
@@ -501,17 +488,17 @@ export default function MessagesPage() {
                 />
               </div>
             ) : (
-              <div className="relative h-full min-h-[550px] rounded-2xl border border-white/10 bg-[#0b120f]/95 overflow-hidden flex items-center justify-center">
+              <div className="relative h-full min-h-[550px] rounded-2xl border border-white/[0.08] bg-[#111111] overflow-hidden flex items-center justify-center shadow-xl shadow-black/10">
 
-                <div className="absolute -top-40 left-1/2 -translate-x-1/2 w-96 h-96 rounded-full bg-emerald-500/5 blur-3xl" />
+                <div className="absolute -top-40 left-1/2 -translate-x-1/2 w-96 h-96 rounded-full bg-red-600/[0.06] blur-3xl" />
 
                 <div className="relative text-center px-6">
 
                   <div className="relative w-24 h-24 mx-auto mb-6">
-                    <div className="absolute inset-0 rounded-3xl bg-emerald-500/5 border border-emerald-500/10 rotate-6" />
+                    <div className="absolute inset-0 rounded-3xl bg-red-600/[0.06] border border-red-500/15 rotate-6" />
 
-                    <div className="relative w-24 h-24 rounded-3xl bg-[#0d1712] border border-white/10 flex items-center justify-center">
-                      <MessageSquare className="w-10 h-10 text-emerald-400/60" />
+                    <div className="relative w-24 h-24 rounded-3xl bg-[#181010] border border-white/[0.08] flex items-center justify-center">
+                      <MessageSquare className="w-10 h-10 text-red-500/70" />
                     </div>
                   </div>
 
@@ -526,7 +513,7 @@ export default function MessagesPage() {
 
                   <div className="flex items-center justify-center gap-2 mt-5 text-[10px] uppercase tracking-[0.16em] font-semibold text-slate-600">
                     <ShieldCheck className="w-3.5 h-3.5 text-emerald-500/60" />
-                    PlayerFynder messaging
+                    KIPIXI messaging
                   </div>
                 </div>
               </div>

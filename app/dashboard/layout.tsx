@@ -1,3 +1,4 @@
+
 'use client'
 
 import { useEffect, useState } from 'react'
@@ -312,22 +313,22 @@ export default function DashboardLayout({
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#080F0F] flex items-center justify-center relative overflow-hidden">
+      <div className="min-h-screen bg-[#080808] flex items-center justify-center relative overflow-hidden">
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <div className="absolute -top-40 -left-40 w-96 h-96 bg-[#00E676]/10 rounded-full blur-3xl" />
-          <div className="absolute -bottom-40 -right-40 w-96 h-96 bg-[#F6B93B]/10 rounded-full blur-3xl" />
+          <div className="absolute -top-40 -left-40 w-96 h-96 bg-red-600/10 rounded-full blur-3xl" />
+          <div className="absolute -bottom-40 -right-40 w-96 h-96 bg-red-900/10 rounded-full blur-3xl" />
         </div>
 
         <div className="relative flex flex-col items-center">
-          <div className="w-16 h-16 rounded-2xl bg-[#101C1B] border border-white/[0.08] flex items-center justify-center shadow-2xl shadow-black/30">
+          <div className="w-20 h-20 rounded-2xl bg-[#151515] border border-white/[0.08] flex items-center justify-center shadow-2xl shadow-black/40">
             <img
               src="/player-fynder-logo.png"
-              alt="PlayerFynder"
-              className="w-11 h-11 object-contain"
+              alt="KIPIXI"
+              className="w-14 h-14 object-contain"
             />
           </div>
 
-          <div className="mt-6 w-7 h-7 rounded-full border-2 border-white/10 border-t-[#00E676] animate-spin" />
+          <div className="mt-6 w-7 h-7 rounded-full border-2 border-white/10 border-t-red-600 animate-spin" />
 
           <p className="mt-4 text-sm text-white/45">
             Loading your dashboard...
@@ -345,67 +346,78 @@ export default function DashboardLayout({
     'group flex items-center mx-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-200'
 
   const roleColor =
-    userRole === 'player'
-      ? 'text-[#00E676]'
-      : userRole === 'agent'
-        ? 'text-[#F6B93B]'
-        : userRole === 'scout'
-          ? 'text-[#00E676]'
-          : 'text-[#F6B93B]'
+    userRole === 'admin'
+      ? 'text-red-400'
+      : 'text-red-400'
+
+  const roleDot =
+    userRole === 'admin' ? 'bg-red-500' : 'bg-red-500'
+
+  const navIcon =
+    'w-[18px] h-[18px] mr-3 text-white/35 group-hover:text-red-400 transition-colors duration-200'
+
+  const navHover =
+    'text-white/65 hover:text-white hover:bg-red-500/[0.07]'
+
+  const sectionLabel =
+    'text-[10px] uppercase tracking-[0.18em] text-white/30 font-bold'
 
   return (
-    <div className="min-h-screen bg-[#080F0F] text-white">
+    <div className="min-h-screen bg-[#080808] text-white">
       {/* Ambient background */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden">
-        <div className="absolute top-0 left-64 w-[500px] h-[500px] bg-[#00E676]/[0.025] rounded-full blur-3xl" />
-        <div className="absolute bottom-0 right-0 w-[450px] h-[450px] bg-[#F6B93B]/[0.025] rounded-full blur-3xl" />
+        <div className="absolute top-0 left-64 w-[500px] h-[500px] bg-red-600/[0.035] rounded-full blur-3xl" />
+        <div className="absolute bottom-0 right-0 w-[450px] h-[450px] bg-red-900/[0.035] rounded-full blur-3xl" />
       </div>
 
       {/* Sidebar */}
-      <aside className="fixed left-0 top-0 h-screen w-64 bg-[#0D1717] border-r border-white/[0.07] z-40 flex flex-col">
+      <aside className="fixed left-0 top-0 h-screen w-64 bg-[#101010] border-r border-white/[0.07] z-40 flex flex-col shadow-2xl shadow-black/20">
+
         {/* Logo */}
         <div className="px-5 pt-6 pb-5 border-b border-white/[0.07]">
           <Link
             href="/dashboard"
             className="flex items-center gap-3 group"
           >
-            <div className="w-11 h-11 rounded-xl bg-[#101C1B] border border-white/[0.08] flex items-center justify-center group-hover:border-[#00E676]/30 transition">
+            <div className="w-12 h-12 rounded-xl bg-[#1A1A1A] border border-white/[0.08] flex items-center justify-center group-hover:border-red-500/40 transition-all duration-300">
               <img
                 src="/player-fynder-logo.png"
-                alt="PlayerFynder Logo"
-                className="w-9 h-9 object-contain"
+                alt="KIPIXI Logo"
+                className="w-10 h-10 object-contain"
               />
             </div>
 
             <div className="min-w-0">
-              <h1 className="text-lg font-bold tracking-tight">
-                <span className="text-white">Player</span>
-                <span className="text-[#00E676]">Fynder</span>
+              <h1 className="text-xl font-black tracking-tight">
+                <span className="text-white">KIP</span>
+                <span className="text-red-500">IXI</span>
               </h1>
 
-              <p className="text-[10px] uppercase tracking-[0.16em] text-white/35 mt-0.5">
-                Football Talent Network
+              <p className="text-[9px] uppercase tracking-[0.13em] text-white/40 mt-0.5 font-semibold">
+                Football Performance
+                <br />
+                Intelligence
               </p>
             </div>
           </Link>
 
-          <div className="flex gap-1 mt-4">
-            <div className="h-0.5 flex-1 bg-[#00E676] rounded-full" />
-            <div className="h-0.5 w-10 bg-[#F6B93B] rounded-full" />
+          <div className="flex gap-1 mt-5">
+            <div className="h-[3px] flex-1 bg-red-600 rounded-full" />
+            <div className="h-[3px] w-10 bg-white/20 rounded-full" />
           </div>
         </div>
 
         {/* User card */}
         <div className="px-4 py-4">
-          <div className="rounded-xl bg-[#101C1B] border border-white/[0.06] p-3">
+          <div className="rounded-xl bg-[#181818] border border-white/[0.07] p-3 hover:border-red-500/20 transition-colors">
             <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-[#00E676]/20 to-[#F6B93B]/10 border border-[#00E676]/20 flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-red-600/10 border border-red-500/20 flex items-center justify-center shrink-0 text-red-400">
                 {getRoleIcon()}
               </div>
 
               <div className="min-w-0">
-                <p className="text-[10px] uppercase tracking-wider text-white/35">
-                  Welcome
+                <p className="text-[10px] uppercase tracking-wider text-white/35 font-semibold">
+                  Welcome back
                 </p>
 
                 <p className="text-sm font-semibold text-white truncate">
@@ -415,14 +427,10 @@ export default function DashboardLayout({
             </div>
 
             <div
-              className={`mt-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-white/[0.04] ${roleColor}`}
+              className={`mt-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-white/[0.04] ${roleColor}`}
             >
               <span
-                className={`w-1.5 h-1.5 rounded-full ${
-                  userRole === 'admin'
-                    ? 'bg-[#F6B93B]'
-                    : 'bg-[#00E676]'
-                }`}
+                className={`w-1.5 h-1.5 rounded-full ${roleDot}`}
               />
               {getRoleLabel()}
             </div>
@@ -431,18 +439,17 @@ export default function DashboardLayout({
 
         {/* Navigation */}
         <nav className="flex-1 overflow-y-auto px-1 pb-24 scrollbar-thin">
+
           <div className="px-5 mb-2">
-            <p className="text-[10px] uppercase tracking-[0.16em] text-white/25 font-semibold">
-              Main
-            </p>
+            <p className={sectionLabel}>Main</p>
           </div>
 
           {/* Dashboard */}
           <Link
             href="/dashboard"
-            className={`${navItem} text-white/65 hover:text-white hover:bg-white/[0.045]`}
+            className={`${navItem} ${navHover}`}
           >
-            <Home className="w-[18px] h-[18px] mr-3 text-white/40 group-hover:text-[#00E676] transition" />
+            <Home className={navIcon} />
             <span>Dashboard</span>
             <ChevronRight className="w-4 h-4 ml-auto opacity-0 group-hover:opacity-40 transition" />
           </Link>
@@ -450,14 +457,14 @@ export default function DashboardLayout({
           {/* Notifications */}
           <Link
             href="/dashboard/notifications"
-            className={`${navItem} text-white/65 hover:text-white hover:bg-white/[0.045]`}
+            className={`${navItem} ${navHover}`}
           >
-            <Bell className="w-[18px] h-[18px] mr-3 text-white/40 group-hover:text-[#F6B93B] transition" />
+            <Bell className={navIcon} />
 
             <span>Notifications</span>
 
             {notificationCount > 0 && (
-              <span className="ml-auto min-w-[22px] h-[21px] px-1.5 rounded-full bg-[#F6B93B] text-[#080F0F] text-[10px] font-bold flex items-center justify-center">
+              <span className="ml-auto min-w-[22px] h-[21px] px-1.5 rounded-full bg-red-600 text-white text-[10px] font-bold flex items-center justify-center shadow-lg shadow-red-600/20">
                 {notificationCount > 99 ? '99+' : notificationCount}
               </span>
             )}
@@ -466,51 +473,47 @@ export default function DashboardLayout({
           {/* Scout */}
           {userRole === 'scout' && (
             <>
-              <div className="px-5 mt-6 mb-2">
-                <p className="text-[10px] uppercase tracking-[0.16em] text-white/25 font-semibold">
-                  Scouting
-                </p>
+              <div className="px-5 mt-7 mb-2">
+                <p className={sectionLabel}>Scouting</p>
               </div>
 
-              {/* Fixed: Changed href from /dashboard/scout to /dashboard/scouting */}
               <Link
                 href="/dashboard/scouting"
-                className={`${navItem} text-white/65 hover:text-white hover:bg-[#00E676]/[0.06]`}
+                className={`${navItem} ${navHover}`}
               >
-                <Target className="w-[18px] h-[18px] mr-3 text-[#00E676]/60 group-hover:text-[#00E676] transition" />
+                <Target className={navIcon} />
                 <span>Talent Discovery</span>
               </Link>
 
               <Link
                 href="/dashboard/scouting/reports"
-                className={`${navItem} text-white/65 hover:text-white hover:bg-[#00E676]/[0.06]`}
+                className={`${navItem} ${navHover}`}
               >
-                <FileText className="w-[18px] h-[18px] mr-3 text-[#00E676]/60 group-hover:text-[#00E676] transition" />
+                <FileText className={navIcon} />
                 <span>My Reports</span>
               </Link>
 
               <Link
                 href="/dashboard/players"
-                className={`${navItem} text-white/65 hover:text-white hover:bg-[#00E676]/[0.06]`}
+                className={`${navItem} ${navHover}`}
               >
-                <Users className="w-[18px] h-[18px] mr-3 text-[#00E676]/60 group-hover:text-[#00E676] transition" />
+                <Users className={navIcon} />
                 <span>Browse Players</span>
               </Link>
 
               <Link
                 href="/dashboard/agents"
-                className={`${navItem} text-white/65 hover:text-white hover:bg-[#00E676]/[0.06]`}
+                className={`${navItem} ${navHover}`}
               >
-                <Users className="w-[18px] h-[18px] mr-3 text-[#00E676]/60 group-hover:text-[#00E676] transition" />
+                <Users className={navIcon} />
                 <span>Agents Directory</span>
               </Link>
 
-              {/* Messages */}
               <Link
                 href="/dashboard/messages"
-                className={`${navItem} text-white/65 hover:text-white hover:bg-[#00E676]/[0.06]`}
+                className={`${navItem} ${navHover}`}
               >
-                <MessageSquare className="w-[18px] h-[18px] mr-3 text-[#00E676]/60 group-hover:text-[#00E676] transition" />
+                <MessageSquare className={navIcon} />
                 <span>Messages</span>
               </Link>
             </>
@@ -519,41 +522,39 @@ export default function DashboardLayout({
           {/* Admin */}
           {userRole === 'admin' && (
             <>
-              <div className="px-5 mt-6 mb-2">
-                <p className="text-[10px] uppercase tracking-[0.16em] text-white/25 font-semibold">
-                  Administration
-                </p>
+              <div className="px-5 mt-7 mb-2">
+                <p className={sectionLabel}>Administration</p>
               </div>
 
               <Link
                 href="/dashboard/overview"
-                className={`${navItem} text-white/65 hover:text-white hover:bg-[#F6B93B]/[0.06]`}
+                className={`${navItem} ${navHover}`}
               >
-                <BarChart3 className="w-[18px] h-[18px] mr-3 text-[#F6B93B]/70 group-hover:text-[#F6B93B] transition" />
+                <BarChart3 className={navIcon} />
                 <span>Analytics</span>
               </Link>
 
               <Link
                 href="/dashboard/admin/conversations"
-                className={`${navItem} text-white/65 hover:text-white hover:bg-[#F6B93B]/[0.06]`}
+                className={`${navItem} ${navHover}`}
               >
-                <MessageSquare className="w-[18px] h-[18px] mr-3 text-[#F6B93B]/70 group-hover:text-[#F6B93B] transition" />
+                <MessageSquare className={navIcon} />
                 <span>Conversation Monitor</span>
               </Link>
 
               <Link
                 href="/dashboard/admin/reports"
-                className={`${navItem} text-white/65 hover:text-white hover:bg-[#F6B93B]/[0.06]`}
+                className={`${navItem} ${navHover}`}
               >
-                <FileText className="w-[18px] h-[18px] mr-3 text-[#F6B93B]/70 group-hover:text-[#F6B93B] transition" />
+                <FileText className={navIcon} />
                 <span>Scouting Reports</span>
               </Link>
 
               <Link
                 href="/dashboard/admin"
-                className={`${navItem} text-white/65 hover:text-white hover:bg-[#F6B93B]/[0.06]`}
+                className={`${navItem} ${navHover}`}
               >
-                <ShieldCheck className="w-[18px] h-[18px] mr-3 text-[#F6B93B]/70 group-hover:text-[#F6B93B] transition" />
+                <ShieldCheck className={navIcon} />
                 <span>Admin Panel</span>
               </Link>
             </>
@@ -562,31 +563,28 @@ export default function DashboardLayout({
           {/* Agent */}
           {userRole === 'agent' && (
             <>
-              <div className="px-5 mt-6 mb-2">
-                <p className="text-[10px] uppercase tracking-[0.16em] text-white/25 font-semibold">
-                  Agent Workspace
-                </p>
+              <div className="px-5 mt-7 mb-2">
+                <p className={sectionLabel}>Agent Workspace</p>
               </div>
 
               <Link
                 href="/dashboard/agent/profile"
-                className={`${navItem} text-white/65 hover:text-white hover:bg-[#F6B93B]/[0.06]`}
+                className={`${navItem} ${navHover}`}
               >
-                <UserCircle className="w-[18px] h-[18px] mr-3 text-[#F6B93B]/70 group-hover:text-[#F6B93B] transition" />
+                <UserCircle className={navIcon} />
                 <span>My Profile</span>
               </Link>
 
-              {/* Messages */}
               <Link
                 href="/dashboard/messages"
-                className={`${navItem} text-white/65 hover:text-white hover:bg-[#F6B93B]/[0.06]`}
+                className={`${navItem} ${navHover}`}
               >
-                <MessageSquare className="w-[18px] h-[18px] mr-3 text-[#F6B93B]/70 group-hover:text-[#F6B93B] transition" />
+                <MessageSquare className={navIcon} />
 
                 <span>Messages</span>
 
                 {unreadMessagesCount > 0 && (
-                  <span className="ml-auto min-w-[22px] h-[21px] px-1.5 rounded-full bg-[#00E676] text-[#080F0F] text-[10px] font-bold flex items-center justify-center">
+                  <span className="ml-auto min-w-[22px] h-[21px] px-1.5 rounded-full bg-red-600 text-white text-[10px] font-bold flex items-center justify-center shadow-lg shadow-red-600/20">
                     {unreadMessagesCount > 99
                       ? '99+'
                       : unreadMessagesCount}
@@ -596,25 +594,25 @@ export default function DashboardLayout({
 
               <Link
                 href="/dashboard/players"
-                className={`${navItem} text-white/65 hover:text-white hover:bg-[#F6B93B]/[0.06]`}
+                className={`${navItem} ${navHover}`}
               >
-                <Users className="w-[18px] h-[18px] mr-3 text-[#F6B93B]/70 group-hover:text-[#F6B93B] transition" />
+                <Users className={navIcon} />
                 <span>Browse Players</span>
               </Link>
 
               <Link
                 href="/dashboard/shortlist"
-                className={`${navItem} text-white/65 hover:text-white hover:bg-[#F6B93B]/[0.06]`}
+                className={`${navItem} ${navHover}`}
               >
-                <Star className="w-[18px] h-[18px] mr-3 text-[#F6B93B]/70 group-hover:text-[#F6B93B] transition" />
+                <Star className={navIcon} />
                 <span>Shortlist</span>
               </Link>
 
               <Link
                 href="/dashboard/agents"
-                className={`${navItem} text-white/65 hover:text-white hover:bg-[#F6B93B]/[0.06]`}
+                className={`${navItem} ${navHover}`}
               >
-                <Users className="w-[18px] h-[18px] mr-3 text-[#F6B93B]/70 group-hover:text-[#F6B93B] transition" />
+                <Users className={navIcon} />
                 <span>Agents Directory</span>
               </Link>
             </>
@@ -623,34 +621,31 @@ export default function DashboardLayout({
           {/* Player */}
           {userRole === 'player' && (
             <>
-              <div className="px-5 mt-6 mb-2">
-                <p className="text-[10px] uppercase tracking-[0.16em] text-white/25 font-semibold">
-                  My Football Profile
-                </p>
+              <div className="px-5 mt-7 mb-2">
+                <p className={sectionLabel}>My Football Profile</p>
               </div>
 
               <Link
                 href="/dashboard/player-view"
-                className={`${navItem} text-white/65 hover:text-white hover:bg-[#00E676]/[0.06]`}
+                className={`${navItem} ${navHover}`}
               >
-                <Eye className="w-[18px] h-[18px] mr-3 text-[#00E676]/60 group-hover:text-[#00E676] transition" />
+                <Eye className={navIcon} />
                 <span>My Profile</span>
               </Link>
 
               <Link
                 href="/dashboard/profile"
-                className={`${navItem} text-white/65 hover:text-white hover:bg-[#00E676]/[0.06]`}
+                className={`${navItem} ${navHover}`}
               >
-                <Edit3 className="w-[18px] h-[18px] mr-3 text-[#00E676]/60 group-hover:text-[#00E676] transition" />
+                <Edit3 className={navIcon} />
                 <span>Edit Profile</span>
               </Link>
 
-              {/* Messages */}
               <Link
                 href="/dashboard/messages"
-                className={`${navItem} text-white/65 hover:text-white hover:bg-[#00E676]/[0.06]`}
+                className={`${navItem} ${navHover}`}
               >
-                <MessageSquare className="w-[18px] h-[18px] mr-3 text-[#00E676]/60 group-hover:text-[#00E676] transition" />
+                <MessageSquare className={navIcon} />
                 <span>Messages</span>
               </Link>
             </>
@@ -658,10 +653,10 @@ export default function DashboardLayout({
         </nav>
 
         {/* Logout */}
-        <div className="absolute bottom-0 left-0 right-0 p-4 bg-[#0D1717] border-t border-white/[0.07]">
+        <div className="absolute bottom-0 left-0 right-0 p-4 bg-[#101010] border-t border-white/[0.07]">
           <button
             onClick={handleLogout}
-            className="group flex items-center w-full px-3 py-2.5 rounded-xl text-sm font-medium text-white/50 hover:text-red-400 hover:bg-red-500/[0.07] transition-all"
+            className="group flex items-center w-full px-3 py-3 rounded-xl text-sm font-medium text-white/50 hover:text-red-400 hover:bg-red-500/[0.08] transition-all duration-200"
           >
             <LogOut className="w-[18px] h-[18px] mr-3 group-hover:text-red-400 transition" />
             Logout

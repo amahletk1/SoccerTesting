@@ -1,76 +1,74 @@
+
 @import "tailwindcss";
 
 /* =========================================================
-   PLAYERFYNDER — GLOBAL DESIGN SYSTEM
-   RED / WHITE / BLACK
+   KIPIXI — GLOBAL DESIGN SYSTEM
+   BLACK / WHITE / RED
    UI/UX ONLY — NO FUNCTIONALITY CHANGES
    ========================================================= */
 
 :root {
-  /* =======================================================
-     BRAND
-     ======================================================= */
+  /* BRAND */
+
+  --primary-red: #DC2626;
+  --primary-red-dark: #B91C1C;
+  --primary-red-light: #FEE2E2;
+
+  /* Legacy variable names retained for compatibility */
 
   --primary-green: #DC2626;
   --primary-green-dark: #B91C1C;
   --primary-green-light: #FEE2E2;
 
-  --primary-gold: #525252;
-  --primary-gold-dark: #404040;
+  --primary-gold: #737373;
+  --primary-gold-dark: #525252;
   --primary-gold-light: #E5E5E5;
 
-  --primary-black: #111111;
-  --black-soft: #F5F5F5;
-  --black-card: #FFFFFF;
-  --black-deep: #F5F5F5;
+  /* DARK SURFACES */
 
-  /* =======================================================
-     SURFACES
-     ======================================================= */
+  --primary-black: #080808;
+  --black-soft: #111111;
+  --black-card: #151515;
+  --black-deep: #080808;
 
-  --background: #FFFFFF;
-  --surface: #FFFFFF;
-  --surface-soft: #F5F5F5;
-  --surface-raised: #FAFAFA;
+  /* BACKGROUNDS */
 
-  /* =======================================================
-     TEXT
-     ======================================================= */
+  --background: #080808;
+  --surface: #111111;
+  --surface-soft: #151515;
+  --surface-raised: #1A1A1A;
 
-  --text-primary: #171717;
-  --text-secondary: #525252;
-  --text-muted: #737373;
-  --text-light: #A3A3A3;
+  /* TEXT */
 
-  /* =======================================================
-     BORDERS
-     ======================================================= */
+  --text-primary: #FFFFFF;
+  --text-secondary: #D4D4D4;
+  --text-muted: #A3A3A3;
+  --text-light: #737373;
 
-  --border: rgba(0, 0, 0, 0.10);
-  --border-light: rgba(0, 0, 0, 0.06);
+  /* BORDERS */
 
-  --border-green: rgba(220, 38, 38, 0.25);
-  --border-gold: rgba(82, 82, 82, 0.18);
+  --border: rgba(255, 255, 255, 0.10);
+  --border-light: rgba(255, 255, 255, 0.06);
 
-  /* =======================================================
-     STATUS
-     ======================================================= */
+  --border-red: rgba(220, 38, 38, 0.30);
+  --border-green: rgba(220, 38, 38, 0.30);
+  --border-gold: rgba(255, 255, 255, 0.14);
+
+  /* STATUS */
 
   --success: #16A34A;
-  --success-light: rgba(22, 163, 74, 0.10);
+  --success-light: rgba(22, 163, 74, 0.12);
 
   --warning: #D97706;
-  --warning-light: rgba(217, 119, 6, 0.10);
+  --warning-light: rgba(217, 119, 6, 0.12);
 
   --danger: #DC2626;
-  --danger-light: rgba(220, 38, 38, 0.10);
+  --danger-light: rgba(220, 38, 38, 0.12);
 
-  --info: #42a5f5;
+  --info: #42A5F5;
   --info-light: rgba(66, 165, 245, 0.12);
 
-  /* =======================================================
-     LAYOUT
-     ======================================================= */
+  /* LAYOUT */
 
   --radius-sm: 8px;
   --radius-md: 12px;
@@ -79,31 +77,21 @@
   --radius-2xl: 24px;
   --radius-3xl: 32px;
 
-  /* =======================================================
-     SHADOWS
-     ======================================================= */
+  /* SHADOWS */
 
-  --shadow-sm:
-    0 1px 2px rgba(0, 0, 0, 0.20);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.30);
 
-  --shadow-md:
-    0 6px 20px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.35);
 
-  --shadow-lg:
-    0 12px 35px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 12px 35px rgba(0, 0, 0, 0.45);
 
-  --shadow-xl:
-    0 25px 65px rgba(0, 0, 0, 0.50);
+  --shadow-xl: 0 25px 65px rgba(0, 0, 0, 0.60);
 
-  --shadow-red:
-    0 0 30px rgba(220, 38, 38, 0.12);
+  --shadow-red: 0 0 30px rgba(220, 38, 38, 0.16);
 
-  --shadow-neutral:
-    0 0 30px rgba(0, 0, 0, 0.06);
+  --shadow-neutral: 0 0 30px rgba(0, 0, 0, 0.20);
 
-  /* =======================================================
-     MOTION
-     ======================================================= */
+  /* MOTION */
 
   --transition-fast: 150ms ease;
   --transition-normal: 220ms ease;
@@ -127,12 +115,12 @@ body {
   background:
     radial-gradient(
       circle at 0% 0%,
-      rgba(220, 38, 38, 0.035),
+      rgba(220, 38, 38, 0.055),
       transparent 28%
     ),
     radial-gradient(
       circle at 100% 0%,
-      rgba(0, 0, 0, 0.015),
+      rgba(255, 255, 255, 0.025),
       transparent 28%
     ),
     var(--background);
@@ -158,8 +146,8 @@ body {
    ========================================================= */
 
 ::selection {
-  background: rgba(220, 38, 38, 0.18);
-  color: #ffffff;
+  background: rgba(220, 38, 38, 0.35);
+  color: #FFFFFF;
 }
 
 
@@ -208,14 +196,21 @@ textarea::placeholder {
   color: var(--text-light);
 }
 
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  border-color: var(--primary-red);
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.14);
+}
+
 
 /* =========================================================
    SELECT OPTIONS
    ========================================================= */
 
 select option {
-  background: #FFFFFF;
-  color: #ffffff;
+  background: #151515;
+  color: #FFFFFF;
 }
 
 
@@ -263,7 +258,7 @@ button:disabled {
 }
 
 .pf-card:hover {
-  border-color: rgba(0, 0, 0, 0.12);
+  border-color: rgba(255, 255, 255, 0.16);
   box-shadow: var(--shadow-md);
 }
 
@@ -281,8 +276,8 @@ button:disabled {
   background:
     linear-gradient(
       145deg,
-      rgba(255, 255, 255, 0.98),
-      rgba(250, 250, 250, 0.96)
+      rgba(26, 26, 26, 0.98),
+      rgba(17, 17, 17, 0.96)
     );
 
   border: 1px solid var(--border);
@@ -335,7 +330,7 @@ button:disabled {
   background:
     linear-gradient(
       135deg,
-      #525252,
+      #A3A3A3,
       #737373
     );
 
@@ -377,21 +372,21 @@ button:disabled {
 
   filter: blur(100px);
 
-  opacity: 0.12;
+  opacity: 0.14;
 }
 
 .pf-page-background::before {
   top: -180px;
   left: -160px;
 
-  background: var(--primary-green);
+  background: var(--primary-red);
 }
 
 .pf-page-background::after {
   right: -180px;
   bottom: -180px;
 
-  background: var(--primary-gold);
+  background: #525252;
 }
 
 
@@ -401,12 +396,12 @@ button:disabled {
 
 .pf-green-glow {
   box-shadow:
-    0 0 25px rgba(220, 38, 38, 0.12);
+    0 0 25px rgba(220, 38, 38, 0.16);
 }
 
 .pf-gold-glow {
   box-shadow:
-    0 0 25px rgba(0, 0, 0, 0.06);
+    0 0 25px rgba(255, 255, 255, 0.06);
 }
 
 
@@ -435,35 +430,35 @@ button:disabled {
 }
 
 .pf-badge-success {
-  color: #166534;
+  color: #4ADE80;
 
-  background: rgba(220, 38, 38, 0.08);
+  background: rgba(22, 163, 74, 0.12);
 
-  border: 1px solid rgba(220, 38, 38, 0.18);
+  border: 1px solid rgba(22, 163, 74, 0.25);
 }
 
 .pf-badge-warning {
-  color: #92400E;
+  color: #FBBF24;
 
-  background: rgba(82, 82, 82, 0.08);
+  background: rgba(217, 119, 6, 0.12);
 
-  border: 1px solid rgba(82, 82, 82, 0.16);
+  border: 1px solid rgba(217, 119, 6, 0.25);
 }
 
 .pf-badge-danger {
-  color: #B91C1C;
+  color: #F87171;
 
-  background: rgba(255, 82, 82, 0.10);
+  background: rgba(220, 38, 38, 0.12);
 
-  border: 1px solid rgba(255, 82, 82, 0.18);
+  border: 1px solid rgba(220, 38, 38, 0.25);
 }
 
 .pf-badge-info {
-  color: #82c7ff;
+  color: #82C7FF;
 
-  background: rgba(66, 165, 245, 0.10);
+  background: rgba(66, 165, 245, 0.12);
 
-  border: 1px solid rgba(66, 165, 245, 0.18);
+  border: 1px solid rgba(66, 165, 245, 0.22);
 }
 
 
@@ -490,17 +485,17 @@ button:disabled {
 }
 
 ::-webkit-scrollbar-track {
-  background: #F5F5F5;
+  background: #111111;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #D4D4D4;
+  background: #404040;
 
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #A3A3A3;
+  background: #DC2626;
 }
 
 
@@ -510,8 +505,8 @@ button:disabled {
   scrollbar-width: thin;
 
   scrollbar-color:
-    #D4D4D4
-    #F5F5F5;
+    #404040
+    #111111;
 }
 
 
@@ -654,9 +649,9 @@ table {
 }
 
 thead th {
-  background: #FFFFFF;
+  background: #151515;
 
-  color: rgba(23, 23, 23, 0.55);
+  color: #A3A3A3;
 
   font-size: 12px;
 
@@ -679,7 +674,7 @@ tbody tr {
 
 tbody tr:hover {
   background:
-    rgba(220, 38, 38, 0.025);
+    rgba(220, 38, 38, 0.06);
 }
 
 tbody td {
@@ -696,7 +691,6 @@ tbody td {
    ========================================================= */
 
 @media (max-width: 768px) {
-
   body {
     font-size: 14px;
   }
@@ -726,99 +720,25 @@ tbody td {
 
 /* =========================================================
    RESPONSIVE TABLE
+   Preserve table structure and allow horizontal scrolling.
    ========================================================= */
 
 @media (max-width: 768px) {
-
-  table,
-  thead,
-  tbody,
-  th,
-  td,
-  tr {
+  table {
     display: block;
+
+    width: 100%;
+
+    max-width: 100%;
+
+    overflow-x: auto;
+
+    -webkit-overflow-scrolling: touch;
   }
 
-  thead tr {
-    position: absolute;
-
-    top: -9999px;
-
-    left: -9999px;
-  }
-
-  tbody tr {
-    margin-bottom: 12px;
-
-    border:
-      1px solid
-      var(--border);
-
-    border-radius:
-      var(--radius-md);
-
-    background:
-      var(--surface);
-
-    box-shadow:
-      var(--shadow-sm);
-
-    overflow: hidden;
-  }
-
-  tbody tr:hover {
-    background:
-      var(--surface);
-  }
-
-  td {
-    position: relative;
-
-    min-height: 44px;
-
-    padding:
-      12px
-      12px
-      12px
-      50% !important;
-
-    border: none !important;
-
-    text-align: left !important;
-  }
-
-  td:not(:last-child) {
-    border-bottom:
-      1px solid
-      var(--border-light) !important;
-  }
-
-  td::before {
-    position: absolute;
-
-    top: 12px;
-
-    left: 12px;
-
-    width: 42%;
-
-    padding-right: 10px;
-
-    color:
-      var(--text-muted);
-
-    font-size: 11px;
-
-    font-weight: 700;
-
-    letter-spacing: 0.02em;
-
-    text-transform: uppercase;
-
+  table th,
+  table td {
     white-space: nowrap;
-
-    content:
-      attr(data-label);
   }
 }
 
@@ -841,7 +761,6 @@ tbody td {
    ========================================================= */
 
 @media (prefers-reduced-motion: reduce) {
-
   *,
   *::before,
   *::after {

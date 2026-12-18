@@ -1,3 +1,4 @@
+
 'use client'
 
 import { useEffect, useState } from 'react'
@@ -53,7 +54,6 @@ export default function AgentsDirectoryPage() {
       return
     }
 
-    // Determine user role
     const { data: player } = await supabase
       .from('players')
       .select('id')
@@ -104,21 +104,18 @@ export default function AgentsDirectoryPage() {
       .select('*')
       .order('created_at', { ascending: false })
 
-    // Apply verification filter
     if (filters.verification === 'verified') {
       query = query.eq('verification_status', 'verified')
     } else if (filters.verification === 'pending') {
       query = query.eq('verification_status', 'pending')
     }
 
-    // Apply search
     if (searchTerm) {
       query = query.or(
         `name.ilike.%${searchTerm}%,agency.ilike.%${searchTerm}%,location.ilike.%${searchTerm}%`
       )
     }
 
-    // Apply location filter
     if (filters.location) {
       query = query.ilike('location', `%${filters.location}%`)
     }
@@ -128,7 +125,6 @@ export default function AgentsDirectoryPage() {
     if (error) {
       console.error('Error fetching agents:', error)
     } else {
-      // Filter by specialization if needed
       let filteredAgents = data || []
 
       if (filters.specialization) {
@@ -148,62 +144,56 @@ export default function AgentsDirectoryPage() {
       case 'verified':
         return {
           text: 'Verified',
-          color:
-            'bg-emerald-500/10 text-emerald-300 border-emerald-500/20',
+          color: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20',
           icon: CheckCircle
         }
 
       case 'rejected':
         return {
           text: 'Rejected',
-          color: 'bg-red-500/10 text-red-300 border-red-500/20',
+          color: 'bg-red-500/10 text-red-400 border-red-500/20',
           icon: XCircle
         }
 
       default:
         return {
           text: 'Pending',
-          color: 'bg-yellow-500/10 text-yellow-300 border-yellow-500/20',
+          color: 'bg-amber-500/10 text-amber-400 border-amber-500/20',
           icon: Clock
         }
     }
   }
 
-  // Get unique specializations from all agents
   const allSpecializations = [
     ...new Set(agents.flatMap(a => a.specializations || []))
   ]
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#070b09] text-white flex items-center justify-center relative overflow-hidden">
+      <div className="min-h-screen bg-[#080808] text-white flex items-center justify-center relative overflow-hidden">
         <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute -top-48 left-1/2 -translate-x-1/2 w-[650px] h-[650px] rounded-full bg-emerald-500/[0.08] blur-3xl" />
-          <div className="absolute bottom-0 right-0 w-[400px] h-[400px] rounded-full bg-yellow-500/[0.04] blur-3xl" />
+          <div className="absolute -top-48 left-1/2 -translate-x-1/2 w-[650px] h-[650px] rounded-full bg-red-600/[0.08] blur-3xl" />
+          <div className="absolute bottom-0 right-0 w-[400px] h-[400px] rounded-full bg-red-900/[0.06] blur-3xl" />
         </div>
 
         <div className="relative flex flex-col items-center gap-4">
           <div className="relative">
-            <div className="w-14 h-14 rounded-full border-2 border-emerald-500/20 border-t-emerald-400 animate-spin" />
-            <Briefcase className="absolute inset-0 m-auto w-5 h-5 text-emerald-400" />
+            <div className="w-14 h-14 rounded-full border-2 border-red-500/20 border-t-red-500 animate-spin" />
+            <Briefcase className="absolute inset-0 m-auto w-5 h-5 text-red-500" />
           </div>
-
-          <p className="text-sm text-slate-400">
-            Loading agents...
-          </p>
+          <p className="text-sm text-slate-400">Loading agents...</p>
         </div>
       </div>
     )
   }
 
   return (
-    <div className="min-h-screen bg-[#070b09] text-white relative overflow-hidden">
-      {/* =========================================================
-          AMBIENT BACKGROUND
-      ========================================================== */}
+    <div className="min-h-screen bg-[#080808] text-white relative overflow-hidden">
+
+      {/* BACKGROUND */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden">
-        <div className="absolute -top-72 left-1/4 w-[700px] h-[700px] rounded-full bg-emerald-500/[0.055] blur-3xl" />
-        <div className="absolute top-1/3 -right-72 w-[600px] h-[600px] rounded-full bg-yellow-500/[0.025] blur-3xl" />
+        <div className="absolute -top-72 left-1/4 w-[700px] h-[700px] rounded-full bg-red-600/[0.055] blur-3xl" />
+        <div className="absolute top-1/3 -right-72 w-[600px] h-[600px] rounded-full bg-red-900/[0.035] blur-3xl" />
 
         <div
           className="absolute inset-0 opacity-[0.025]"
@@ -217,23 +207,21 @@ export default function AgentsDirectoryPage() {
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
 
-        {/* =========================================================
-            HEADER
-        ========================================================== */}
-        <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-[#0b120f]/95 p-6 sm:p-8 mb-6">
-          <div className="absolute -top-40 -right-32 w-96 h-96 rounded-full bg-emerald-500/10 blur-3xl" />
-          <div className="absolute -bottom-40 left-1/3 w-80 h-80 rounded-full bg-yellow-500/5 blur-3xl" />
+        {/* HEADER */}
+        <div className="relative overflow-hidden rounded-3xl border border-white/[0.08] bg-[#111111] p-6 sm:p-8 mb-6 shadow-2xl shadow-black/20">
+          <div className="absolute -top-40 -right-32 w-96 h-96 rounded-full bg-red-600/[0.09] blur-3xl" />
+          <div className="absolute -bottom-40 left-1/3 w-80 h-80 rounded-full bg-red-900/[0.07] blur-3xl" />
 
           <div className="relative flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
 
             <div>
               <div className="flex items-center gap-2 mb-3">
-                <div className="w-9 h-9 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center">
-                  <Briefcase className="w-4 h-4 text-emerald-400" />
+                <div className="w-9 h-9 rounded-xl bg-red-600/10 border border-red-500/20 flex items-center justify-center">
+                  <Briefcase className="w-4 h-4 text-red-500" />
                 </div>
 
-                <span className="text-xs uppercase tracking-[0.18em] font-bold text-emerald-400/80">
-                  PlayerFynder Network
+                <span className="text-xs uppercase tracking-[0.18em] font-bold text-red-500">
+                  KIPIXI Network
                 </span>
               </div>
 
@@ -241,19 +229,17 @@ export default function AgentsDirectoryPage() {
                 <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-white">
                   Agents Directory
                 </h1>
-
-                <Sparkles className="hidden sm:block w-5 h-5 text-yellow-400/70" />
+                <Sparkles className="hidden sm:block w-5 h-5 text-red-500/70" />
               </div>
 
-              <p className="text-slate-400 mt-2 max-w-2xl text-sm sm:text-base">
+              <p className="text-slate-400 mt-2 max-w-2xl text-sm sm:text-base leading-relaxed">
                 Discover verified football agents and connect with professionals
                 who can help take your career to the next level.
               </p>
 
-              {/* Mini stats */}
               <div className="flex flex-wrap gap-3 mt-5">
-                <div className="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-white/[0.035] border border-white/10">
-                  <Users className="w-4 h-4 text-emerald-400" />
+                <div className="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-white/[0.035] border border-white/[0.08]">
+                  <Users className="w-4 h-4 text-red-500" />
                   <span className="text-sm font-semibold text-white">
                     {agents.length}
                   </span>
@@ -262,8 +248,8 @@ export default function AgentsDirectoryPage() {
                   </span>
                 </div>
 
-                <div className="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-white/[0.035] border border-white/10">
-                  <BadgeCheck className="w-4 h-4 text-yellow-400" />
+                <div className="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-white/[0.035] border border-white/[0.08]">
+                  <BadgeCheck className="w-4 h-4 text-emerald-400" />
                   <span className="text-xs text-slate-400">
                     Verified network
                   </span>
@@ -275,8 +261,8 @@ export default function AgentsDirectoryPage() {
               onClick={() => setShowFilters(!showFilters)}
               className={`shrink-0 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-semibold text-sm transition-all border ${
                 showFilters
-                  ? 'bg-emerald-500 text-black border-emerald-400 shadow-lg shadow-emerald-500/10'
-                  : 'bg-white/[0.04] text-slate-200 border-white/10 hover:bg-white/[0.07] hover:border-emerald-500/20'
+                  ? 'bg-red-600 text-white border-red-500 shadow-lg shadow-red-600/20'
+                  : 'bg-white/[0.04] text-slate-200 border-white/10 hover:bg-red-600/10 hover:border-red-500/30'
               }`}
             >
               <SlidersHorizontal className="w-4 h-4" />
@@ -285,9 +271,7 @@ export default function AgentsDirectoryPage() {
           </div>
         </div>
 
-        {/* =========================================================
-            SEARCH
-        ========================================================== */}
+        {/* SEARCH */}
         <div className="relative mb-5">
           <div className="absolute inset-y-0 left-0 w-12 flex items-center justify-center pointer-events-none">
             <Search className="w-5 h-5 text-slate-500" />
@@ -298,26 +282,22 @@ export default function AgentsDirectoryPage() {
             placeholder="Search by agent name, agency, or location..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full h-14 pl-12 pr-5 rounded-2xl bg-[#0b120f]/95 border border-white/10 text-white placeholder:text-slate-600 outline-none transition-all focus:border-emerald-500/40 focus:ring-4 focus:ring-emerald-500/5"
+            className="w-full h-14 pl-12 pr-5 rounded-2xl bg-[#111111] border border-white/[0.08] text-white placeholder:text-slate-600 outline-none transition-all focus:border-red-500/50 focus:ring-4 focus:ring-red-500/[0.07]"
           />
         </div>
 
-        {/* =========================================================
-            FILTERS
-        ========================================================== */}
+        {/* FILTERS */}
         {showFilters && (
-          <div className="relative rounded-2xl border border-white/10 bg-[#0b120f]/95 p-5 sm:p-6 mb-6 overflow-hidden">
-            <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-emerald-500/50 to-transparent" />
+          <div className="relative rounded-2xl border border-white/[0.08] bg-[#111111] p-5 sm:p-6 mb-6 overflow-hidden shadow-xl shadow-black/10">
+            <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-red-500/60 to-transparent" />
 
             <div className="flex items-center gap-3 mb-5">
-              <div className="w-9 h-9 rounded-xl bg-emerald-500/10 border border-emerald-500/15 flex items-center justify-center">
-                <Filter className="w-4 h-4 text-emerald-400" />
+              <div className="w-9 h-9 rounded-xl bg-red-600/10 border border-red-500/20 flex items-center justify-center">
+                <Filter className="w-4 h-4 text-red-500" />
               </div>
 
               <div>
-                <h2 className="text-sm font-bold text-white">
-                  Directory Filters
-                </h2>
+                <h2 className="text-sm font-bold text-white">Directory Filters</h2>
                 <p className="text-xs text-slate-500">
                   Refine the agents displayed below
                 </p>
@@ -326,7 +306,6 @@ export default function AgentsDirectoryPage() {
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
 
-              {/* Verification */}
               <div>
                 <label className="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">
                   Verification Status
@@ -340,7 +319,7 @@ export default function AgentsDirectoryPage() {
                       verification: e.target.value
                     })
                   }
-                  className="w-full h-11 px-3 rounded-xl bg-[#08100d] border border-white/10 text-sm text-slate-200 outline-none focus:border-emerald-500/40 focus:ring-4 focus:ring-emerald-500/5"
+                  className="w-full h-11 px-3 rounded-xl bg-[#080808] border border-white/[0.09] text-sm text-slate-200 outline-none focus:border-red-500/50 focus:ring-4 focus:ring-red-500/[0.06]"
                 >
                   <option value="verified">Verified Only</option>
                   <option value="pending">Pending Only</option>
@@ -348,7 +327,6 @@ export default function AgentsDirectoryPage() {
                 </select>
               </div>
 
-              {/* Specialization */}
               <div>
                 <label className="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">
                   Specialization
@@ -362,10 +340,9 @@ export default function AgentsDirectoryPage() {
                       specialization: e.target.value
                     })
                   }
-                  className="w-full h-11 px-3 rounded-xl bg-[#08100d] border border-white/10 text-sm text-slate-200 outline-none focus:border-emerald-500/40 focus:ring-4 focus:ring-emerald-500/5"
+                  className="w-full h-11 px-3 rounded-xl bg-[#080808] border border-white/[0.09] text-sm text-slate-200 outline-none focus:border-red-500/50 focus:ring-4 focus:ring-red-500/[0.06]"
                 >
                   <option value="">All Specializations</option>
-
                   {allSpecializations.map(spec => (
                     <option key={spec} value={spec}>
                       {spec}
@@ -374,7 +351,6 @@ export default function AgentsDirectoryPage() {
                 </select>
               </div>
 
-              {/* Location */}
               <div>
                 <label className="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">
                   Location
@@ -390,12 +366,12 @@ export default function AgentsDirectoryPage() {
                       location: e.target.value
                     })
                   }
-                  className="w-full h-11 px-3 rounded-xl bg-[#08100d] border border-white/10 text-sm text-slate-200 placeholder:text-slate-600 outline-none focus:border-emerald-500/40 focus:ring-4 focus:ring-emerald-500/5"
+                  className="w-full h-11 px-3 rounded-xl bg-[#080808] border border-white/[0.09] text-sm text-slate-200 placeholder:text-slate-600 outline-none focus:border-red-500/50 focus:ring-4 focus:ring-red-500/[0.06]"
                 />
               </div>
             </div>
 
-            <div className="mt-5 pt-5 border-t border-white/10 flex justify-end">
+            <div className="mt-5 pt-5 border-t border-white/[0.08] flex justify-end">
               <button
                 onClick={() =>
                   setFilters({
@@ -404,7 +380,7 @@ export default function AgentsDirectoryPage() {
                     location: ''
                   })
                 }
-                className="text-xs font-semibold text-emerald-400 hover:text-emerald-300 transition-colors"
+                className="text-xs font-semibold text-red-400 hover:text-red-300 transition-colors"
               >
                 Clear all filters
               </button>
@@ -412,18 +388,12 @@ export default function AgentsDirectoryPage() {
           </div>
         )}
 
-        {/* =========================================================
-            RESULTS BAR
-        ========================================================== */}
+        {/* RESULTS BAR */}
         <div className="flex items-center justify-between gap-4 mb-4">
-          <div>
-            <p className="text-sm text-slate-400">
-              <span className="text-white font-semibold">
-                {agents.length}
-              </span>{' '}
-              agent{agents.length !== 1 ? 's' : ''} found
-            </p>
-          </div>
+          <p className="text-sm text-slate-400">
+            <span className="text-white font-semibold">{agents.length}</span>{' '}
+            agent{agents.length !== 1 ? 's' : ''} found
+          </p>
 
           <div className="hidden sm:flex items-center gap-2 text-xs text-slate-500">
             <Shield className="w-3.5 h-3.5 text-emerald-400" />
@@ -431,15 +401,13 @@ export default function AgentsDirectoryPage() {
           </div>
         </div>
 
-        {/* =========================================================
-            EMPTY STATE
-        ========================================================== */}
+        {/* EMPTY STATE */}
         {agents.length === 0 ? (
-          <div className="relative rounded-3xl border border-white/10 bg-[#0b120f]/95 p-12 sm:p-16 text-center overflow-hidden">
-            <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-80 h-80 rounded-full bg-emerald-500/5 blur-3xl" />
+          <div className="relative rounded-3xl border border-white/[0.08] bg-[#111111] p-12 sm:p-16 text-center overflow-hidden">
+            <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-80 h-80 rounded-full bg-red-600/[0.06] blur-3xl" />
 
             <div className="relative">
-              <div className="w-20 h-20 mx-auto rounded-2xl bg-white/[0.035] border border-white/10 flex items-center justify-center mb-5">
+              <div className="w-20 h-20 mx-auto rounded-2xl bg-white/[0.035] border border-white/[0.08] flex items-center justify-center mb-5">
                 <Briefcase className="w-9 h-9 text-slate-600" />
               </div>
 
@@ -460,16 +428,14 @@ export default function AgentsDirectoryPage() {
                     location: ''
                   })
                 }}
-                className="mt-6 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-semibold text-sm transition-all"
+                className="mt-6 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white font-semibold text-sm transition-all shadow-lg shadow-red-600/15"
               >
                 Clear all filters
               </button>
             </div>
           </div>
         ) : (
-          /* =========================================================
-             AGENT GRID
-          ========================================================== */
+          /* AGENT GRID */
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
 
             {agents.map((agent) => {
@@ -481,21 +447,16 @@ export default function AgentsDirectoryPage() {
               return (
                 <div
                   key={agent.id}
-                  className="group relative rounded-2xl border border-white/10 bg-[#0b120f]/95 overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:border-emerald-500/25 hover:shadow-2xl hover:shadow-emerald-950/20"
+                  className="group relative rounded-2xl border border-white/[0.08] bg-[#111111] overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:border-red-500/30 hover:shadow-2xl hover:shadow-red-950/20"
                 >
-                  {/* Top accent */}
-                  <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-emerald-500/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+                  <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-red-600 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
 
-                  {/* Card header glow */}
-                  <div className="absolute -top-24 -right-24 w-48 h-48 rounded-full bg-emerald-500/[0.035] blur-3xl group-hover:bg-emerald-500/[0.06] transition-all" />
+                  <div className="absolute -top-24 -right-24 w-48 h-48 rounded-full bg-red-600/[0.035] blur-3xl group-hover:bg-red-600/[0.07] transition-all" />
 
                   <div className="relative p-5">
 
-                    {/* =================================================
-                       PROFILE HEADER
-                    ================================================== */}
+                    {/* PROFILE HEADER */}
                     <div className="flex items-start justify-between gap-3">
-
                       <div className="flex items-center gap-3 min-w-0">
                         {agent.profile_picture ? (
                           <img
@@ -504,8 +465,8 @@ export default function AgentsDirectoryPage() {
                             className="w-16 h-16 rounded-2xl object-cover border border-white/10 shadow-lg"
                           />
                         ) : (
-                          <div className="w-16 h-16 shrink-0 rounded-2xl bg-gradient-to-br from-emerald-950 to-[#101b15] border border-emerald-500/10 flex items-center justify-center">
-                            <Building2 className="w-7 h-7 text-emerald-400/70" />
+                          <div className="w-16 h-16 shrink-0 rounded-2xl bg-gradient-to-br from-red-950 to-[#181010] border border-red-500/20 flex items-center justify-center">
+                            <Building2 className="w-7 h-7 text-red-400" />
                           </div>
                         )}
 
@@ -537,20 +498,16 @@ export default function AgentsDirectoryPage() {
                       </span>
                     </div>
 
-                    {/* =================================================
-                       DETAILS
-                    ================================================== */}
+                    {/* DETAILS */}
                     <div className="mt-5 grid grid-cols-2 gap-2">
-
                       {agent.location && (
                         <div className="rounded-xl bg-white/[0.025] border border-white/[0.06] p-3">
                           <div className="flex items-center gap-1.5 mb-1">
-                            <MapPin className="w-3.5 h-3.5 text-emerald-400" />
+                            <MapPin className="w-3.5 h-3.5 text-red-400" />
                             <span className="text-[9px] uppercase tracking-wider text-slate-600">
                               Location
                             </span>
                           </div>
-
                           <p className="text-xs text-slate-300 truncate">
                             {agent.location}
                           </p>
@@ -560,12 +517,11 @@ export default function AgentsDirectoryPage() {
                       {agent.years_experience && (
                         <div className="rounded-xl bg-white/[0.025] border border-white/[0.06] p-3">
                           <div className="flex items-center gap-1.5 mb-1">
-                            <Star className="w-3.5 h-3.5 text-yellow-400" />
+                            <Star className="w-3.5 h-3.5 text-red-400" />
                             <span className="text-[9px] uppercase tracking-wider text-slate-600">
                               Experience
                             </span>
                           </div>
-
                           <p className="text-xs text-slate-300">
                             {agent.years_experience}+ years
                           </p>
@@ -584,24 +540,20 @@ export default function AgentsDirectoryPage() {
                       )}
                     </div>
 
-                    {/* =================================================
-                       SPECIALIZATIONS
-                    ================================================== */}
+                    {/* SPECIALIZATIONS */}
                     {agent.specializations?.length > 0 && (
                       <div className="mt-4">
-                        <div className="flex items-center gap-2 mb-2">
-                          <span className="text-[10px] uppercase tracking-[0.14em] font-semibold text-slate-600">
-                            Specializations
-                          </span>
-                        </div>
+                        <span className="text-[10px] uppercase tracking-[0.14em] font-semibold text-slate-600">
+                          Specializations
+                        </span>
 
-                        <div className="flex flex-wrap gap-1.5">
+                        <div className="flex flex-wrap gap-1.5 mt-2">
                           {agent.specializations
                             .slice(0, 3)
                             .map((spec: string) => (
                               <span
                                 key={spec}
-                                className="px-2.5 py-1 rounded-lg bg-emerald-500/[0.07] border border-emerald-500/10 text-emerald-300 text-[10px] font-medium"
+                                className="px-2.5 py-1 rounded-lg bg-red-500/[0.08] border border-red-500/15 text-red-300 text-[10px] font-medium"
                               >
                                 {spec}
                               </span>
@@ -616,9 +568,7 @@ export default function AgentsDirectoryPage() {
                       </div>
                     )}
 
-                    {/* =================================================
-                       LANGUAGES
-                    ================================================== */}
+                    {/* LANGUAGES */}
                     {agent.languages?.length > 0 && (
                       <div className="mt-3">
                         <div className="flex flex-wrap gap-1.5">
@@ -643,14 +593,11 @@ export default function AgentsDirectoryPage() {
                       </div>
                     )}
 
-                    {/* =================================================
-                       ACTIONS
-                    ================================================== */}
+                    {/* ACTIONS */}
                     <div className="mt-5 pt-4 border-t border-white/[0.07] flex gap-2">
-
                       <Link
                         href={`/dashboard/agent/view/${agent.id}`}
-                        className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-semibold text-xs transition-all shadow-lg shadow-emerald-500/5"
+                        className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white font-semibold text-xs transition-all shadow-lg shadow-red-600/10"
                       >
                         <Eye className="w-4 h-4" />
                         View Profile
@@ -660,12 +607,10 @@ export default function AgentsDirectoryPage() {
                       {userRole === 'player' && (
                         <Link
                           href={`/dashboard/player/messages?agent=${agent.id}`}
-                          className="px-4 py-2.5 rounded-xl bg-white/[0.045] border border-white/10 text-slate-300 hover:bg-yellow-500/10 hover:border-yellow-500/20 hover:text-yellow-300 transition-all text-xs font-semibold flex items-center gap-1.5"
+                          className="px-4 py-2.5 rounded-xl bg-white/[0.045] border border-white/10 text-slate-300 hover:bg-red-500/10 hover:border-red-500/25 hover:text-red-300 transition-all text-xs font-semibold flex items-center gap-1.5"
                         >
                           <MessageSquare className="w-4 h-4" />
-                          <span className="hidden sm:inline">
-                            Message
-                          </span>
+                          <span className="hidden sm:inline">Message</span>
                         </Link>
                       )}
                     </div>

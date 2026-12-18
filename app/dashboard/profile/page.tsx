@@ -1,3 +1,4 @@
+
 'use client'
 
 import { useEffect, useState } from 'react'
@@ -23,7 +24,6 @@ import {
   FileText,
 } from 'lucide-react'
 
-// All countries list
 const countries = [
   'Afghanistan', 'Albania', 'Algeria', 'Andorra', 'Angola', 'Antigua and Barbuda',
   'Argentina', 'Armenia', 'Australia', 'Austria', 'Azerbaijan', 'Bahamas', 'Bahrain',
@@ -225,11 +225,8 @@ export default function ProfilePage() {
     setLoading(false)
   }
 
-  const handleProfilePictureUpload = async (
-    e: React.ChangeEvent<HTMLInputElement>
-  ) => {
+  const handleProfilePictureUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0]
-
     if (!file || !profile) return
 
     setUploading(true)
@@ -278,11 +275,8 @@ export default function ProfilePage() {
     setUploading(false)
   }
 
-  const handleCVUpload = async (
-    e: React.ChangeEvent<HTMLInputElement>
-  ) => {
+  const handleCVUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0]
-
     if (!file || !profile) return
 
     setUploadingCV(true)
@@ -336,11 +330,8 @@ export default function ProfilePage() {
     setUploadingCV(false)
   }
 
-  const handleMediaUpload = async (
-    e: React.ChangeEvent<HTMLInputElement>
-  ) => {
+  const handleMediaUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0]
-
     if (!file || !profile) return
 
     setUploading(true)
@@ -350,19 +341,12 @@ export default function ProfilePage() {
       : 5 * 1024 * 1024
 
     if (file.size > maxSize) {
-      alert(
-        `File size must be less than ${
-          maxSize / (1024 * 1024)
-        }MB`
-      )
+      alert(`File size must be less than ${maxSize / (1024 * 1024)}MB`)
       setUploading(false)
       return
     }
 
-    const title = prompt(
-      'Enter a title for this media:',
-      'Highlight'
-    )
+    const title = prompt('Enter a title for this media:', 'Highlight')
 
     if (!title) {
       setUploading(false)
@@ -371,9 +355,7 @@ export default function ProfilePage() {
 
     const fileExt = file.name.split('.').pop()
     const fileName = `${profile.id}/${Date.now()}.${fileExt}`
-    const fileType = file.type.startsWith('video')
-      ? 'video'
-      : 'image'
+    const fileType = file.type.startsWith('video') ? 'video' : 'image'
 
     const { error: uploadError } = await supabase.storage
       .from('player-media')
@@ -395,7 +377,7 @@ export default function ProfilePage() {
         player_id: profile.id,
         type: fileType,
         url: publicUrl,
-        title: title,
+        title,
         created_at: new Date().toISOString()
       })
 
@@ -409,10 +391,7 @@ export default function ProfilePage() {
     setUploading(false)
   }
 
-  const handleDeleteMedia = async (
-    mediaId: string,
-    mediaUrl: string
-  ) => {
+  const handleDeleteMedia = async (mediaId: string, mediaUrl: string) => {
     if (!confirm('Delete this media?')) return
 
     const urlParts = mediaUrl.split('/')
@@ -420,28 +399,22 @@ export default function ProfilePage() {
       .slice(urlParts.indexOf('player-media') + 1)
       .join('/')
 
-    await supabase.storage
-      .from('player-media')
-      .remove([filePath])
+    await supabase.storage.from('player-media').remove([filePath])
 
     const { error } = await supabase
       .from('media')
       .delete()
       .eq('id', mediaId)
 
-    if (!error) {
-      fetchProfileData()
-    }
+    if (!error) fetchProfileData()
   }
 
   const saveBasicInfo = async () => {
     setSavingSection('basic')
 
-    const dateOfBirth =
-      formData.date_of_birth &&
-      formData.date_of_birth.trim() !== ''
-        ? formData.date_of_birth
-        : null
+    const dateOfBirth = formData.date_of_birth?.trim()
+      ? formData.date_of_birth
+      : null
 
     const { error } = await supabase
       .from('players')
@@ -450,30 +423,17 @@ export default function ProfilePage() {
         date_of_birth: dateOfBirth,
         position: formData.position || null,
         nationality: formData.nationality || null,
-        height_cm: formData.height_cm
-          ? parseFloat(formData.height_cm)
-          : null,
-        weight_kg: formData.weight_kg
-          ? parseInt(formData.weight_kg)
-          : null,
+        height_cm: formData.height_cm ? parseFloat(formData.height_cm) : null,
+        weight_kg: formData.weight_kg ? parseInt(formData.weight_kg) : null,
         preferred_foot: formData.preferred_foot || null,
-        jersey_number: formData.jersey_number
-          ? parseInt(formData.jersey_number)
-          : null,
-        highest_level_played:
-          formData.highest_level_played || null,
-        national_team_representation:
-          formData.national_team_representation || null,
-        transfermarkt_url:
-          formData.transfermarkt_url || null,
-        scouting_platform_links:
-          formData.scouting_platform_links || [],
-        agent_history:
-          formData.agent_history || null,
-        trials_history:
-          formData.trials_history || null,
-        video_highlight_url:
-          formData.video_highlight_url || null,
+        jersey_number: formData.jersey_number ? parseInt(formData.jersey_number) : null,
+        highest_level_played: formData.highest_level_played || null,
+        national_team_representation: formData.national_team_representation || null,
+        transfermarkt_url: formData.transfermarkt_url || null,
+        scouting_platform_links: formData.scouting_platform_links || [],
+        agent_history: formData.agent_history || null,
+        trials_history: formData.trials_history || null,
+        video_highlight_url: formData.video_highlight_url || null,
       })
       .eq('id', profile.id)
 
@@ -490,27 +450,13 @@ export default function ProfilePage() {
   const saveClubInfo = async () => {
     setSavingSection('club')
 
-    const clubSince =
-      formData.current_club_since &&
-      formData.current_club_since.trim() !== ''
-        ? formData.current_club_since
-        : null
-
-    const contractUntil =
-      formData.contract_until &&
-      formData.contract_until.trim() !== ''
-        ? formData.contract_until
-        : null
-
     const { error } = await supabase
       .from('players')
       .update({
         current_club: formData.current_club || null,
-        current_club_since: clubSince,
-        contract_until: contractUntil,
-        market_value: formData.market_value
-          ? parseFloat(formData.market_value)
-          : null,
+        current_club_since: formData.current_club_since?.trim() || null,
+        contract_until: formData.contract_until?.trim() || null,
+        market_value: formData.market_value ? parseFloat(formData.market_value) : null,
       })
       .eq('id', profile.id)
 
@@ -550,9 +496,7 @@ export default function ProfilePage() {
 
     const { error } = await supabase
       .from('players')
-      .update({
-        bio: formData.bio || null,
-      })
+      .update({ bio: formData.bio || null })
       .eq('id', profile.id)
 
     if (error) {
@@ -570,9 +514,7 @@ export default function ProfilePage() {
 
     const { error } = await supabase
       .from('players')
-      .update({
-        achievements: achievements,
-      })
+      .update({ achievements })
       .eq('id', profile.id)
 
     if (error) {
@@ -587,29 +529,18 @@ export default function ProfilePage() {
 
   const addAchievement = () => {
     if (newAchievement.trim()) {
-      setAchievements([
-        ...achievements,
-        newAchievement.trim()
-      ])
+      setAchievements([...achievements, newAchievement.trim()])
       setNewAchievement('')
     }
   }
 
   const removeAchievement = (index: number) => {
-    setAchievements(
-      achievements.filter((_, i) => i !== index)
-    )
+    setAchievements(achievements.filter((_, i) => i !== index))
   }
 
   const addSeasonStat = async () => {
-    if (
-      !newSeasonStat.season ||
-      !newSeasonStat.competition ||
-      !newSeasonStat.club
-    ) {
-      alert(
-        'Please fill in season, competition, and club'
-      )
+    if (!newSeasonStat.season || !newSeasonStat.competition || !newSeasonStat.club) {
+      alert('Please fill in season, competition, and club')
       return
     }
 
@@ -634,7 +565,6 @@ export default function ProfilePage() {
       alert('Error adding season stats: ' + error.message)
     } else {
       alert('Season stats added!')
-
       setNewSeasonStat({
         season: '',
         competition: '',
@@ -648,7 +578,6 @@ export default function ProfilePage() {
         pass_accuracy: 0,
         shot_accuracy: 0
       })
-
       fetchProfileData()
     }
   }
@@ -661,9 +590,7 @@ export default function ProfilePage() {
       .delete()
       .eq('id', id)
 
-    if (!error) {
-      fetchProfileData()
-    }
+    if (!error) fetchProfileData()
   }
 
   const addCareerEntry = async () => {
@@ -680,14 +607,10 @@ export default function ProfilePage() {
         league: newCareerEntry.league,
         country: newCareerEntry.country,
         start_date: newCareerEntry.start_date || null,
-        end_date: newCareerEntry.is_current
-          ? null
-          : (newCareerEntry.end_date || null),
+        end_date: newCareerEntry.is_current ? null : (newCareerEntry.end_date || null),
         is_current: newCareerEntry.is_current,
         transfer_type: newCareerEntry.transfer_type,
-        transfer_fee: newCareerEntry.transfer_fee
-          ? parseFloat(newCareerEntry.transfer_fee)
-          : null,
+        transfer_fee: newCareerEntry.transfer_fee ? parseFloat(newCareerEntry.transfer_fee) : null,
         appearances: newCareerEntry.appearances,
         goals: newCareerEntry.goals,
         assists: newCareerEntry.assists
@@ -697,7 +620,6 @@ export default function ProfilePage() {
       alert('Error adding career entry: ' + error.message)
     } else {
       alert('Career entry added!')
-
       setNewCareerEntry({
         club_name: '',
         league: '',
@@ -711,7 +633,6 @@ export default function ProfilePage() {
         goals: 0,
         assists: 0
       })
-
       fetchProfileData()
     }
   }
@@ -724,28 +645,20 @@ export default function ProfilePage() {
       .delete()
       .eq('id', id)
 
-    if (!error) {
-      fetchProfileData()
-    }
+    if (!error) fetchProfileData()
   }
 
-  const handleFormChange = (
-    field: string,
-    value: any
-  ) => {
-    setFormData({
-      ...formData,
-      [field]: value
-    })
+  const handleFormChange = (field: string, value: any) => {
+    setFormData({ ...formData, [field]: value })
   }
 
   if (loading) {
     return (
-      <div className="min-h-[70vh] flex items-center justify-center bg-[#070b09]">
+      <div className="min-h-[70vh] flex items-center justify-center bg-[#080808]">
         <div className="text-center">
-          <div className="relative mx-auto w-14 h-14">
-            <div className="absolute inset-0 rounded-full border-2 border-emerald-500/20" />
-            <div className="absolute inset-0 rounded-full border-2 border-transparent border-t-emerald-400 animate-spin" />
+          <div className="relative mx-auto h-14 w-14">
+            <div className="absolute inset-0 rounded-full border-2 border-red-500/20" />
+            <div className="absolute inset-0 animate-spin rounded-full border-2 border-transparent border-t-red-500" />
           </div>
           <p className="mt-4 text-sm text-slate-500">Loading your profile...</p>
         </div>
@@ -754,13 +667,13 @@ export default function ProfilePage() {
   }
 
   const inputClass =
-    'w-full rounded-xl border border-white/[0.08] bg-[#080d0a] px-4 py-3 text-sm text-white outline-none transition placeholder:text-slate-600 focus:border-emerald-500/60 focus:ring-2 focus:ring-emerald-500/10'
+    'w-full rounded-xl border border-white/[0.08] bg-[#0b0b0b] px-4 py-3 text-sm text-white outline-none transition placeholder:text-slate-600 focus:border-red-500/60 focus:ring-2 focus:ring-red-500/10'
 
   const labelClass =
     'mb-2 block text-[11px] font-semibold uppercase tracking-wider text-slate-500'
 
   const cardClass =
-    'rounded-2xl border border-white/[0.07] bg-[#0b100d] shadow-[0_18px_50px_rgba(0,0,0,0.18)]'
+    'rounded-2xl border border-white/[0.07] bg-[#111111] shadow-[0_18px_50px_rgba(0,0,0,0.25)]'
 
   const sectionHeaderClass =
     'flex flex-col gap-3 border-b border-white/[0.06] px-5 py-5 sm:flex-row sm:items-center sm:justify-between'
@@ -769,32 +682,42 @@ export default function ProfilePage() {
     <button
       onClick={handler}
       disabled={savingSection === section}
-      className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-500 px-4 py-2.5 text-xs font-bold text-[#061009] transition hover:bg-emerald-400 disabled:cursor-not-allowed disabled:opacity-60"
+      className="inline-flex items-center justify-center gap-2 rounded-xl bg-red-600 px-4 py-2.5 text-xs font-bold text-white transition hover:bg-red-500 disabled:cursor-not-allowed disabled:opacity-60"
     >
       <Save className="h-4 w-4" />
-      {savingSection === section
-        ? 'Saving...'
-        : 'Save Section'}
+      {savingSection === section ? 'Saving...' : 'Save Section'}
     </button>
   )
 
   return (
-    <div className="min-h-screen bg-[#070b09] text-white">
+    <div className="min-h-screen bg-[#080808] text-white">
       <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
-        <div className="absolute left-0 top-0 h-[420px] w-[420px] rounded-full bg-emerald-500/[0.05] blur-[120px]" />
-        <div className="absolute right-0 top-[30%] h-[420px] w-[420px] rounded-full bg-amber-400/[0.035] blur-[140px]" />
+        <div className="absolute left-0 top-0 h-[420px] w-[420px] rounded-full bg-red-600/[0.07] blur-[120px]" />
+        <div className="absolute right-0 top-[30%] h-[420px] w-[420px] rounded-full bg-white/[0.025] blur-[140px]" />
       </div>
 
       <div className="mx-auto max-w-7xl px-3 py-4 sm:px-5 lg:px-6 lg:py-6">
-        {/* HERO */}
-        <div className="overflow-hidden rounded-3xl border border-white/[0.08] bg-[#0b100d] shadow-2xl">
+
+        {/* PROFILE HERO */}
+        <div className="overflow-hidden rounded-3xl border border-white/[0.08] bg-[#111111] shadow-2xl">
           <div className="relative h-40 overflow-hidden sm:h-52 lg:h-60">
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(16,185,129,.30),transparent_30%),radial-gradient(circle_at_85%_20%,rgba(245,158,11,.16),transparent_25%),linear-gradient(115deg,#07100b,#101812,#060908)]" />
-            <div className="absolute inset-0 opacity-20">
-              <div className="absolute -right-20 top-10 h-48 w-48 rounded-full border border-emerald-400/30" />
-              <div className="absolute right-8 top-0 h-64 w-64 rounded-full border border-emerald-400/10" />
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(220,38,38,.35),transparent_30%),radial-gradient(circle_at_85%_20%,rgba(255,255,255,.08),transparent_25%),linear-gradient(115deg,#080808,#1a0808,#080808)]" />
+            <div className="absolute inset-0 opacity-30">
+              <div className="absolute -right-20 top-10 h-48 w-48 rounded-full border border-red-400/30" />
+              <div className="absolute right-8 top-0 h-64 w-64 rounded-full border border-red-400/10" />
+              <div className="absolute right-28 top-8 h-40 w-40 rounded-full border border-white/[0.06]" />
             </div>
-            <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#0b100d] to-transparent" />
+            <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#111111] to-transparent" />
+
+            <div className="absolute left-5 top-5">
+              <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-red-400">
+                KIPIXI
+              </p>
+              <p className="mt-1 text-[10px] font-medium uppercase tracking-[0.2em] text-white/50">
+                Player Profile
+              </p>
+            </div>
+
             <div className="absolute right-4 top-4">
               {editing ? (
                 <button
@@ -802,7 +725,7 @@ export default function ProfilePage() {
                     setEditing(false)
                     fetchProfileData()
                   }}
-                  className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-black/40 px-4 py-2.5 text-xs font-bold text-white backdrop-blur-md transition hover:bg-black/60"
+                  className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-black/50 px-4 py-2.5 text-xs font-bold text-white backdrop-blur-md transition hover:bg-black/70"
                 >
                   <X className="h-4 w-4" />
                   Done Editing
@@ -810,9 +733,9 @@ export default function ProfilePage() {
               ) : (
                 <button
                   onClick={() => setEditing(true)}
-                  className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-black/40 px-4 py-2.5 text-xs font-bold text-white backdrop-blur-md transition hover:border-emerald-400/30 hover:bg-black/60"
+                  className="inline-flex items-center gap-2 rounded-xl border border-red-500/30 bg-black/50 px-4 py-2.5 text-xs font-bold text-white backdrop-blur-md transition hover:border-red-400/60 hover:bg-black/70"
                 >
-                  <Edit2 className="h-4 w-4 text-emerald-400" />
+                  <Edit2 className="h-4 w-4 text-red-400" />
                   Edit Profile
                 </button>
               )}
@@ -826,19 +749,21 @@ export default function ProfilePage() {
                   <img
                     src={profile.profile_picture}
                     alt={profile.name}
-                    className="h-28 w-28 rounded-2xl border-4 border-[#0b100d] object-cover shadow-2xl sm:h-36 sm:w-36"
+                    className="h-28 w-28 rounded-2xl border-4 border-[#111111] object-cover shadow-2xl sm:h-36 sm:w-36"
                   />
                 ) : (
-                  <div className="flex h-28 w-28 items-center justify-center rounded-2xl border-4 border-[#0b100d] bg-[#111914] shadow-2xl sm:h-36 sm:w-36">
-                    <User className="h-12 w-12 text-emerald-400" />
+                  <div className="flex h-28 w-28 items-center justify-center rounded-2xl border-4 border-[#111111] bg-[#1a1a1a] shadow-2xl sm:h-36 sm:w-36">
+                    <User className="h-12 w-12 text-red-400" />
                   </div>
                 )}
+
                 <label
                   htmlFor="profile-picture"
-                  className="absolute -bottom-2 -right-2 flex h-9 w-9 cursor-pointer items-center justify-center rounded-xl border-4 border-[#0b100d] bg-emerald-500 text-[#061009] shadow-lg transition hover:bg-emerald-400"
+                  className="absolute -bottom-2 -right-2 flex h-9 w-9 cursor-pointer items-center justify-center rounded-xl border-4 border-[#111111] bg-red-600 text-white shadow-lg transition hover:bg-red-500"
                 >
                   <Camera className="h-4 w-4" />
                 </label>
+
                 <input
                   id="profile-picture"
                   type="file"
@@ -854,32 +779,28 @@ export default function ProfilePage() {
                   <input
                     type="text"
                     value={formData.name}
-                    onChange={(e) =>
-                      setFormData({
-                        ...formData,
-                        name: e.target.value
-                      })
-                    }
-                    className="w-full border-b border-white/10 bg-transparent py-1 text-2xl font-black tracking-tight text-white outline-none focus:border-emerald-500 sm:text-3xl"
+                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                    className="w-full border-b border-white/10 bg-transparent py-1 text-2xl font-black tracking-tight text-white outline-none focus:border-red-500 sm:text-3xl"
                   />
                 ) : (
                   <div className="flex flex-wrap items-center gap-2">
                     <h1 className="text-2xl font-black tracking-tight text-white sm:text-3xl">
                       {profile?.name}
                     </h1>
-                    <span className="inline-flex items-center gap-1 rounded-full border border-emerald-400/20 bg-emerald-400/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-emerald-400">
+                    <span className="inline-flex items-center gap-1 rounded-full border border-red-400/20 bg-red-400/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-red-400">
                       <CheckCircle className="h-3 w-3" />
                       Player
                     </span>
                   </div>
                 )}
+
                 <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-slate-500">
                   <span className="inline-flex items-center gap-1.5">
-                    <MapPin className="h-3.5 w-3.5 text-emerald-500" />
+                    <MapPin className="h-3.5 w-3.5 text-red-500" />
                     {profile?.nationality || 'Location not set'}
                   </span>
                   <span className="inline-flex items-center gap-1.5">
-                    <Calendar className="h-3.5 w-3.5 text-amber-400" />
+                    <Calendar className="h-3.5 w-3.5 text-slate-400" />
                     Age {profile?.age || '?'}
                   </span>
                   {profile?.position && (
@@ -893,8 +814,8 @@ export default function ProfilePage() {
           </div>
         </div>
 
-        {/* TABS */}
-        <div className="mt-4 overflow-hidden rounded-2xl border border-white/[0.07] bg-[#0b100d]">
+        {/* NAVIGATION TABS */}
+        <div className="mt-4 overflow-hidden rounded-2xl border border-white/[0.07] bg-[#111111]">
           <nav className="flex overflow-x-auto">
             {[
               ['profile', 'Profile'],
@@ -907,27 +828,28 @@ export default function ProfilePage() {
                 onClick={() => setActiveTab(value)}
                 className={`relative whitespace-nowrap px-5 py-4 text-xs font-bold transition sm:px-7 ${
                   activeTab === value
-                    ? 'text-emerald-400'
+                    ? 'text-red-400'
                     : 'text-slate-500 hover:text-slate-300'
                 }`}
               >
                 {label}
                 {activeTab === value && (
-                  <span className="absolute inset-x-4 bottom-0 h-0.5 rounded-full bg-emerald-400 shadow-[0_0_12px_rgba(52,211,153,.7)]" />
+                  <span className="absolute inset-x-4 bottom-0 h-0.5 rounded-full bg-red-500 shadow-[0_0_12px_rgba(239,68,68,.7)]" />
                 )}
               </button>
             ))}
           </nav>
         </div>
 
-        {/* CONTENT */}
+        {/* PAGE CONTENT */}
         <div className="py-5 sm:py-6">
+
           {/* PROFILE TAB */}
           {activeTab === 'profile' && (
             <div className="space-y-5">
               {editing ? (
                 <>
-                  {/* BASIC INFO */}
+                  {/* BASIC INFORMATION */}
                   <div className={cardClass}>
                     <div className={sectionHeaderClass}>
                       <div>
@@ -936,6 +858,7 @@ export default function ProfilePage() {
                       </div>
                       {saveButton('basic', saveBasicInfo)}
                     </div>
+
                     <div className="grid grid-cols-1 gap-5 p-5 md:grid-cols-2">
                       <div>
                         <label className={labelClass}>Full Name</label>
@@ -949,7 +872,7 @@ export default function ProfilePage() {
                         <label className={labelClass}>Position</label>
                         <select value={formData.position} onChange={(e) => setFormData({ ...formData, position: e.target.value })} className={inputClass}>
                           <option value="">Select Position</option>
-                          {positions.map(pos => (<option key={pos} value={pos}>{pos}</option>))}
+                          {positions.map(pos => <option key={pos} value={pos}>{pos}</option>)}
                         </select>
                       </div>
                       <div>
@@ -964,7 +887,7 @@ export default function ProfilePage() {
                         <label className={labelClass}>Nationality</label>
                         <select value={formData.nationality} onChange={(e) => setFormData({ ...formData, nationality: e.target.value })} className={inputClass}>
                           <option value="">Select Nationality</option>
-                          {countries.map(country => (<option key={country} value={country}>{country}</option>))}
+                          {countries.map(country => <option key={country} value={country}>{country}</option>)}
                         </select>
                       </div>
                       <div>
@@ -973,11 +896,18 @@ export default function ProfilePage() {
                       </div>
                       <div>
                         <label className={labelClass}>Height (meters)</label>
-                        <input type="number" step="0.01" value={formData.height_cm ? (parseFloat(formData.height_cm) / 100).toFixed(2) : ''} onChange={(e) => {
-                          const meters = parseFloat(e.target.value)
-                          const cm = meters * 100
-                          setFormData({ ...formData, height_cm: cm.toString() })
-                        }} className={inputClass} placeholder="1.85" />
+                        <input
+                          type="number"
+                          step="0.01"
+                          value={formData.height_cm ? (parseFloat(formData.height_cm) / 100).toFixed(2) : ''}
+                          onChange={(e) => {
+                            const meters = parseFloat(e.target.value)
+                            const cm = meters * 100
+                            setFormData({ ...formData, height_cm: cm.toString() })
+                          }}
+                          className={inputClass}
+                          placeholder="1.85"
+                        />
                       </div>
                       <div>
                         <label className={labelClass}>Weight (kg)</label>
@@ -992,6 +922,7 @@ export default function ProfilePage() {
                       <h3 className="text-base font-bold text-white">Player Application Details</h3>
                       <p className="mt-1 text-xs text-slate-600">Scouting and professional background</p>
                     </div>
+
                     <div className="grid grid-cols-1 gap-5 p-5 md:grid-cols-2">
                       <div>
                         <label className={labelClass}>Highest Level Played</label>
@@ -1017,16 +948,17 @@ export default function ProfilePage() {
                         <label className={labelClass}>Video Highlight URL</label>
                         <input type="url" value={formData.video_highlight_url} onChange={(e) => setFormData({ ...formData, video_highlight_url: e.target.value })} className={inputClass} placeholder="YouTube, Vimeo, or other video link" />
                       </div>
+
                       <div className="md:col-span-2">
                         <label className={labelClass}>Upload CV</label>
                         <div className="flex flex-wrap items-center gap-3">
                           <input type="file" accept=".pdf,.docx" onChange={handleCVUpload} disabled={uploadingCV} className="hidden" id="cv-upload" />
-                          <label htmlFor="cv-upload" className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-dashed border-emerald-500/30 bg-emerald-500/[0.05] px-4 py-3 text-xs font-semibold text-emerald-400 transition hover:border-emerald-500/50 hover:bg-emerald-500/10">
+                          <label htmlFor="cv-upload" className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-dashed border-red-500/30 bg-red-500/[0.05] px-4 py-3 text-xs font-semibold text-red-400 transition hover:border-red-500/50 hover:bg-red-500/10">
                             <FileText className="h-4 w-4" />
                             {uploadingCV ? 'Uploading...' : 'Choose CV'}
                           </label>
                           {formData.cv_url && (
-                            <a href={formData.cv_url} target="_blank" rel="noopener noreferrer" className="text-xs font-semibold text-emerald-400 hover:text-emerald-300">
+                            <a href={formData.cv_url} target="_blank" rel="noopener noreferrer" className="text-xs font-semibold text-red-400 hover:text-red-300">
                               View Uploaded CV →
                             </a>
                           )}
@@ -1036,7 +968,7 @@ export default function ProfilePage() {
                     </div>
                   </div>
 
-                  {/* CLUB INFO */}
+                  {/* CLUB INFORMATION */}
                   <div className={cardClass}>
                     <div className={sectionHeaderClass}>
                       <div>
@@ -1065,7 +997,7 @@ export default function ProfilePage() {
                     </div>
                   </div>
 
-                  {/* AGENT INFO */}
+                  {/* AGENT INFORMATION */}
                   <div className={cardClass}>
                     <div className={sectionHeaderClass}>
                       <div>
@@ -1086,7 +1018,7 @@ export default function ProfilePage() {
                     </div>
                   </div>
 
-                  {/* BIO */}
+                  {/* BIOGRAPHY */}
                   <div className={cardClass}>
                     <div className={sectionHeaderClass}>
                       <div>
@@ -1115,7 +1047,7 @@ export default function ProfilePage() {
                     <div className="p-5">
                       <div className="space-y-2">
                         {achievements.map((achievement, idx) => (
-                          <div key={idx} className="flex items-center gap-3 rounded-xl border border-white/[0.06] bg-[#080d0a] p-3">
+                          <div key={idx} className="flex items-center gap-3 rounded-xl border border-white/[0.06] bg-[#0b0b0b] p-3">
                             <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-amber-400/10">
                               <Award className="h-4 w-4 text-amber-400" />
                             </div>
@@ -1128,7 +1060,7 @@ export default function ProfilePage() {
                       </div>
                       <div className="mt-4 flex gap-2">
                         <input type="text" value={newAchievement} onChange={(e) => setNewAchievement(e.target.value)} placeholder="Add achievement..." className={inputClass} />
-                        <button onClick={addAchievement} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-500 text-[#061009] transition hover:bg-emerald-400">
+                        <button onClick={addAchievement} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-red-600 text-white transition hover:bg-red-500">
                           <Plus className="h-5 w-5" />
                         </button>
                       </div>
@@ -1153,7 +1085,7 @@ export default function ProfilePage() {
                         ['National Team', profile?.national_team_representation],
                         ['Agent History', profile?.agent_history]
                       ].map(([label, value]) => (
-                        <div key={label} className="bg-[#0b100d] p-4">
+                        <div key={label} className="bg-[#111111] p-4">
                           <p className="text-[10px] font-bold uppercase tracking-wider text-slate-600">{label}</p>
                           <p className="mt-1 text-sm font-semibold text-slate-200">{value || '-'}</p>
                         </div>
@@ -1162,16 +1094,14 @@ export default function ProfilePage() {
                     {profile?.transfermarkt_url && (
                       <div className="border-t border-white/[0.06] p-5">
                         <p className={labelClass}>Transfermarkt Profile</p>
-                        <a href={profile.transfermarkt_url} target="_blank" rel="noopener noreferrer" className="break-all text-sm font-medium text-emerald-400 hover:text-emerald-300">
+                        <a href={profile.transfermarkt_url} target="_blank" rel="noopener noreferrer" className="break-all text-sm font-medium text-red-400 hover:text-red-300">
                           {profile.transfermarkt_url}
                         </a>
                       </div>
                     )}
                   </div>
 
-                  {/* NOTE: MANUAL PERFORMANCE RATINGS REMOVED FROM HERE */}
-
-                  {/* CLUB */}
+                  {/* CLUB INFORMATION */}
                   <div className={cardClass}>
                     <div className="border-b border-white/[0.06] px-5 py-5">
                       <h3 className="text-base font-bold text-white">Club Information</h3>
@@ -1183,7 +1113,7 @@ export default function ProfilePage() {
                         ['Contract Until', profile?.contract_until ? new Date(profile.contract_until).getFullYear() : '-'],
                         ['Market Value', profile?.market_value ? `€${(profile.market_value / 1000000).toFixed(1)}M` : '-']
                       ].map(([label, value]) => (
-                        <div key={label} className="bg-[#0b100d] p-4">
+                        <div key={label} className="bg-[#111111] p-4">
                           <p className="text-[10px] font-bold uppercase tracking-wider text-slate-600">{label}</p>
                           <p className="mt-1 text-sm font-semibold text-slate-200">{value || '-'}</p>
                         </div>
@@ -1247,15 +1177,15 @@ export default function ProfilePage() {
                     <div className={cardClass}>
                       <div className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between">
                         <div className="flex items-center gap-3">
-                          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-500/10">
-                            <FileText className="h-5 w-5 text-emerald-400" />
+                          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-red-500/10">
+                            <FileText className="h-5 w-5 text-red-400" />
                           </div>
                           <div>
                             <h3 className="text-sm font-bold text-white">Player CV</h3>
                             <p className="mt-1 text-xs text-slate-600">Professional player document</p>
                           </div>
                         </div>
-                        <a href={profile.cv_url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 rounded-xl border border-emerald-500/20 bg-emerald-500/[0.06] px-4 py-2.5 text-xs font-bold text-emerald-400 transition hover:bg-emerald-500/10">
+                        <a href={profile.cv_url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 rounded-xl border border-red-500/20 bg-red-500/[0.06] px-4 py-2.5 text-xs font-bold text-red-400 transition hover:bg-red-500/10">
                           <FileText className="h-4 w-4" />
                           View CV
                         </a>
@@ -1263,7 +1193,7 @@ export default function ProfilePage() {
                     </div>
                   )}
 
-                  {/* VIDEO */}
+                  {/* VIDEO HIGHLIGHTS */}
                   {profile?.video_highlight_url && (
                     <div className={cardClass}>
                       <div className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between">
@@ -1324,7 +1254,7 @@ export default function ProfilePage() {
                     ))}
                   </div>
                   <div className="px-5 pb-5">
-                    <button onClick={addSeasonStat} className="inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-5 py-3 text-xs font-bold text-[#061009] transition hover:bg-emerald-400">
+                    <button onClick={addSeasonStat} className="inline-flex items-center gap-2 rounded-xl bg-red-600 px-5 py-3 text-xs font-bold text-white transition hover:bg-red-500">
                       <Plus className="h-4 w-4" />
                       Add Season Stats
                     </button>
@@ -1334,8 +1264,8 @@ export default function ProfilePage() {
 
               {seasonStats.length === 0 ? (
                 <div className={`${cardClass} p-12 text-center`}>
-                  <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-emerald-500/10">
-                    <TrendingUp className="h-7 w-7 text-emerald-400" />
+                  <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-red-500/10">
+                    <TrendingUp className="h-7 w-7 text-red-400" />
                   </div>
                   <p className="mt-4 text-sm font-semibold text-slate-400">No season statistics added yet</p>
                 </div>
@@ -1345,9 +1275,7 @@ export default function ProfilePage() {
                     <div key={stat.id} className={cardClass}>
                       <div className="flex flex-col gap-4 border-b border-white/[0.06] p-5 sm:flex-row sm:items-start sm:justify-between">
                         <div>
-                          <div className="flex items-center gap-3">
-                            <span className="rounded-lg bg-emerald-500/10 px-3 py-1.5 text-sm font-black text-emerald-400">{stat.season}</span>
-                          </div>
+                          <span className="rounded-lg bg-red-500/10 px-3 py-1.5 text-sm font-black text-red-400">{stat.season}</span>
                           <p className="mt-3 text-sm text-slate-400">{stat.competition}{stat.club && ` • ${stat.club}`}</p>
                         </div>
                         {editing && (
@@ -1359,13 +1287,13 @@ export default function ProfilePage() {
                       <div className="grid grid-cols-2 gap-px bg-white/[0.05] sm:grid-cols-3 lg:grid-cols-6">
                         {[
                           ['Appearances', stat.appearances, 'text-white'],
-                          ['Goals', stat.goals, 'text-emerald-400'],
+                          ['Goals', stat.goals, 'text-red-400'],
                           ['Assists', stat.assists, 'text-sky-400'],
                           ['Minutes', stat.minutes_played, 'text-white'],
                           ['Pass Accuracy', `${stat.pass_accuracy}%`, 'text-amber-400'],
                           ['Shot Accuracy', `${stat.shot_accuracy}%`, 'text-purple-400']
                         ].map(([label, value, color]) => (
-                          <div key={label} className="bg-[#0b100d] p-5 text-center">
+                          <div key={label} className="bg-[#111111] p-5 text-center">
                             <p className={`text-2xl font-black ${color}`}>{value}</p>
                             <p className="mt-1 text-[10px] font-bold uppercase tracking-wider text-slate-600">{label}</p>
                           </div>
@@ -1378,7 +1306,7 @@ export default function ProfilePage() {
             </div>
           )}
 
-          {/* CAREER TAB */}
+          {/* CAREER HISTORY TAB */}
           {activeTab === 'career' && (
             <div className="space-y-5">
               {editing && (
@@ -1428,13 +1356,13 @@ export default function ProfilePage() {
                         <input type="number" value={(newCareerEntry as any)[field]} onChange={(e) => setNewCareerEntry({ ...newCareerEntry, [field]: parseInt(e.target.value) })} className={inputClass} />
                       </div>
                     ))}
-                    <label className="flex cursor-pointer items-center gap-3 rounded-xl border border-white/[0.07] bg-[#080d0a] p-4">
-                      <input type="checkbox" id="is_current" checked={newCareerEntry.is_current} onChange={(e) => setNewCareerEntry({ ...newCareerEntry, is_current: e.target.checked, end_date: '' })} className="h-4 w-4 accent-emerald-500" />
+                    <label className="flex cursor-pointer items-center gap-3 rounded-xl border border-white/[0.07] bg-[#0b0b0b] p-4">
+                      <input type="checkbox" id="is_current" checked={newCareerEntry.is_current} onChange={(e) => setNewCareerEntry({ ...newCareerEntry, is_current: e.target.checked, end_date: '' })} className="h-4 w-4 accent-red-600" />
                       <span className="text-sm font-semibold text-slate-300">Current Club</span>
                     </label>
                   </div>
                   <div className="px-5 pb-5">
-                    <button onClick={addCareerEntry} className="inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-5 py-3 text-xs font-bold text-[#061009] transition hover:bg-emerald-400">
+                    <button onClick={addCareerEntry} className="inline-flex items-center gap-2 rounded-xl bg-red-600 px-5 py-3 text-xs font-bold text-white transition hover:bg-red-500">
                       <Plus className="h-4 w-4" />
                       Add Career Entry
                     </button>
@@ -1451,11 +1379,11 @@ export default function ProfilePage() {
                 </div>
               ) : (
                 <div className="relative">
-                  <div className="absolute bottom-5 left-[22px] top-5 w-px bg-gradient-to-b from-emerald-500/50 via-white/10 to-transparent" />
+                  <div className="absolute bottom-5 left-[22px] top-5 w-px bg-gradient-to-b from-red-500/50 via-white/10 to-transparent" />
                   <div className="space-y-5">
-                    {careerHistory.map((entry, index) => (
+                    {careerHistory.map((entry) => (
                       <div key={entry.id} className="relative pl-12">
-                        <div className="absolute left-3 top-6 flex h-5 w-5 items-center justify-center rounded-full border-4 border-[#070b09] bg-emerald-400 shadow-[0_0_15px_rgba(52,211,153,.35)]" />
+                        <div className="absolute left-3 top-6 flex h-5 w-5 items-center justify-center rounded-full border-4 border-[#080808] bg-red-500 shadow-[0_0_15px_rgba(239,68,68,.35)]" />
                         <div className={cardClass}>
                           <div className="p-5">
                             <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
@@ -1482,7 +1410,7 @@ export default function ProfilePage() {
                                 <span className="rounded-lg border border-white/[0.06] bg-white/[0.02] px-3 py-2 text-xs font-semibold text-slate-400">{entry.appearances} apps</span>
                               )}
                               {entry.goals > 0 && (
-                                <span className="rounded-lg border border-emerald-500/10 bg-emerald-500/[0.04] px-3 py-2 text-xs font-semibold text-emerald-400">{entry.goals} goals</span>
+                                <span className="rounded-lg border border-red-500/10 bg-red-500/[0.04] px-3 py-2 text-xs font-semibold text-red-400">{entry.goals} goals</span>
                               )}
                               {entry.assists > 0 && (
                                 <span className="rounded-lg border border-sky-500/10 bg-sky-500/[0.04] px-3 py-2 text-xs font-semibold text-sky-400">{entry.assists} assists</span>
@@ -1511,16 +1439,16 @@ export default function ProfilePage() {
                       <h3 className="text-base font-bold text-white">Upload Media</h3>
                       <p className="mt-1 text-xs text-slate-600">Add images or video highlights to your profile</p>
                     </div>
-                    <label className="flex min-h-40 cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-white/10 bg-[#080d0a] px-5 text-center transition hover:border-emerald-500/30 hover:bg-emerald-500/[0.02]">
-                      <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-500/10">
-                        <Upload className="h-5 w-5 text-emerald-400" />
+                    <label className="flex min-h-40 cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-white/10 bg-[#0b0b0b] px-5 text-center transition hover:border-red-500/30 hover:bg-red-500/[0.02]">
+                      <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-red-500/10">
+                        <Upload className="h-5 w-5 text-red-400" />
                       </div>
                       <p className="mt-3 text-sm font-semibold text-slate-300">Click to upload image or video</p>
                       <p className="mt-1 text-xs text-slate-600">Images up to 5MB · Videos up to 50MB</p>
                       <input type="file" accept="image/*,video/*" onChange={handleMediaUpload} disabled={uploading} className="hidden" />
                     </label>
                     {uploading && (
-                      <div className="mt-4 text-center text-xs font-semibold text-emerald-400">Uploading...</div>
+                      <div className="mt-4 text-center text-xs font-semibold text-red-400">Uploading...</div>
                     )}
                   </div>
                 </div>
@@ -1528,15 +1456,15 @@ export default function ProfilePage() {
 
               {media.length === 0 ? (
                 <div className={`${cardClass} p-12 text-center`}>
-                  <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-emerald-500/10">
-                    <Video className="h-7 w-7 text-emerald-400" />
+                  <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-red-500/10">
+                    <Video className="h-7 w-7 text-red-400" />
                   </div>
                   <p className="mt-4 text-sm font-semibold text-slate-400">No media uploaded yet</p>
                 </div>
               ) : (
                 <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
                   {media.map(item => (
-                    <div key={item.id} className="group overflow-hidden rounded-2xl border border-white/[0.07] bg-[#0b100d] shadow-xl">
+                    <div key={item.id} className="group overflow-hidden rounded-2xl border border-white/[0.07] bg-[#111111] shadow-xl">
                       <div className="relative overflow-hidden bg-black">
                         {item.type === 'image' ? (
                           <img src={item.url} alt={item.title} className="h-52 w-full object-cover transition duration-500 group-hover:scale-105" />

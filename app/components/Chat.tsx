@@ -1,3 +1,4 @@
+
 'use client'
 
 import { useEffect, useState, useRef } from 'react'
@@ -39,7 +40,6 @@ interface ChatProps {
   onMessageRead?: () => void
 }
 
-// Simple content filter without external dependency
 const detectRestrictedContent = (message: string) => {
   const phonePattern =
     /(\+?\d{1,3}[-.\s]?)?(\(?\d{2,4}\)?)[-.\s]?\d{3,4}[-.\s]?\d{3,4}/g
@@ -109,7 +109,6 @@ export default function Chat({
 
   const supabase = createClient()
 
-  // Initialize component
   useEffect(() => {
     const init = async () => {
       if (!propCurrentUserId) {
@@ -427,24 +426,21 @@ export default function Chat({
       : otherPerson?.agency || 'Agent'
 
   return (
-    <div className="flex h-full min-h-[520px] flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#0b0f0d] shadow-2xl shadow-black/30">
+    <div className="flex h-full min-h-[520px] flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-[#151515] shadow-2xl shadow-black/40">
 
-      {/* =========================================================
-          HEADER
-      ========================================================= */}
-      <div className="relative overflow-hidden border-b border-white/10 bg-[#101612]">
-        <div className="absolute -right-16 -top-16 h-40 w-40 rounded-full bg-emerald-500/10 blur-3xl" />
-        <div className="absolute -left-16 bottom-0 h-32 w-32 rounded-full bg-amber-400/5 blur-3xl" />
+      {/* HEADER */}
+      <div className="relative overflow-hidden border-b border-white/[0.08] bg-[#191919]">
+        <div className="absolute -right-16 -top-16 h-40 w-40 rounded-full bg-red-600/10 blur-3xl" />
+        <div className="absolute -left-16 bottom-0 h-32 w-32 rounded-full bg-red-600/[0.04] blur-3xl" />
 
         <div className="relative flex items-center justify-between px-5 py-4">
-
           <div className="flex min-w-0 items-center gap-3">
 
             {onClose && (
               <button
                 onClick={onClose}
                 aria-label="Close chat"
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-white/50 transition hover:border-white/20 hover:bg-white/10 hover:text-white"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-white/50 transition hover:border-red-500/30 hover:bg-red-500/10 hover:text-white"
               >
                 <ArrowLeft className="h-4 w-4" />
               </button>
@@ -455,15 +451,15 @@ export default function Chat({
                 <img
                   src={otherPerson.profile_picture}
                   alt=""
-                  className="h-11 w-11 rounded-xl border border-emerald-400/20 object-cover"
+                  className="h-11 w-11 rounded-xl border border-red-500/20 object-cover"
                 />
               ) : (
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-emerald-400/20 bg-emerald-500/10">
-                  <UserCircle className="h-6 w-6 text-emerald-400" />
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-red-500/20 bg-red-500/10">
+                  <UserCircle className="h-6 w-6 text-red-400" />
                 </div>
               )}
 
-              <span className="absolute -bottom-1 -right-1 flex h-3.5 w-3.5 items-center justify-center rounded-full border-2 border-[#101612] bg-emerald-400">
+              <span className="absolute -bottom-1 -right-1 flex h-3.5 w-3.5 items-center justify-center rounded-full border-2 border-[#191919] bg-emerald-400">
                 <span className="h-1.5 w-1.5 rounded-full bg-emerald-900" />
               </span>
             </div>
@@ -486,7 +482,7 @@ export default function Chat({
                 )}
               </div>
 
-              <p className="mt-0.5 truncate text-xs text-white/40">
+              <p className="mt-0.5 truncate text-xs text-slate-500">
                 {displaySubtitle}
               </p>
             </div>
@@ -494,7 +490,7 @@ export default function Chat({
 
           <div className="hidden items-center gap-2 sm:flex">
             <div className="flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.03] px-2.5 py-1.5">
-              <Shield className="h-3.5 w-3.5 text-emerald-400" />
+              <Shield className="h-3.5 w-3.5 text-red-400" />
               <span className="text-[10px] font-medium text-white/50">
                 Protected chat
               </span>
@@ -503,9 +499,7 @@ export default function Chat({
         </div>
       </div>
 
-      {/* =========================================================
-          STATUS NOTICE
-      ========================================================= */}
+      {/* STATUS NOTICE */}
       {engagementStatus !== 'approved' && (
         <div
           className={`flex items-center gap-2 border-b px-4 py-3 text-xs ${
@@ -538,12 +532,8 @@ export default function Chat({
           </div>
         )}
 
-      {/* =========================================================
-          MESSAGES
-      ========================================================= */}
-      <div className="relative flex-1 overflow-hidden bg-[#090d0b]">
-
-        {/* Subtle background grid */}
+      {/* MESSAGES */}
+      <div className="relative flex-1 overflow-hidden bg-[#101010]">
         <div
           className="pointer-events-none absolute inset-0 opacity-[0.025]"
           style={{
@@ -558,8 +548,8 @@ export default function Chat({
           {loading ? (
             <div className="flex flex-1 items-center justify-center">
               <div className="flex flex-col items-center gap-3">
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-emerald-500/20 bg-emerald-500/10">
-                  <div className="h-5 w-5 animate-spin rounded-full border-2 border-emerald-400/20 border-t-emerald-400" />
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-red-500/20 bg-red-500/10">
+                  <div className="h-5 w-5 animate-spin rounded-full border-2 border-red-400/20 border-t-red-400" />
                 </div>
                 <span className="text-xs text-white/30">
                   Loading conversation...
@@ -569,25 +559,24 @@ export default function Chat({
           ) : messages.length === 0 ? (
             <div className="flex flex-1 items-center justify-center">
               <div className="max-w-xs text-center">
-
-                <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl border border-emerald-400/10 bg-emerald-500/[0.07]">
-                  <MessageSquare className="h-7 w-7 text-emerald-400/70" />
+                <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl border border-red-500/10 bg-red-500/[0.07]">
+                  <MessageSquare className="h-7 w-7 text-red-400/70" />
                 </div>
 
                 <h4 className="text-sm font-bold text-white">
                   No messages yet
                 </h4>
 
-                <p className="mt-1.5 text-xs leading-5 text-white/35">
+                <p className="mt-1.5 text-xs leading-5 text-slate-500">
                   {engagementStatus === 'approved'
-                    ? 'Start the conversation and connect directly through PlayerFynder.'
+                    ? 'Start the conversation and connect directly through KIPIXI.'
                     : 'Messages will become available once the engagement is approved.'}
                 </p>
 
                 {engagementStatus === 'approved' && (
-                  <div className="mx-auto mt-4 flex w-fit items-center gap-1.5 rounded-full border border-amber-400/10 bg-amber-400/[0.04] px-3 py-1.5">
-                    <Circle className="h-2.5 w-2.5 fill-amber-400 text-amber-400" />
-                    <span className="text-[10px] font-medium text-amber-300/70">
+                  <div className="mx-auto mt-4 flex w-fit items-center gap-1.5 rounded-full border border-red-500/10 bg-red-500/[0.04] px-3 py-1.5">
+                    <Circle className="h-2.5 w-2.5 fill-red-400 text-red-400" />
+                    <span className="text-[10px] font-medium text-red-300/70">
                       Conversation ready
                     </span>
                   </div>
@@ -624,15 +613,13 @@ export default function Chat({
                     >
                       <div
                         className={`mb-1 flex items-center gap-1.5 px-1 ${
-                          isCurrentUser
-                            ? 'flex-row-reverse'
-                            : ''
+                          isCurrentUser ? 'flex-row-reverse' : ''
                         }`}
                       >
                         <UserCircle
                           className={`h-3.5 w-3.5 ${
                             isCurrentUser
-                              ? 'text-emerald-400'
+                              ? 'text-red-400'
                               : 'text-white/25'
                           }`}
                         />
@@ -650,8 +637,8 @@ export default function Chat({
                       <div
                         className={`rounded-2xl px-4 py-3 ${
                           isCurrentUser
-                            ? 'rounded-br-md border border-emerald-400/20 bg-gradient-to-br from-emerald-500 to-emerald-600 text-white shadow-lg shadow-emerald-950/20'
-                            : 'rounded-bl-md border border-white/10 bg-[#151b17] text-white/90'
+                            ? 'rounded-br-md border border-red-400/30 bg-gradient-to-br from-red-600 to-red-700 text-white shadow-lg shadow-red-950/30'
+                            : 'rounded-bl-md border border-white/10 bg-[#202020] text-white/90'
                         }`}
                       >
                         <p className="break-words text-sm leading-5">
@@ -678,7 +665,7 @@ export default function Chat({
                             <CheckCheck
                               className={`h-3.5 w-3.5 ${
                                 msg.is_read
-                                  ? 'text-emerald-100'
+                                  ? 'text-white'
                                   : 'text-white/40'
                               }`}
                             />
@@ -696,16 +683,11 @@ export default function Chat({
         </div>
       </div>
 
-      {/* =========================================================
-          INPUT AREA
-      ========================================================= */}
+      {/* INPUT AREA */}
       {engagementStatus === 'approved' ? (
-        <div className="border-t border-white/10 bg-[#101612] p-4">
-
-          <div className="rounded-2xl border border-white/10 bg-[#0b0f0d] p-2 shadow-inner">
-
+        <div className="border-t border-white/10 bg-[#191919] p-4">
+          <div className="rounded-2xl border border-white/10 bg-[#101010] p-2 shadow-inner">
             <div className="flex items-center gap-2">
-
               <input
                 type="text"
                 value={newMessage}
@@ -722,11 +704,9 @@ export default function Chat({
 
               <button
                 onClick={sendMessage}
-                disabled={
-                  sending || !newMessage.trim()
-                }
+                disabled={sending || !newMessage.trim()}
                 aria-label="Send message"
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-500 text-white shadow-lg shadow-emerald-900/20 transition hover:bg-emerald-400 disabled:cursor-not-allowed disabled:opacity-30"
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#DC2626] text-white shadow-lg shadow-red-950/30 transition hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-30"
               >
                 {sending ? (
                   <div className="h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white" />
@@ -738,21 +718,21 @@ export default function Chat({
           </div>
 
           <div className="mt-2 flex items-center gap-1.5 px-1">
-            <Lock className="h-3 w-3 text-emerald-400/50" />
+            <Lock className="h-3 w-3 text-red-400/60" />
             <p className="text-[10px] text-white/25">
               Personal contact information is automatically blocked for your safety.
             </p>
           </div>
         </div>
       ) : engagementStatus === 'pending' ? (
-        <div className="border-t border-white/10 bg-[#101612] p-4">
+        <div className="border-t border-white/10 bg-[#191919] p-4">
           <div className="flex items-center justify-center gap-2 rounded-xl border border-amber-400/10 bg-amber-400/[0.04] py-3 text-xs text-amber-300/60">
             <Clock className="h-4 w-4" />
             Waiting for admin approval...
           </div>
         </div>
       ) : (
-        <div className="border-t border-white/10 bg-[#101612] p-4">
+        <div className="border-t border-white/10 bg-[#191919] p-4">
           <div className="flex items-center justify-center gap-2 rounded-xl border border-red-400/10 bg-red-400/[0.04] py-3 text-xs text-red-300/60">
             <XCircle className="h-4 w-4" />
             This engagement was rejected.
